@@ -1,0 +1,650 @@
+{
+  "slug": "global-energy",
+  "name": "Global Energy Index",
+  "tagline": "Oil and gas majors, national champions and LNG alongside the utilities, grid makers and nuclear names of the energy transition.",
+  "thesis": "Oil, gas and coal still supply most of the world's energy, while a growing share of new spending goes into electricity: wind and solar farms, power grids and nuclear plants. This index puts both sides of the energy system in one basket so they can be followed together rather than as rival camps.\n\nA company is included when its largest business is producing energy or building the equipment that delivers it. Half of the constituents are established oil and gas producers: the integrated majors (Exxon Mobil, Chevron, Shell, TotalEnergies, BP, Eni), state-controlled producers on their home exchanges (Saudi Aramco in Riyadh, Petrobras in São Paulo, Equinor in Oslo), and ConocoPhillips, Cheniere Energy and Woodside for exploration, production and LNG. The other half covers the electricity build-out: utilities with large renewable fleets (NextEra Energy, Iberdrola, Enel, Ørsted), nuclear generation and uranium (Constellation Energy, Cameco), and makers of turbines, solar modules and grid equipment (Vestas, Siemens Energy, GE Vernova, First Solar, Schneider Electric, Eaton). Weights follow market capitalization and are reset every quarter.\n\nDeliberately excluded: refiners, pipeline operators and oilfield-service firms, to keep the oil and gas side focused on producers; coal miners; battery and electric-vehicle makers, which belong to a transport theme; and companies listed only on exchanges the platform does not support, such as mainland China A-shares.",
+  "category": "energy",
+  "tags": [
+    "oil-gas",
+    "energy-transition",
+    "lng",
+    "utilities",
+    "nuclear"
+  ],
+  "icon": "zap",
+  "color": "amber",
+  "creator": "gridwatcher",
+  "editorPick": false,
+  "weightingMethod": "market_cap",
+  "rebalanceFrequency": "quarterly",
+  "currency": "USD",
+  "benchmark": "world",
+  "startDate": "2020-01-02",
+  "eligibility": {
+    "criteria": "Common or primary-listed shares of a company whose largest business by revenue, per its latest annual report, is oil and gas production (including LNG), electricity generation and networks, or equipment and fuel for power systems (wind turbines, solar modules, grid and electrification equipment, uranium), with its primary listing on a supported exchange.",
+    "evidenceRequired": false,
+    "asOf": "2026-11-29",
+    "caveat": "The split between established and transition energy is an editorial judgment: the oil majors also own renewable assets, and Schneider Electric and Eaton also sell automation and industrial products. Market-cap weighting makes Saudi Aramco, most of whose shares are held by the Saudi state, by far the largest weight. Petrobras is represented by its preferred shares (PETR4), its most traded class. Tickers and listing status are the curator's records as of the date shown; they were not re-confirmed against live exchange data on that date and can change through mergers, delistings or ticker changes. Siemens Energy (2020), Constellation Energy (2022) and GE Vernova (2024) listed after the index start date, so earlier backtest periods contain fewer constituents."
+  },
+  "constituents": [
+    {
+      "ticker": "2222",
+      "mic": "XSAU",
+      "weight": null,
+      "rationale": "State-controlled producer of Saudi Arabia's oil and gas, listed on the Saudi Exchange since December 2019.",
+      "evidence": null,
+      "security": {
+        "ticker": "2222",
+        "mic": "XSAU",
+        "name": "Saudi Arabian Oil Company",
+        "sector": "Energy",
+        "industry": "Integrated Oil & Gas",
+        "country": "SA",
+        "currency": "SAR",
+        "sizeTier": "mega",
+        "description": "Saudi Arabia's state-controlled oil and gas company and the world's largest crude oil producer.",
+        "foundedYear": 1933,
+        "listedSince": "2019-12-11",
+        "aliases": [
+          "Aramco",
+          "Saudi Aramco"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "XOM",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Largest US integrated oil and gas company, producing in the Permian Basin, Guyana and elsewhere and running refineries and chemical plants.",
+      "evidence": null,
+      "security": {
+        "ticker": "XOM",
+        "mic": "XNYS",
+        "name": "Exxon Mobil Corporation",
+        "sector": "Energy",
+        "industry": "Integrated Oil & Gas",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Integrated oil and gas company with exploration, production, refining, chemicals and low-carbon businesses.",
+        "foundedYear": 1870,
+        "listedSince": null,
+        "aliases": [
+          "Exxon",
+          "ExxonMobil",
+          "Mobil",
+          "Esso"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "CVX",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Integrated oil and gas major with production in the United States, Kazakhstan, Australia and Guyana, plus refining and LNG operations.",
+      "evidence": null,
+      "security": {
+        "ticker": "CVX",
+        "mic": "XNYS",
+        "name": "Chevron Corporation",
+        "sector": "Energy",
+        "industry": "Integrated Oil & Gas",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Integrated oil and gas company with exploration, production, refining and chemicals operations worldwide.",
+        "foundedYear": 1879,
+        "listedSince": null,
+        "aliases": [
+          "Chevron",
+          "Texaco",
+          "Hess"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "SHEL",
+      "mic": "XLON",
+      "weight": null,
+      "rationale": "Integrated oil and gas major with one of the largest LNG portfolios among listed companies, alongside refining, chemicals and fuel retail.",
+      "evidence": null,
+      "security": {
+        "ticker": "SHEL",
+        "mic": "XLON",
+        "name": "Shell plc",
+        "sector": "Energy",
+        "industry": "Integrated Oil & Gas",
+        "country": "GB",
+        "currency": "GBP",
+        "sizeTier": "mega",
+        "description": "London-based integrated oil and gas company and one of the largest sellers of liquefied natural gas.",
+        "foundedYear": 1907,
+        "listedSince": null,
+        "aliases": [
+          "Shell",
+          "Royal Dutch Shell",
+          "RDSA",
+          "RDSB"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "TTE",
+      "mic": "XPAR",
+      "weight": null,
+      "rationale": "French integrated major that produces oil, gas and LNG and reports a separate Integrated Power segment for renewables and gas-fired electricity.",
+      "evidence": null,
+      "security": {
+        "ticker": "TTE",
+        "mic": "XPAR",
+        "name": "TotalEnergies SE",
+        "sector": "Energy",
+        "industry": "Integrated Oil & Gas",
+        "country": "FR",
+        "currency": "EUR",
+        "sizeTier": "large",
+        "description": "French integrated energy company producing oil, gas and LNG, with a growing electricity business.",
+        "foundedYear": 1924,
+        "listedSince": null,
+        "aliases": [
+          "Total",
+          "TotalEnergies",
+          "TOT"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "BP",
+      "mic": "XLON",
+      "weight": null,
+      "rationale": "British integrated oil and gas major with production in the US Gulf, the North Sea and the Middle East and a large trading business.",
+      "evidence": null,
+      "security": {
+        "ticker": "BP",
+        "mic": "XLON",
+        "name": "BP p.l.c.",
+        "sector": "Energy",
+        "industry": "Integrated Oil & Gas",
+        "country": "GB",
+        "currency": "GBP",
+        "sizeTier": "large",
+        "description": "British integrated oil and gas company with production, refining, trading and fuel retail operations.",
+        "foundedYear": 1909,
+        "listedSince": null,
+        "aliases": [
+          "BP.",
+          "British Petroleum",
+          "Amoco"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "ENI",
+      "mic": "XMIL",
+      "weight": null,
+      "rationale": "Italian integrated oil and gas company with major gas and LNG projects in Africa and separate renewable power and biofuel units.",
+      "evidence": null,
+      "security": {
+        "ticker": "ENI",
+        "mic": "XMIL",
+        "name": "Eni S.p.A.",
+        "sector": "Energy",
+        "industry": "Integrated Oil & Gas",
+        "country": "IT",
+        "currency": "EUR",
+        "sizeTier": "large",
+        "description": "Italian integrated energy company with oil and gas production, LNG, refining, biofuels and retail power.",
+        "foundedYear": 1953,
+        "listedSince": null,
+        "aliases": [
+          "Eni",
+          "E",
+          "Agip"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "PETR4",
+      "mic": "BVMF",
+      "weight": null,
+      "rationale": "Brazil's state-controlled oil company, whose production comes mainly from deepwater pre-salt fields off the Brazilian coast.",
+      "evidence": null,
+      "security": {
+        "ticker": "PETR4",
+        "mic": "BVMF",
+        "name": "Petróleo Brasileiro S.A. - Petrobras",
+        "sector": "Energy",
+        "industry": "Integrated Oil & Gas",
+        "country": "BR",
+        "currency": "BRL",
+        "sizeTier": "large",
+        "description": "Brazil's state-controlled oil company, focused on deepwater pre-salt production, refining and natural gas.",
+        "foundedYear": 1953,
+        "listedSince": null,
+        "aliases": [
+          "Petrobras",
+          "PETR3",
+          "PBR",
+          "PBR.A"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "EQNR",
+      "mic": "XOSL",
+      "weight": null,
+      "rationale": "Majority state-owned Norwegian producer and a leading supplier of pipeline gas to Europe, with a smaller offshore wind portfolio.",
+      "evidence": null,
+      "security": {
+        "ticker": "EQNR",
+        "mic": "XOSL",
+        "name": "Equinor ASA",
+        "sector": "Energy",
+        "industry": "Integrated Oil & Gas",
+        "country": "NO",
+        "currency": "NOK",
+        "sizeTier": "large",
+        "description": "Norwegian state-controlled energy company producing oil and gas offshore, with offshore wind projects.",
+        "foundedYear": 1972,
+        "listedSince": null,
+        "aliases": [
+          "Equinor",
+          "Statoil",
+          "STO"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "COP",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Large independent exploration and production company with no refining business and stakes in LNG projects in Qatar, Australia and the US.",
+      "evidence": null,
+      "security": {
+        "ticker": "COP",
+        "mic": "XNYS",
+        "name": "ConocoPhillips",
+        "sector": "Energy",
+        "industry": "Oil & Gas Exploration & Production",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Independent exploration and production company producing oil, natural gas and LNG in the U.S. and abroad.",
+        "foundedYear": 1875,
+        "listedSince": null,
+        "aliases": [
+          "Conoco",
+          "Marathon Oil"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "LNG",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Operates the Sabine Pass and Corpus Christi export terminals, making it the largest LNG producer in the United States.",
+      "evidence": null,
+      "security": {
+        "ticker": "LNG",
+        "mic": "XNYS",
+        "name": "Cheniere Energy, Inc.",
+        "sector": "Energy",
+        "industry": "Liquefied Natural Gas",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Liquefies and exports U.S. natural gas as LNG from the Sabine Pass and Corpus Christi terminals.",
+        "foundedYear": 1996,
+        "listedSince": null,
+        "aliases": [
+          "Cheniere"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "WDS",
+      "mic": "XASX",
+      "weight": null,
+      "rationale": "Australia's largest listed oil and gas producer, exporting LNG from Western Australia and developing an LNG project in Louisiana.",
+      "evidence": null,
+      "security": {
+        "ticker": "WDS",
+        "mic": "XASX",
+        "name": "Woodside Energy Group Ltd",
+        "sector": "Energy",
+        "industry": "Oil & Gas Exploration & Production",
+        "country": "AU",
+        "currency": "AUD",
+        "sizeTier": "large",
+        "description": "Australian oil and gas producer and LNG exporter with operations in Western Australia and overseas.",
+        "foundedYear": 1954,
+        "listedSince": null,
+        "aliases": [
+          "Woodside",
+          "Woodside Petroleum",
+          "WPL"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "NEE",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Owns Florida Power & Light and one of the largest wind, solar and battery-storage development businesses in North America.",
+      "evidence": null,
+      "security": {
+        "ticker": "NEE",
+        "mic": "XNYS",
+        "name": "NextEra Energy, Inc.",
+        "sector": "Utilities",
+        "industry": "Electric Utilities",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Owns Florida Power & Light and NextEra Energy Resources, a major developer of wind, solar and battery storage.",
+        "foundedYear": 1925,
+        "listedSince": null,
+        "aliases": [
+          "NextEra",
+          "Florida Power & Light",
+          "FPL",
+          "FPL Group"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "IBE",
+      "mic": "XMAD",
+      "weight": null,
+      "rationale": "Spanish utility that invests mainly in electricity networks and wind, solar and hydro generation across Europe and the Americas.",
+      "evidence": null,
+      "security": {
+        "ticker": "IBE",
+        "mic": "XMAD",
+        "name": "Iberdrola, S.A.",
+        "sector": "Utilities",
+        "industry": "Electric Utilities",
+        "country": "ES",
+        "currency": "EUR",
+        "sizeTier": "large",
+        "description": "Spanish utility operating power grids and renewable generation in Spain, the UK, the US and Brazil.",
+        "foundedYear": 1992,
+        "listedSince": null,
+        "aliases": [
+          "Iberdrola",
+          "IBDRY",
+          "ScottishPower",
+          "Avangrid"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "ENEL",
+      "mic": "XMIL",
+      "weight": null,
+      "rationale": "Italian utility that runs distribution grids and a large renewable generation fleet in Italy, Spain and Latin America.",
+      "evidence": null,
+      "security": {
+        "ticker": "ENEL",
+        "mic": "XMIL",
+        "name": "Enel S.p.A.",
+        "sector": "Utilities",
+        "industry": "Electric Utilities",
+        "country": "IT",
+        "currency": "EUR",
+        "sizeTier": "large",
+        "description": "Italian utility with power generation, distribution grids and retail supply in Italy, Spain and Latin America.",
+        "foundedYear": 1962,
+        "listedSince": null,
+        "aliases": [
+          "Enel",
+          "ENLAY",
+          "Endesa"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "ORSTED",
+      "mic": "XCSE",
+      "weight": null,
+      "rationale": "Former oil and gas company (DONG Energy) that now develops and operates offshore wind farms, with the Danish state as majority owner.",
+      "evidence": null,
+      "security": {
+        "ticker": "ORSTED",
+        "mic": "XCSE",
+        "name": "Ørsted A/S",
+        "sector": "Utilities",
+        "industry": "Renewable Energy",
+        "country": "DK",
+        "currency": "DKK",
+        "sizeTier": "large",
+        "description": "Danish developer and operator of offshore wind farms in Europe, the United States and Asia.",
+        "foundedYear": 1972,
+        "listedSince": null,
+        "aliases": [
+          "Orsted",
+          "Ørsted",
+          "DONG Energy",
+          "DNNGY"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "CEG",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Operates the largest fleet of nuclear power plants in the United States; separated from Exelon in February 2022.",
+      "evidence": null,
+      "security": {
+        "ticker": "CEG",
+        "mic": "XNAS",
+        "name": "Constellation Energy Corporation",
+        "sector": "Utilities",
+        "industry": "Independent Power Producers",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Largest US nuclear power operator, also running gas, hydro and renewable plants and a retail energy business.",
+        "foundedYear": 1999,
+        "listedSince": "2022-02-02",
+        "aliases": [
+          "Constellation",
+          "Constellation Energy",
+          "Calpine"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "CCO",
+      "mic": "XTSE",
+      "weight": null,
+      "rationale": "One of the largest uranium miners, with mines in Saskatchewan, nuclear fuel services and a stake in Westinghouse.",
+      "evidence": null,
+      "security": {
+        "ticker": "CCO",
+        "mic": "XTSE",
+        "name": "Cameco Corporation",
+        "sector": "Energy",
+        "industry": "Uranium",
+        "country": "CA",
+        "currency": "CAD",
+        "sizeTier": "large",
+        "description": "Canadian uranium miner and nuclear fuel supplier that also owns a minority stake in reactor builder Westinghouse.",
+        "foundedYear": 1988,
+        "listedSince": null,
+        "aliases": [
+          "Cameco",
+          "CCJ"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "GEV",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Builds gas turbines, wind turbines and grid equipment and services nuclear plants; spun off from General Electric in April 2024.",
+      "evidence": null,
+      "security": {
+        "ticker": "GEV",
+        "mic": "XNYS",
+        "name": "GE Vernova Inc.",
+        "sector": "Industrials",
+        "industry": "Electrical Equipment",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Makes gas turbines, wind turbines, nuclear and grid electrification equipment for power generation and transmission.",
+        "foundedYear": 2024,
+        "listedSince": "2024-04-02",
+        "aliases": [
+          "GE Vernova",
+          "Vernova",
+          "GE Power"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "ENR",
+      "mic": "XETR",
+      "weight": null,
+      "rationale": "Builds gas turbines, high-voltage grid equipment and wind turbines; spun off from Siemens in September 2020.",
+      "evidence": null,
+      "security": {
+        "ticker": "ENR",
+        "mic": "XETR",
+        "name": "Siemens Energy AG",
+        "sector": "Industrials",
+        "industry": "Power Generation & Grid Equipment",
+        "country": "DE",
+        "currency": "EUR",
+        "sizeTier": "large",
+        "description": "German maker of gas turbines, grid technology and, through Siemens Gamesa, wind turbines.",
+        "foundedYear": 2020,
+        "listedSince": "2020-09-28",
+        "aliases": [
+          "Siemens Energy",
+          "Siemens Gamesa",
+          "SMNEY"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "SU",
+      "mic": "XPAR",
+      "weight": null,
+      "rationale": "Supplies the switchgear, power distribution and energy-management systems used in buildings, data centers and grids.",
+      "evidence": null,
+      "security": {
+        "ticker": "SU",
+        "mic": "XPAR",
+        "name": "Schneider Electric SE",
+        "sector": "Industrials",
+        "industry": "Electrical Equipment",
+        "country": "FR",
+        "currency": "EUR",
+        "sizeTier": "large",
+        "description": "French maker of electrical distribution, energy management and industrial automation equipment.",
+        "foundedYear": 1836,
+        "listedSince": null,
+        "aliases": [
+          "Schneider",
+          "SBGSY"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "ETN",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Makes transformers, switchgear and power-distribution equipment for utilities, buildings and data centers.",
+      "evidence": null,
+      "security": {
+        "ticker": "ETN",
+        "mic": "XNYS",
+        "name": "Eaton Corporation plc",
+        "sector": "Industrials",
+        "industry": "Electrical Equipment",
+        "country": "IE",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Makes electrical power management equipment for data centers, utilities, buildings, aircraft and vehicles.",
+        "foundedYear": 1911,
+        "listedSince": null,
+        "aliases": [
+          "Eaton"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "VWS",
+      "mic": "XCSE",
+      "weight": null,
+      "rationale": "Manufactures, installs and services onshore and offshore wind turbines for power producers worldwide.",
+      "evidence": null,
+      "security": {
+        "ticker": "VWS",
+        "mic": "XCSE",
+        "name": "Vestas Wind Systems A/S",
+        "sector": "Industrials",
+        "industry": "Wind Turbines",
+        "country": "DK",
+        "currency": "DKK",
+        "sizeTier": "large",
+        "description": "Danish manufacturer, installer and servicer of onshore and offshore wind turbines.",
+        "foundedYear": 1945,
+        "listedSince": null,
+        "aliases": [
+          "Vestas",
+          "VWDRY"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "FSLR",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Largest US-headquartered solar module manufacturer, producing thin-film panels for utility-scale solar farms.",
+      "evidence": null,
+      "security": {
+        "ticker": "FSLR",
+        "mic": "XNAS",
+        "name": "First Solar, Inc.",
+        "sector": "Energy",
+        "industry": "Solar",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Manufactures thin-film cadmium telluride solar modules for utility-scale power plants.",
+        "foundedYear": 1999,
+        "listedSince": null,
+        "aliases": [
+          "First Solar"
+        ],
+        "confidence": "high"
+      }
+    }
+  ]
+}

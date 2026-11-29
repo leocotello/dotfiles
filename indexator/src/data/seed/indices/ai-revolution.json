@@ -1,0 +1,573 @@
+{
+  "slug": "ai-revolution",
+  "name": "The AI Revolution Index",
+  "tagline": "The companies building or enabling AI, from chips and foundries to cloud platforms, models and software.",
+  "thesis": "Artificial intelligence is built in layers. Chips are designed, manufactured and paired with memory; they are wired together in data centers; cloud platforms rent out that capacity; and model developers and software companies turn it into products. This index tracks listed companies that build or enable each of those layers, wherever in the world they are listed.\n\nA company is included when its own filings describe a direct role in the AI stack: chips, foundry, lithography, memory, networking, cloud platforms, foundation models or AI software. Weights are set in three tiers. Core enablers that the rest of the stack depends on (NVIDIA, TSMC, Broadcom, ASML and SK Hynix) carry 7.5% each. Cloud platforms and scaled chip and networking suppliers carry 5% each. Model developers, AI software companies and newer or more diversified names carry 2.5% each. Weights are reset to these targets every quarter.\n\nDeliberately excluded: companies that mainly use AI rather than build it, private AI labs with no listed shares, and data-center landlords and power or cooling suppliers. Several constituents are large, diversified businesses, so the index reflects more than AI alone.",
+  "category": "artificial-intelligence",
+  "tags": [
+    "ai",
+    "semiconductors",
+    "cloud",
+    "foundation-models",
+    "data-centers"
+  ],
+  "icon": "sparkles",
+  "color": "violet",
+  "creator": "indexator",
+  "editorPick": true,
+  "weightingMethod": "custom",
+  "rebalanceFrequency": "quarterly",
+  "currency": "USD",
+  "benchmark": "nasdaq100",
+  "startDate": "2021-01-04",
+  "eligibility": {
+    "criteria": "Common stock (or primary-listed depositary shares) of a company whose latest annual report or prospectus describes a direct role in at least one layer of the AI stack (chips, foundry, lithography, memory, networking, cloud platforms, foundation models or AI software), with its primary listing on a supported exchange.",
+    "evidenceRequired": false,
+    "asOf": "2026-11-29",
+    "caveat": "Membership and tiers are curated judgments, not a revenue-threshold screen, and several constituents earn much of their revenue outside AI. Listing status was checked on the date shown and can change through mergers or delistings. Arm (2023), CoreWeave (2025) and Anthropic (19 November 2026) listed after the index start date, so earlier backtest periods contain fewer constituents."
+  },
+  "constituents": [
+    {
+      "ticker": "NVDA",
+      "mic": "XNAS",
+      "weight": 0.075,
+      "rationale": "Designs the GPUs and accelerated-computing systems widely used to train and run large AI models, together with the CUDA software stack.",
+      "evidence": null,
+      "security": {
+        "ticker": "NVDA",
+        "mic": "XNAS",
+        "name": "NVIDIA Corporation",
+        "sector": "Technology",
+        "industry": "Semiconductors",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Designer of GPUs, AI accelerators and networking hardware for data centers, PCs and vehicles.",
+        "foundedYear": 1993,
+        "listedSince": null,
+        "aliases": [
+          "Nvidia"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "2330",
+      "mic": "XTAI",
+      "weight": 0.075,
+      "rationale": "Manufactures the leading-edge chips designed by NVIDIA, AMD, Broadcom and the large cloud providers, and supplies advanced packaging for AI accelerators.",
+      "evidence": null,
+      "security": {
+        "ticker": "2330",
+        "mic": "XTAI",
+        "name": "Taiwan Semiconductor Manufacturing Company Limited",
+        "sector": "Technology",
+        "industry": "Semiconductor Foundry",
+        "country": "TW",
+        "currency": "TWD",
+        "sizeTier": "mega",
+        "description": "World's largest contract chip manufacturer, producing leading-edge logic chips for fabless designers.",
+        "foundedYear": 1987,
+        "listedSince": null,
+        "aliases": [
+          "TSM",
+          "TSMC",
+          "Taiwan Semiconductor"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "AVGO",
+      "mic": "XNAS",
+      "weight": 0.075,
+      "rationale": "Designs custom AI accelerators for hyperscale customers and the Ethernet switching chips that connect AI clusters.",
+      "evidence": null,
+      "security": {
+        "ticker": "AVGO",
+        "mic": "XNAS",
+        "name": "Broadcom Inc.",
+        "sector": "Technology",
+        "industry": "Semiconductors",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Designer of networking, custom and broadband semiconductors, plus infrastructure software including VMware.",
+        "foundedYear": 1961,
+        "listedSince": null,
+        "aliases": [
+          "Avago",
+          "VMware"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "ASML",
+      "mic": "XAMS",
+      "weight": 0.075,
+      "rationale": "Sole supplier of the extreme ultraviolet (EUV) lithography machines needed to manufacture leading-edge logic and memory chips.",
+      "evidence": null,
+      "security": {
+        "ticker": "ASML",
+        "mic": "XAMS",
+        "name": "ASML Holding N.V.",
+        "sector": "Technology",
+        "industry": "Semiconductor Equipment",
+        "country": "NL",
+        "currency": "EUR",
+        "sizeTier": "mega",
+        "description": "Maker of the lithography systems chip manufacturers use to print circuits, including all EUV machines.",
+        "foundedYear": 1984,
+        "listedSince": null,
+        "aliases": [
+          "ASML Holding"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "000660",
+      "mic": "XKRX",
+      "weight": 0.075,
+      "rationale": "A leading supplier of the high-bandwidth memory (HBM) packaged alongside AI accelerators, and a major DRAM and NAND producer.",
+      "evidence": null,
+      "security": {
+        "ticker": "000660",
+        "mic": "XKRX",
+        "name": "SK hynix Inc.",
+        "sector": "Technology",
+        "industry": "Memory Semiconductors",
+        "country": "KR",
+        "currency": "KRW",
+        "sizeTier": "mega",
+        "description": "South Korean maker of DRAM, NAND flash and high-bandwidth memory chips.",
+        "foundedYear": 1983,
+        "listedSince": null,
+        "aliases": [
+          "SK Hynix",
+          "Hynix"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "MSFT",
+      "mic": "XNAS",
+      "weight": 0.05,
+      "rationale": "Operates the Azure cloud platform, which hosts AI training and inference for customers, and builds Copilot AI assistants into its software.",
+      "evidence": null,
+      "security": {
+        "ticker": "MSFT",
+        "mic": "XNAS",
+        "name": "Microsoft Corporation",
+        "sector": "Technology",
+        "industry": "Software & Cloud",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Software and cloud company behind Windows, Office, the Azure cloud platform and Copilot AI assistants.",
+        "foundedYear": 1975,
+        "listedSince": null,
+        "aliases": [
+          "Azure"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "GOOGL",
+      "mic": "XNAS",
+      "weight": 0.05,
+      "rationale": "Develops the Gemini family of AI models, designs its own TPU accelerator chips and sells AI services through Google Cloud.",
+      "evidence": null,
+      "security": {
+        "ticker": "GOOGL",
+        "mic": "XNAS",
+        "name": "Alphabet Inc. (Class A)",
+        "sector": "Communication & Media",
+        "industry": "Internet Services & Cloud",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Parent of Google: search, YouTube, Android, Google Cloud and the Gemini AI models.",
+        "foundedYear": 1998,
+        "listedSince": null,
+        "aliases": [
+          "GOOG",
+          "Google"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "AMZN",
+      "mic": "XNAS",
+      "weight": 0.05,
+      "rationale": "Operates Amazon Web Services, which rents AI computing capacity, designs in-house AI chips and offers third-party models through Bedrock.",
+      "evidence": null,
+      "security": {
+        "ticker": "AMZN",
+        "mic": "XNAS",
+        "name": "Amazon.com, Inc.",
+        "sector": "Consumer Discretionary",
+        "industry": "E-commerce & Cloud",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Online retailer and operator of Amazon Web Services, a leading cloud computing platform.",
+        "foundedYear": 1994,
+        "listedSince": null,
+        "aliases": [
+          "Amazon",
+          "AWS"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "META",
+      "mic": "XNAS",
+      "weight": 0.05,
+      "rationale": "Builds large AI data centers, develops its own AI models including the Llama family, and runs AI across its apps and advertising systems.",
+      "evidence": null,
+      "security": {
+        "ticker": "META",
+        "mic": "XNAS",
+        "name": "Meta Platforms, Inc.",
+        "sector": "Communication & Media",
+        "industry": "Social Media",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Operator of Facebook, Instagram and WhatsApp, and developer of its own AI models and data centers.",
+        "foundedYear": 2004,
+        "listedSince": null,
+        "aliases": [
+          "Facebook",
+          "FB"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "ORCL",
+      "mic": "XNYS",
+      "weight": 0.05,
+      "rationale": "Operates Oracle Cloud Infrastructure, which rents large GPU clusters to AI developers, alongside its database and enterprise software.",
+      "evidence": null,
+      "security": {
+        "ticker": "ORCL",
+        "mic": "XNYS",
+        "name": "Oracle Corporation",
+        "sector": "Technology",
+        "industry": "Software & Cloud",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Database and enterprise software company that also operates the Oracle Cloud Infrastructure platform.",
+        "foundedYear": 1977,
+        "listedSince": null,
+        "aliases": [
+          "Oracle",
+          "OCI"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "AMD",
+      "mic": "XNAS",
+      "weight": 0.05,
+      "rationale": "Designs the Instinct AI accelerators and EPYC server processors used in AI data centers.",
+      "evidence": null,
+      "security": {
+        "ticker": "AMD",
+        "mic": "XNAS",
+        "name": "Advanced Micro Devices, Inc.",
+        "sector": "Technology",
+        "industry": "Semiconductors",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Designer of CPUs, GPUs and AI accelerators for PCs, servers and game consoles.",
+        "foundedYear": 1969,
+        "listedSince": null,
+        "aliases": [
+          "Advanced Micro Devices"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "MU",
+      "mic": "XNAS",
+      "weight": 0.05,
+      "rationale": "Produces the DRAM, NAND and high-bandwidth memory used in AI servers.",
+      "evidence": null,
+      "security": {
+        "ticker": "MU",
+        "mic": "XNAS",
+        "name": "Micron Technology, Inc.",
+        "sector": "Technology",
+        "industry": "Memory Semiconductors",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "US maker of DRAM, NAND flash and high-bandwidth memory chips.",
+        "foundedYear": 1978,
+        "listedSince": null,
+        "aliases": [
+          "Micron"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "ANET",
+      "mic": "XNYS",
+      "weight": 0.05,
+      "rationale": "Supplies the high-speed Ethernet switches and network operating software that connect AI and cloud data centers.",
+      "evidence": null,
+      "security": {
+        "ticker": "ANET",
+        "mic": "XNYS",
+        "name": "Arista Networks, Inc.",
+        "sector": "Technology",
+        "industry": "Networking Equipment",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Maker of high-speed Ethernet switches and network software for cloud and AI data centers.",
+        "foundedYear": 2004,
+        "listedSince": null,
+        "aliases": [
+          "Arista"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "ANT",
+      "mic": "XNAS",
+      "weight": 0.025,
+      "rationale": "Develops the Claude family of large language models and sells them to businesses and consumers through its API, apps and cloud partners.",
+      "evidence": null,
+      "security": {
+        "ticker": "ANT",
+        "mic": "XNAS",
+        "name": "Anthropic, PBC",
+        "sector": "Technology",
+        "industry": "Artificial Intelligence",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "AI research and product company that develops the Claude family of large language models.",
+        "foundedYear": 2021,
+        "listedSince": "2026-11-19",
+        "aliases": [
+          "Anthropic",
+          "Claude"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "PLTR",
+      "mic": "XNAS",
+      "weight": 0.025,
+      "rationale": "Sells data-analytics and AI software platforms (Foundry, Gotham and AIP) that let governments and companies run AI models on their own data.",
+      "evidence": null,
+      "security": {
+        "ticker": "PLTR",
+        "mic": "XNAS",
+        "name": "Palantir Technologies Inc.",
+        "sector": "Technology",
+        "industry": "Software",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Maker of data-analytics and AI software platforms for government and commercial customers.",
+        "foundedYear": 2003,
+        "listedSince": "2020-09-30",
+        "aliases": [
+          "Palantir"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "NOW",
+      "mic": "XNYS",
+      "weight": 0.025,
+      "rationale": "Sells a cloud platform for automating enterprise workflows, with AI agents and assistants built into its products.",
+      "evidence": null,
+      "security": {
+        "ticker": "NOW",
+        "mic": "XNYS",
+        "name": "ServiceNow, Inc.",
+        "sector": "Technology",
+        "industry": "Software",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Provider of a cloud platform for automating IT, employee and customer workflows.",
+        "foundedYear": 2004,
+        "listedSince": null,
+        "aliases": [
+          "ServiceNow"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "SNOW",
+      "mic": "XNYS",
+      "weight": 0.025,
+      "rationale": "Operates a cloud data platform used to store, process and serve the data behind enterprise analytics and AI applications.",
+      "evidence": null,
+      "security": {
+        "ticker": "SNOW",
+        "mic": "XNYS",
+        "name": "Snowflake Inc.",
+        "sector": "Technology",
+        "industry": "Software",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Provider of a cloud data platform for storing, sharing and analyzing data.",
+        "foundedYear": 2012,
+        "listedSince": "2020-09-16",
+        "aliases": [
+          "Snowflake"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "ARM",
+      "mic": "XNAS",
+      "weight": 0.025,
+      "rationale": "Licenses the CPU architecture and processor designs used in smartphones and in custom data-center processors for AI workloads.",
+      "evidence": null,
+      "security": {
+        "ticker": "ARM",
+        "mic": "XNAS",
+        "name": "Arm Holdings plc",
+        "sector": "Technology",
+        "industry": "Semiconductor IP",
+        "country": "GB",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "UK designer of CPU architectures licensed to chipmakers; its Nasdaq-listed shares trade as ADSs.",
+        "foundedYear": 1990,
+        "listedSince": "2023-09-14",
+        "aliases": [
+          "ARM Holdings",
+          "Arm Ltd"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "CRWV",
+      "mic": "XNAS",
+      "weight": 0.025,
+      "rationale": "Operates data centers that rent GPU computing capacity to AI developers and enterprises.",
+      "evidence": null,
+      "security": {
+        "ticker": "CRWV",
+        "mic": "XNAS",
+        "name": "CoreWeave, Inc.",
+        "sector": "Technology",
+        "industry": "Cloud Infrastructure",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Operator of data centers that rent GPU computing capacity for AI workloads.",
+        "foundedYear": 2017,
+        "listedSince": "2025-03-28",
+        "aliases": [
+          "CoreWeave"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "MRVL",
+      "mic": "XNAS",
+      "weight": 0.025,
+      "rationale": "Designs custom AI chips and the optical and networking semiconductors that link servers inside data centers.",
+      "evidence": null,
+      "security": {
+        "ticker": "MRVL",
+        "mic": "XNAS",
+        "name": "Marvell Technology, Inc.",
+        "sector": "Technology",
+        "industry": "Semiconductors",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Designer of custom, networking, optical and storage semiconductors for data centers.",
+        "foundedYear": 1995,
+        "listedSince": null,
+        "aliases": [
+          "Marvell"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "005930",
+      "mic": "XKRX",
+      "weight": 0.025,
+      "rationale": "Produces DRAM, NAND and high-bandwidth memory and runs a contract chip foundry, alongside its consumer-electronics businesses.",
+      "evidence": null,
+      "security": {
+        "ticker": "005930",
+        "mic": "XKRX",
+        "name": "Samsung Electronics Co., Ltd.",
+        "sector": "Technology",
+        "industry": "Semiconductors & Consumer Electronics",
+        "country": "KR",
+        "currency": "KRW",
+        "sizeTier": "mega",
+        "description": "South Korean maker of memory chips, smartphones, displays and appliances; also runs a chip foundry.",
+        "foundedYear": 1969,
+        "listedSince": null,
+        "aliases": [
+          "Samsung",
+          "SSNLF",
+          "SMSN"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "9988",
+      "mic": "XHKG",
+      "weight": 0.025,
+      "rationale": "Operates Alibaba Cloud, a leading cloud platform in China, and develops the Qwen family of AI models, alongside its e-commerce businesses.",
+      "evidence": null,
+      "security": {
+        "ticker": "9988",
+        "mic": "XHKG",
+        "name": "Alibaba Group Holding Limited",
+        "sector": "Consumer Discretionary",
+        "industry": "E-commerce & Cloud",
+        "country": "CN",
+        "currency": "HKD",
+        "sizeTier": "mega",
+        "description": "Chinese e-commerce group that also operates Alibaba Cloud and develops the Qwen AI models.",
+        "foundedYear": 1999,
+        "listedSince": "2019-11-26",
+        "aliases": [
+          "BABA",
+          "Alibaba",
+          "Alibaba Cloud"
+        ],
+        "confidence": "high"
+      }
+    }
+  ]
+}

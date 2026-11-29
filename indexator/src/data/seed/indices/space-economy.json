@@ -1,0 +1,440 @@
+{
+  "slug": "space-economy",
+  "name": "Space Economy Index",
+  "tagline": "Launch providers, satellite builders, earth-observation firms and satellite networks: listed companies whose main business is space.",
+  "thesis": "Reusable rockets and lower-cost satellites have turned space from a government program into a commercial industry: frequent launches, constellations that image the Earth every day, and satellite networks that connect phones, ships and aircraft. This index tracks listed companies whose main business is in orbit or getting there.\n\nA company is included when space is its principal business, in one of five roles: launch (SpaceX, Rocket Lab, Firefly Aerospace, Avio); satellite and spacecraft manufacturing and components (York Space Systems, MDA Space, Redwire); in-space infrastructure and lunar services (Intuitive Machines, Voyager Technologies); earth observation (Planet Labs, BlackSky); and satellite communications (AST SpaceMobile, Iridium, Viasat, SES, Eutelsat). All constituents are equally weighted and rebalanced quarterly, so a small specialist counts as much as the largest operator.\n\nMany space companies listed through SPAC mergers in 2021, and several once-listed names have since left the market: Maxar and Astra were taken private, Aerojet Rocketdyne and Terran Orbital were acquired by larger defense contractors, and Virgin Orbit went bankrupt. None of them is included. Also excluded: diversified defense groups such as Lockheed Martin, Northrop Grumman and Boeing, where space is one division among several (they sit in the Defense & Aerospace Index); space tourism and satellite-television businesses; and companies that are private or listed only on exchanges the platform does not support.",
+  "category": "alternative-themes",
+  "tags": [
+    "space",
+    "satellites",
+    "launch",
+    "earth-observation",
+    "satcom"
+  ],
+  "icon": "rocket",
+  "color": "sky",
+  "creator": "orbital_dan",
+  "editorPick": true,
+  "weightingMethod": "equal",
+  "rebalanceFrequency": "quarterly",
+  "currency": "USD",
+  "benchmark": "sp500",
+  "startDate": "2021-01-04",
+  "eligibility": {
+    "criteria": "Common stock (or primary-listed depositary receipts) of a company whose latest annual report or listing prospectus names space activities as its principal business: launch, satellite and spacecraft manufacturing, earth-observation data, satellite communications, or in-space infrastructure and components, with its primary listing on a supported exchange.",
+    "evidenceRequired": false,
+    "asOf": "2026-11-29",
+    "caveat": "Small space companies are often acquired, taken private or delisted, and this list was compiled without access to live exchange data on the date shown. The listings recorded for SpaceX (Nasdaq: SPCX, from 12 June 2026) and York Space Systems (NYSE: YSS, from 29 January 2026) come from the curator's notes and are flagged for confirmation, as are the other constituents marked for re-check. Redwire, Voyager, Firefly and Avio also earn revenue from defense work, and SpaceX also owns the xAI artificial-intelligence business. SES trades in Paris as fiduciary depositary receipts. Only Iridium, Viasat, SES, Eutelsat and Avio were listed at the index start date; the others listed between 2021 and 2026, so early backtest periods contain few constituents."
+  },
+  "constituents": [
+    {
+      "ticker": "SPCX",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Launch and satellite communications: builds and flies the Falcon and Starship rockets and operates the Starlink satellite broadband network.",
+      "evidence": null,
+      "security": {
+        "ticker": "SPCX",
+        "mic": "XNAS",
+        "name": "Space Exploration Technologies Corp.",
+        "sector": "Industrials",
+        "industry": "Space",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Builds and launches Falcon and Starship rockets and Dragon spacecraft and operates the Starlink satellite network.",
+        "foundedYear": 2002,
+        "listedSince": "2026-06-12",
+        "aliases": [
+          "SpaceX",
+          "Starlink",
+          "xAI"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "RKLB",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Launch: provides small-satellite launches on its Electron rocket and builds spacecraft, solar cells and other satellite components.",
+      "evidence": null,
+      "security": {
+        "ticker": "RKLB",
+        "mic": "XNAS",
+        "name": "Rocket Lab Corporation",
+        "sector": "Industrials",
+        "industry": "Space",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Launches small satellites on its Electron rocket, builds spacecraft and components and is developing the Neutron rocket.",
+        "foundedYear": 2006,
+        "listedSince": "2021-08-25",
+        "aliases": [
+          "Rocket Lab",
+          "Rocket Lab USA",
+          "Electron",
+          "Neutron"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "FLY",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Launch: builds the Alpha small-lift rocket and the Blue Ghost lander, which made a commercial Moon landing in March 2025.",
+      "evidence": null,
+      "security": {
+        "ticker": "FLY",
+        "mic": "XNAS",
+        "name": "Firefly Aerospace Inc.",
+        "sector": "Industrials",
+        "industry": "Space",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mid",
+        "description": "Builds the Alpha launch vehicle, Blue Ghost lunar landers and Elytra orbital vehicles.",
+        "foundedYear": 2017,
+        "listedSince": "2025-08-07",
+        "aliases": [
+          "Firefly",
+          "Blue Ghost"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "AVIO",
+      "mic": "XMIL",
+      "weight": null,
+      "rationale": "Launch: prime contractor for Europe's Vega C rocket and maker of the solid boosters for Ariane 6.",
+      "evidence": null,
+      "security": {
+        "ticker": "AVIO",
+        "mic": "XMIL",
+        "name": "Avio S.p.A.",
+        "sector": "Industrials",
+        "industry": "Space Launch & Propulsion",
+        "country": "IT",
+        "currency": "EUR",
+        "sizeTier": "small",
+        "description": "Italian builder of the Vega C launcher and of solid rocket motors for Ariane 6 and tactical missiles.",
+        "foundedYear": null,
+        "listedSince": null,
+        "aliases": [
+          "Avio",
+          "Vega"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "YSS",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Satellite manufacturing: produces standardized satellite platforms in volume, including for the US Space Development Agency's constellation.",
+      "evidence": null,
+      "security": {
+        "ticker": "YSS",
+        "mic": "XNYS",
+        "name": "York Space Systems Inc.",
+        "sector": "Industrials",
+        "industry": "Satellite Manufacturing",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mid",
+        "description": "Builds standardized satellite platforms, mainly for US national-security constellations.",
+        "foundedYear": 2012,
+        "listedSince": "2026-01-29",
+        "aliases": [
+          "York",
+          "York Space"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "MDA",
+      "mic": "XTSE",
+      "weight": null,
+      "rationale": "Satellite manufacturing: builds communications satellites and constellations, the Canadarm robotic arms and radar earth-observation satellites.",
+      "evidence": null,
+      "security": {
+        "ticker": "MDA",
+        "mic": "XTSE",
+        "name": "MDA Space Ltd.",
+        "sector": "Industrials",
+        "industry": "Satellite Systems & Space Robotics",
+        "country": "CA",
+        "currency": "CAD",
+        "sizeTier": "mid",
+        "description": "Canadian maker of satellites, space robotics including the Canadarm family, and earth-observation systems.",
+        "foundedYear": 1969,
+        "listedSince": "2021-04-07",
+        "aliases": [
+          "MDA",
+          "MDA Ltd.",
+          "MacDonald Dettwiler"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "RDW",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Components: makes roll-out solar arrays, deployable structures, sensors and other hardware used on satellites and space stations.",
+      "evidence": null,
+      "security": {
+        "ticker": "RDW",
+        "mic": "XNYS",
+        "name": "Redwire Corporation",
+        "sector": "Industrials",
+        "industry": "Space",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "small",
+        "description": "Supplies space infrastructure such as solar arrays, spacecraft and components, plus uncrewed aircraft systems.",
+        "foundedYear": 2020,
+        "listedSince": "2021-09-03",
+        "aliases": [
+          "Redwire",
+          "Redwire Space",
+          "Edge Autonomy"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "LUNR",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Space infrastructure: builds and flies commercial lunar landers for NASA and is developing lunar data-relay services.",
+      "evidence": null,
+      "security": {
+        "ticker": "LUNR",
+        "mic": "XNAS",
+        "name": "Intuitive Machines, Inc.",
+        "sector": "Industrials",
+        "industry": "Space",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mid",
+        "description": "Builds lunar landers and provides lunar delivery, data relay and space infrastructure services for NASA and others.",
+        "foundedYear": 2013,
+        "listedSince": "2023-02-14",
+        "aliases": [
+          "Intuitive Machines"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "VOYG",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Space infrastructure: leads the Starlab commercial space station project and supplies space and defense subsystems.",
+      "evidence": null,
+      "security": {
+        "ticker": "VOYG",
+        "mic": "XNYS",
+        "name": "Voyager Technologies, Inc.",
+        "sector": "Industrials",
+        "industry": "Space Infrastructure",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "small",
+        "description": "Defense and space technology company leading development of the Starlab commercial space station.",
+        "foundedYear": 2019,
+        "listedSince": "2025-06-11",
+        "aliases": [
+          "Voyager",
+          "Voyager Space",
+          "Starlab"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "PL",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Earth observation: operates hundreds of imaging satellites that photograph the Earth's landmass daily and sells the data by subscription.",
+      "evidence": null,
+      "security": {
+        "ticker": "PL",
+        "mic": "XNYS",
+        "name": "Planet Labs PBC",
+        "sector": "Industrials",
+        "industry": "Space",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mid",
+        "description": "Operates a fleet of Earth-imaging satellites and sells daily imagery and geospatial data services.",
+        "foundedYear": 2010,
+        "listedSince": "2021-12-08",
+        "aliases": [
+          "Planet",
+          "Planet Labs"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "BKSY",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Earth observation: operates a constellation of high-revisit imaging satellites and an analytics platform used by defense and intelligence agencies.",
+      "evidence": null,
+      "security": {
+        "ticker": "BKSY",
+        "mic": "XNYS",
+        "name": "BlackSky Technology Inc.",
+        "sector": "Industrials",
+        "industry": "Earth Observation",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "small",
+        "description": "Operates high-revisit imaging satellites and sells imagery and analytics, mainly to government customers.",
+        "foundedYear": 2014,
+        "listedSince": "2021-09-10",
+        "aliases": [
+          "BlackSky",
+          "Osprey Technology Acquisition"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "ASTS",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Satellite communications: builds and operates a low-Earth-orbit constellation designed to connect directly to standard mobile phones.",
+      "evidence": null,
+      "security": {
+        "ticker": "ASTS",
+        "mic": "XNAS",
+        "name": "AST SpaceMobile, Inc.",
+        "sector": "Communication & Media",
+        "industry": "Satellite Communications",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Builds a satellite constellation designed to deliver cellular broadband directly to standard smartphones.",
+        "foundedYear": 2017,
+        "listedSince": "2021-04-07",
+        "aliases": [
+          "AST & Science",
+          "SpaceMobile"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "IRDM",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Satellite communications: runs a low-Earth-orbit constellation offering voice and data coverage over the whole planet, including the poles.",
+      "evidence": null,
+      "security": {
+        "ticker": "IRDM",
+        "mic": "XNAS",
+        "name": "Iridium Communications Inc.",
+        "sector": "Communication & Media",
+        "industry": "Satellite Communications",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mid",
+        "description": "Operates a low-Earth-orbit satellite network providing global voice, data and tracking services.",
+        "foundedYear": 2001,
+        "listedSince": null,
+        "aliases": [
+          "Iridium"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "VSAT",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Satellite communications: operates geostationary broadband satellites, including the Inmarsat fleet, for aircraft, ships and governments.",
+      "evidence": null,
+      "security": {
+        "ticker": "VSAT",
+        "mic": "XNAS",
+        "name": "Viasat, Inc.",
+        "sector": "Technology",
+        "industry": "Satellite Communications",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mid",
+        "description": "Satellite broadband operator serving aviation, maritime, government and home users; owner of Inmarsat.",
+        "foundedYear": 1986,
+        "listedSince": null,
+        "aliases": [
+          "Viasat",
+          "ViaSat",
+          "Inmarsat"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "SESG",
+      "mic": "XPAR",
+      "weight": null,
+      "rationale": "Satellite communications: operates geostationary and medium-Earth-orbit satellites for video broadcasting, data networks and governments.",
+      "evidence": null,
+      "security": {
+        "ticker": "SESG",
+        "mic": "XPAR",
+        "name": "SES S.A.",
+        "sector": "Communication & Media",
+        "industry": "Satellite Communications",
+        "country": "LU",
+        "currency": "EUR",
+        "sizeTier": "mid",
+        "description": "Luxembourg satellite operator with geostationary and medium-Earth-orbit fleets; acquired Intelsat in 2025.",
+        "foundedYear": 1985,
+        "listedSince": null,
+        "aliases": [
+          "SES",
+          "Intelsat",
+          "O3b",
+          "SGBAF"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "ETL",
+      "mic": "XPAR",
+      "weight": null,
+      "rationale": "Satellite communications: operates geostationary satellites and the OneWeb low-Earth-orbit broadband constellation.",
+      "evidence": null,
+      "security": {
+        "ticker": "ETL",
+        "mic": "XPAR",
+        "name": "Eutelsat Communications S.A.",
+        "sector": "Communication & Media",
+        "industry": "Satellite Communications",
+        "country": "FR",
+        "currency": "EUR",
+        "sizeTier": "mid",
+        "description": "French satellite operator combining geostationary satellites with the OneWeb low-Earth-orbit constellation.",
+        "foundedYear": 1977,
+        "listedSince": null,
+        "aliases": [
+          "Eutelsat",
+          "Eutelsat Group",
+          "OneWeb",
+          "ETCMY"
+        ],
+        "confidence": "check"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1598 @@
+{
+  "region": "us-tech-comm",
+  "asOf": "2026-11-29",
+  "securities": [
+    {
+      "ticker": "GOOGL",
+      "mic": "XNAS",
+      "name": "Alphabet Inc.",
+      "sector": "Communication & Media",
+      "industry": "Interactive Media",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Parent of Google, operating search, YouTube, Android, Google Cloud and the Gemini AI models.",
+      "foundedYear": 1998,
+      "listedSince": null,
+      "aliases": [
+        "Google",
+        "GOOG",
+        "YouTube",
+        "Waymo"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "APP",
+      "mic": "XNAS",
+      "name": "AppLovin Corporation",
+      "sector": "Communication & Media",
+      "industry": "Advertising Technology",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates an AI-driven advertising platform that helps mobile app and e-commerce advertisers acquire users.",
+      "foundedYear": 2012,
+      "listedSince": "2021-04-15",
+      "aliases": [
+        "AppLovin"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ASTS",
+      "mic": "XNAS",
+      "name": "AST SpaceMobile, Inc.",
+      "sector": "Communication & Media",
+      "industry": "Satellite Communications",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Builds a satellite constellation designed to deliver cellular broadband directly to standard smartphones.",
+      "foundedYear": 2017,
+      "listedSince": "2021-04-07",
+      "aliases": [
+        "AST & Science",
+        "SpaceMobile"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "T",
+      "mic": "XNYS",
+      "name": "AT&T Inc.",
+      "sector": "Communication & Media",
+      "industry": "Telecom",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides wireless, fiber broadband and business connectivity services in the United States.",
+      "foundedYear": 1983,
+      "listedSince": null,
+      "aliases": [
+        "ATT",
+        "AT and T"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CHTR",
+      "mic": "XNAS",
+      "name": "Charter Communications, Inc.",
+      "sector": "Communication & Media",
+      "industry": "Cable & Broadband",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Cable operator selling broadband, TV and mobile services under the Spectrum brand; combined with Cox Communications in 2026.",
+      "foundedYear": 1993,
+      "listedSince": null,
+      "aliases": [
+        "Charter",
+        "Spectrum",
+        "Cox Communications"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CMCSA",
+      "mic": "XNAS",
+      "name": "Comcast Corporation",
+      "sector": "Communication & Media",
+      "industry": "Cable & Broadband",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates Xfinity broadband and cable, NBCUniversal film and TV, Peacock streaming and Universal theme parks.",
+      "foundedYear": 1963,
+      "listedSince": null,
+      "aliases": [
+        "Comcast",
+        "Xfinity",
+        "NBCUniversal",
+        "Peacock"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ECHO",
+      "mic": "XNAS",
+      "name": "EchoStar Corporation",
+      "sector": "Communication & Media",
+      "industry": "Satellite Communications",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates DISH TV, Sling TV, Boost Mobile wireless and Hughes satellite broadband services.",
+      "foundedYear": 1980,
+      "listedSince": null,
+      "aliases": [
+        "SATS",
+        "DISH Network",
+        "DISH",
+        "Hughes",
+        "Boost Mobile",
+        "Sling TV"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "FOXA",
+      "mic": "XNAS",
+      "name": "Fox Corporation",
+      "sector": "Communication & Media",
+      "industry": "Media & Entertainment",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Owns Fox News, the FOX broadcast network, Fox Sports and the Tubi and Roku streaming platforms.",
+      "foundedYear": 2019,
+      "listedSince": "2019-03-19",
+      "aliases": [
+        "FOX",
+        "Fox News",
+        "Tubi",
+        "Roku",
+        "ROKU"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "LYV",
+      "mic": "XNYS",
+      "name": "Live Nation Entertainment, Inc.",
+      "sector": "Communication & Media",
+      "industry": "Live Entertainment",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Promotes concerts, operates live music venues and runs the Ticketmaster ticketing platform.",
+      "foundedYear": 2010,
+      "listedSince": null,
+      "aliases": [
+        "Live Nation",
+        "Ticketmaster"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "META",
+      "mic": "XNAS",
+      "name": "Meta Platforms, Inc.",
+      "sector": "Communication & Media",
+      "industry": "Interactive Media",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Operates Facebook, Instagram, WhatsApp and Messenger and develops AI models and mixed-reality devices.",
+      "foundedYear": 2004,
+      "listedSince": null,
+      "aliases": [
+        "Facebook",
+        "FB",
+        "Instagram",
+        "WhatsApp"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "NFLX",
+      "mic": "XNAS",
+      "name": "Netflix, Inc.",
+      "sector": "Communication & Media",
+      "industry": "Streaming",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Operates a global subscription streaming service for films, series, games and live events.",
+      "foundedYear": 1997,
+      "listedSince": null,
+      "aliases": [
+        "Netflix"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "NWSA",
+      "mic": "XNAS",
+      "name": "News Corporation",
+      "sector": "Communication & Media",
+      "industry": "Publishing",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Publishes The Wall Street Journal and other news titles; owns Dow Jones, HarperCollins and digital real estate sites.",
+      "foundedYear": 2013,
+      "listedSince": null,
+      "aliases": [
+        "News Corp",
+        "NWS",
+        "Dow Jones",
+        "Wall Street Journal",
+        "WSJ",
+        "HarperCollins"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "OMC",
+      "mic": "XNYS",
+      "name": "Omnicom Group Inc.",
+      "sector": "Communication & Media",
+      "industry": "Advertising",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Global advertising, marketing and communications holding company; acquired Interpublic Group in 2025.",
+      "foundedYear": 1986,
+      "listedSince": null,
+      "aliases": [
+        "Omnicom",
+        "Interpublic",
+        "IPG"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "PINS",
+      "mic": "XNYS",
+      "name": "Pinterest, Inc.",
+      "sector": "Communication & Media",
+      "industry": "Interactive Media",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates a visual discovery platform where users save and shop ideas, funded by advertising.",
+      "foundedYear": 2010,
+      "listedSince": "2019-04-18",
+      "aliases": [
+        "Pinterest"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "RDDT",
+      "mic": "XNYS",
+      "name": "Reddit, Inc.",
+      "sector": "Communication & Media",
+      "industry": "Interactive Media",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates an online network of user-moderated communities, earning revenue from advertising and data licensing.",
+      "foundedYear": 2005,
+      "listedSince": "2024-03-21",
+      "aliases": [
+        "Reddit"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "RBLX",
+      "mic": "XNYS",
+      "name": "Roblox Corporation",
+      "sector": "Communication & Media",
+      "industry": "Gaming",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates an online platform where users create, share and play 3D games and experiences.",
+      "foundedYear": 2004,
+      "listedSince": "2021-03-10",
+      "aliases": [
+        "Roblox"
+      ],
+      "confidence": "check"
+    },
+    {
+      "ticker": "SKYD",
+      "mic": "XNYS",
+      "name": "Skydance Corporation",
+      "sector": "Communication & Media",
+      "industry": "Media & Entertainment",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Media company combining Paramount and Warner Bros. Discovery; owns film studios, CBS, CNN, HBO Max and Paramount+.",
+      "foundedYear": null,
+      "listedSince": "2025-08-07",
+      "aliases": [
+        "Paramount Skydance",
+        "PSKY",
+        "Paramount",
+        "Paramount Global",
+        "PARA",
+        "Warner Bros. Discovery",
+        "WBD",
+        "Warner Bros.",
+        "HBO",
+        "CBS"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "SNAP",
+      "mic": "XNYS",
+      "name": "Snap Inc.",
+      "sector": "Communication & Media",
+      "industry": "Interactive Media",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates the Snapchat camera and messaging app and develops augmented-reality products.",
+      "foundedYear": 2011,
+      "listedSince": null,
+      "aliases": [
+        "Snapchat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "SPOT",
+      "mic": "XNYS",
+      "name": "Spotify Technology S.A.",
+      "sector": "Communication & Media",
+      "industry": "Streaming",
+      "country": "SE",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates a subscription and ad-supported audio streaming service for music, podcasts and audiobooks.",
+      "foundedYear": 2006,
+      "listedSince": "2018-04-03",
+      "aliases": [
+        "Spotify"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "TMUS",
+      "mic": "XNAS",
+      "name": "T-Mobile US, Inc.",
+      "sector": "Communication & Media",
+      "industry": "Telecom",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Provides wireless voice, data and home broadband services in the United States.",
+      "foundedYear": 1994,
+      "listedSince": null,
+      "aliases": [
+        "T-Mobile",
+        "Sprint",
+        "Metro by T-Mobile"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "TTWO",
+      "mic": "XNAS",
+      "name": "Take-Two Interactive Software, Inc.",
+      "sector": "Communication & Media",
+      "industry": "Gaming",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Publishes video games through Rockstar Games, 2K and Zynga, including Grand Theft Auto and NBA 2K.",
+      "foundedYear": 1993,
+      "listedSince": null,
+      "aliases": [
+        "Take-Two",
+        "Rockstar Games",
+        "2K",
+        "Zynga",
+        "GTA"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "NYT",
+      "mic": "XNYS",
+      "name": "The New York Times Company",
+      "sector": "Communication & Media",
+      "industry": "Publishing",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Publishes The New York Times and digital subscription products including The Athletic, Games and Cooking.",
+      "foundedYear": 1851,
+      "listedSince": null,
+      "aliases": [
+        "New York Times",
+        "NYTimes"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "DIS",
+      "mic": "XNYS",
+      "name": "The Walt Disney Company",
+      "sector": "Communication & Media",
+      "industry": "Media & Entertainment",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates film and TV studios, Disney+, Hulu and ESPN, plus theme parks, resorts and cruise lines.",
+      "foundedYear": 1923,
+      "listedSince": null,
+      "aliases": [
+        "Disney",
+        "ESPN",
+        "Hulu",
+        "Pixar",
+        "Marvel"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "TKO",
+      "mic": "XNYS",
+      "name": "TKO Group Holdings, Inc.",
+      "sector": "Communication & Media",
+      "industry": "Live Entertainment",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Owns the UFC and WWE combat sports and entertainment properties.",
+      "foundedYear": 2023,
+      "listedSince": "2023-09-12",
+      "aliases": [
+        "UFC",
+        "WWE",
+        "World Wrestling Entertainment"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "VZ",
+      "mic": "XNYS",
+      "name": "Verizon Communications Inc.",
+      "sector": "Communication & Media",
+      "industry": "Telecom",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides wireless, fiber broadband and enterprise network services in the United States.",
+      "foundedYear": 1983,
+      "listedSince": null,
+      "aliases": [
+        "Verizon",
+        "Fios",
+        "Frontier Communications"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "VSNT",
+      "mic": "XNAS",
+      "name": "Versant Media Group, Inc.",
+      "sector": "Communication & Media",
+      "industry": "Media & Entertainment",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mid",
+      "description": "Owns cable networks and digital brands spun off from Comcast, including CNBC, MS NOW, USA Network and Golf Channel.",
+      "foundedYear": null,
+      "listedSince": "2026-01-05",
+      "aliases": [
+        "Versant",
+        "CNBC",
+        "MSNBC",
+        "MS NOW"
+      ],
+      "confidence": "check"
+    },
+    {
+      "ticker": "WMG",
+      "mic": "XNAS",
+      "name": "Warner Music Group Corp.",
+      "sector": "Communication & Media",
+      "industry": "Music",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates record labels such as Atlantic and Warner Records and the Warner Chappell music publishing business.",
+      "foundedYear": 1958,
+      "listedSince": "2020-06-03",
+      "aliases": [
+        "Warner Music",
+        "Atlantic Records",
+        "Warner Chappell"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ACN",
+      "mic": "XNYS",
+      "name": "Accenture plc",
+      "sector": "Technology",
+      "industry": "IT Services",
+      "country": "IE",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides consulting, technology, outsourcing and managed services to enterprises worldwide.",
+      "foundedYear": 1989,
+      "listedSince": null,
+      "aliases": [
+        "Accenture",
+        "Andersen Consulting"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ADBE",
+      "mic": "XNAS",
+      "name": "Adobe Inc.",
+      "sector": "Technology",
+      "industry": "Enterprise Software",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Develops creative, document and marketing software including Photoshop, Acrobat and Experience Cloud.",
+      "foundedYear": 1982,
+      "listedSince": null,
+      "aliases": [
+        "Adobe",
+        "Photoshop",
+        "Acrobat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "AMD",
+      "mic": "XNAS",
+      "name": "Advanced Micro Devices, Inc.",
+      "sector": "Technology",
+      "industry": "Semiconductors",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Designs CPUs, GPUs and AI accelerators for PCs, data centers, gaming consoles and embedded systems.",
+      "foundedYear": 1969,
+      "listedSince": null,
+      "aliases": [
+        "AMD",
+        "Ryzen",
+        "Xilinx"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "APH",
+      "mic": "XNYS",
+      "name": "Amphenol Corporation",
+      "sector": "Technology",
+      "industry": "Electronic Components",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Manufactures electrical, electronic and fiber-optic connectors, cables, antennas and sensors.",
+      "foundedYear": 1932,
+      "listedSince": null,
+      "aliases": [
+        "Amphenol"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ADI",
+      "mic": "XNAS",
+      "name": "Analog Devices, Inc.",
+      "sector": "Technology",
+      "industry": "Semiconductors",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Designs analog, mixed-signal and power management chips for industrial, automotive and communications uses.",
+      "foundedYear": 1965,
+      "listedSince": null,
+      "aliases": [
+        "ADI",
+        "Maxim Integrated",
+        "Linear Technology"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ANT",
+      "mic": "XNAS",
+      "name": "Anthropic PBC",
+      "sector": "Technology",
+      "industry": "Artificial Intelligence",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "AI company that develops the Claude family of large language models for consumers, developers and enterprises.",
+      "foundedYear": 2021,
+      "listedSince": "2026-11-19",
+      "aliases": [
+        "Anthropic",
+        "Claude"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "AAPL",
+      "mic": "XNAS",
+      "name": "Apple Inc.",
+      "sector": "Technology",
+      "industry": "Consumer Electronics",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Designs the iPhone, Mac, iPad and wearables and sells related software and services.",
+      "foundedYear": 1976,
+      "listedSince": null,
+      "aliases": [
+        "Apple",
+        "iPhone"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "AMAT",
+      "mic": "XNAS",
+      "name": "Applied Materials, Inc.",
+      "sector": "Technology",
+      "industry": "Semiconductor Equipment",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Supplies deposition, etch and other manufacturing equipment and services to chip and display makers.",
+      "foundedYear": 1967,
+      "listedSince": null,
+      "aliases": [
+        "Applied Materials"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ANET",
+      "mic": "XNYS",
+      "name": "Arista Networks, Inc.",
+      "sector": "Technology",
+      "industry": "Networking Equipment",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Sells cloud networking switches, routers and software for data centers and AI clusters.",
+      "foundedYear": 2004,
+      "listedSince": null,
+      "aliases": [
+        "Arista"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ARM",
+      "mic": "XNAS",
+      "name": "Arm Holdings plc",
+      "sector": "Technology",
+      "industry": "Semiconductors",
+      "country": "GB",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Designs and licenses CPU architectures and chip designs used in smartphones, data centers and embedded devices.",
+      "foundedYear": 1990,
+      "listedSince": "2023-09-14",
+      "aliases": [
+        "Arm",
+        "ARM Holdings"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ALAB",
+      "mic": "XNAS",
+      "name": "Astera Labs, Inc.",
+      "sector": "Technology",
+      "industry": "Semiconductors",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Designs semiconductor connectivity chips and modules for AI and cloud data center infrastructure.",
+      "foundedYear": 2017,
+      "listedSince": "2024-03-20",
+      "aliases": [
+        "Astera"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ADSK",
+      "mic": "XNAS",
+      "name": "Autodesk, Inc.",
+      "sector": "Technology",
+      "industry": "Design Software",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Develops design and engineering software such as AutoCAD, Revit and Fusion for construction, manufacturing and media.",
+      "foundedYear": 1982,
+      "listedSince": null,
+      "aliases": [
+        "Autodesk",
+        "AutoCAD"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "AVGO",
+      "mic": "XNAS",
+      "name": "Broadcom Inc.",
+      "sector": "Technology",
+      "industry": "Semiconductors",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Designs networking, wireless and custom AI chips and sells infrastructure software including VMware.",
+      "foundedYear": 1961,
+      "listedSince": null,
+      "aliases": [
+        "Broadcom",
+        "Avago",
+        "VMware"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CDNS",
+      "mic": "XNAS",
+      "name": "Cadence Design Systems, Inc.",
+      "sector": "Technology",
+      "industry": "Electronic Design Automation",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Develops electronic design automation software, hardware and IP for chip and system design.",
+      "foundedYear": 1988,
+      "listedSince": null,
+      "aliases": [
+        "Cadence"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CBRS",
+      "mic": "XNAS",
+      "name": "Cerebras Systems Inc.",
+      "sector": "Technology",
+      "industry": "Semiconductors",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Designs wafer-scale AI processors and systems and offers AI inference through its cloud service.",
+      "foundedYear": 2015,
+      "listedSince": "2026-05-14",
+      "aliases": [
+        "Cerebras"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CSCO",
+      "mic": "XNAS",
+      "name": "Cisco Systems, Inc.",
+      "sector": "Technology",
+      "industry": "Networking Equipment",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Sells networking hardware and security, collaboration and observability software, including Splunk.",
+      "foundedYear": 1984,
+      "listedSince": null,
+      "aliases": [
+        "Cisco",
+        "Splunk",
+        "Webex"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "NET",
+      "mic": "XNYS",
+      "name": "Cloudflare, Inc.",
+      "sector": "Technology",
+      "industry": "Infrastructure Software",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates a global network providing content delivery, security and developer platform services.",
+      "foundedYear": 2009,
+      "listedSince": "2019-09-13",
+      "aliases": [
+        "Cloudflare"
+      ],
+      "confidence": "check"
+    },
+    {
+      "ticker": "CRWV",
+      "mic": "XNAS",
+      "name": "CoreWeave, Inc.",
+      "sector": "Technology",
+      "industry": "Cloud Infrastructure",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates GPU-based cloud data centers rented to AI labs and enterprises for model training and inference.",
+      "foundedYear": 2017,
+      "listedSince": "2025-03-28",
+      "aliases": [
+        "CoreWeave"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "GLW",
+      "mic": "XNYS",
+      "name": "Corning Incorporated",
+      "sector": "Technology",
+      "industry": "Electronic Components",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Makes specialty glass, optical fiber and ceramics for data centers, displays, mobile devices and autos.",
+      "foundedYear": 1851,
+      "listedSince": null,
+      "aliases": [
+        "Corning",
+        "Gorilla Glass"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CRWD",
+      "mic": "XNAS",
+      "name": "CrowdStrike Holdings, Inc.",
+      "sector": "Technology",
+      "industry": "Cybersecurity",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides the cloud-based Falcon platform for endpoint, cloud workload and identity security.",
+      "foundedYear": 2011,
+      "listedSince": "2019-06-12",
+      "aliases": [
+        "CrowdStrike",
+        "Falcon"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "DDOG",
+      "mic": "XNAS",
+      "name": "Datadog, Inc.",
+      "sector": "Technology",
+      "industry": "Infrastructure Software",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides a cloud monitoring, observability and security platform for applications and infrastructure.",
+      "foundedYear": 2010,
+      "listedSince": "2019-09-19",
+      "aliases": [
+        "Datadog"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "DELL",
+      "mic": "XNYS",
+      "name": "Dell Technologies Inc.",
+      "sector": "Technology",
+      "industry": "Computer Hardware",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Sells PCs, servers including AI systems, storage and related IT infrastructure services.",
+      "foundedYear": 1984,
+      "listedSince": "2018-12-28",
+      "aliases": [
+        "Dell",
+        "Dell EMC",
+        "Alienware"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "P",
+      "mic": "XNYS",
+      "name": "Everpure, Inc.",
+      "sector": "Technology",
+      "industry": "Data Storage",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Sells all-flash data storage hardware, software and subscription services; formerly Pure Storage.",
+      "foundedYear": 2009,
+      "listedSince": null,
+      "aliases": [
+        "Pure Storage",
+        "PSTG"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "FIG",
+      "mic": "XNYS",
+      "name": "Figma, Inc.",
+      "sector": "Technology",
+      "industry": "Design Software",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides a browser-based collaborative platform for interface design, prototyping and product development.",
+      "foundedYear": 2012,
+      "listedSince": "2025-07-31",
+      "aliases": [
+        "Figma"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "FISV",
+      "mic": "XNAS",
+      "name": "Fiserv, Inc.",
+      "sector": "Technology",
+      "industry": "Payments",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides payment processing, core banking technology and the Clover point-of-sale platform.",
+      "foundedYear": 1984,
+      "listedSince": null,
+      "aliases": [
+        "FI",
+        "Clover",
+        "First Data"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "FTNT",
+      "mic": "XNAS",
+      "name": "Fortinet, Inc.",
+      "sector": "Technology",
+      "industry": "Cybersecurity",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Sells FortiGate firewalls and network, cloud and endpoint security products and services.",
+      "foundedYear": 2000,
+      "listedSince": null,
+      "aliases": [
+        "Fortinet",
+        "FortiGate"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "HPE",
+      "mic": "XNYS",
+      "name": "Hewlett Packard Enterprise Company",
+      "sector": "Technology",
+      "industry": "Computer Hardware",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Sells servers, networking, storage and hybrid cloud services to enterprises; owns Juniper Networks.",
+      "foundedYear": 2015,
+      "listedSince": null,
+      "aliases": [
+        "HP Enterprise",
+        "Juniper Networks",
+        "Aruba"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "HPQ",
+      "mic": "XNYS",
+      "name": "HP Inc.",
+      "sector": "Technology",
+      "industry": "Computer Hardware",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Sells personal computers, printers and related supplies and services.",
+      "foundedYear": 1939,
+      "listedSince": null,
+      "aliases": [
+        "Hewlett-Packard",
+        "HP"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "INTC",
+      "mic": "XNAS",
+      "name": "Intel Corporation",
+      "sector": "Technology",
+      "industry": "Semiconductors",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Designs and manufactures CPUs and other chips for PCs and data centers and operates a chip foundry business.",
+      "foundedYear": 1968,
+      "listedSince": null,
+      "aliases": [
+        "Intel"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "IBM",
+      "mic": "XNYS",
+      "name": "International Business Machines Corporation",
+      "sector": "Technology",
+      "industry": "IT Services",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Provides hybrid cloud and AI software, consulting services, mainframes and Red Hat open-source platforms.",
+      "foundedYear": 1911,
+      "listedSince": null,
+      "aliases": [
+        "IBM",
+        "Red Hat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "INTU",
+      "mic": "XNAS",
+      "name": "Intuit Inc.",
+      "sector": "Technology",
+      "industry": "Enterprise Software",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Develops financial software including TurboTax, QuickBooks, Credit Karma and Mailchimp.",
+      "foundedYear": 1983,
+      "listedSince": null,
+      "aliases": [
+        "TurboTax",
+        "QuickBooks",
+        "Credit Karma",
+        "Mailchimp"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "IONQ",
+      "mic": "XNYS",
+      "name": "IonQ, Inc.",
+      "sector": "Technology",
+      "industry": "Quantum Computing",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Develops trapped-ion quantum computers and quantum networking systems, accessible through cloud platforms.",
+      "foundedYear": 2015,
+      "listedSince": "2021-10-01",
+      "aliases": [
+        "IonQ"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "KLAC",
+      "mic": "XNAS",
+      "name": "KLA Corporation",
+      "sector": "Technology",
+      "industry": "Semiconductor Equipment",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Supplies process control, inspection and metrology equipment for semiconductor manufacturing.",
+      "foundedYear": 1975,
+      "listedSince": null,
+      "aliases": [
+        "KLA",
+        "KLA-Tencor"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "LRCX",
+      "mic": "XNAS",
+      "name": "Lam Research Corporation",
+      "sector": "Technology",
+      "industry": "Semiconductor Equipment",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Supplies wafer etch and deposition equipment and services to semiconductor manufacturers.",
+      "foundedYear": 1980,
+      "listedSince": null,
+      "aliases": [
+        "Lam",
+        "Lam Research"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MRVL",
+      "mic": "XNAS",
+      "name": "Marvell Technology, Inc.",
+      "sector": "Technology",
+      "industry": "Semiconductors",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Designs data infrastructure chips including custom AI accelerators, optical DSPs and networking silicon.",
+      "foundedYear": 1995,
+      "listedSince": null,
+      "aliases": [
+        "Marvell"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MU",
+      "mic": "XNAS",
+      "name": "Micron Technology, Inc.",
+      "sector": "Technology",
+      "industry": "Semiconductors",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Manufactures DRAM, NAND and high-bandwidth memory chips for data centers, PCs and mobile devices.",
+      "foundedYear": 1978,
+      "listedSince": null,
+      "aliases": [
+        "Micron",
+        "Crucial"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MSFT",
+      "mic": "XNAS",
+      "name": "Microsoft Corporation",
+      "sector": "Technology",
+      "industry": "Enterprise Software",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Develops Windows, Office, the Azure cloud platform, Copilot AI tools, LinkedIn and Xbox.",
+      "foundedYear": 1975,
+      "listedSince": null,
+      "aliases": [
+        "Microsoft",
+        "Azure",
+        "Windows",
+        "Xbox",
+        "LinkedIn"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MSI",
+      "mic": "XNYS",
+      "name": "Motorola Solutions, Inc.",
+      "sector": "Technology",
+      "industry": "Communications Equipment",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides public safety radios, video security systems and command center software.",
+      "foundedYear": 1928,
+      "listedSince": null,
+      "aliases": [
+        "Motorola"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "NVDA",
+      "mic": "XNAS",
+      "name": "NVIDIA Corporation",
+      "sector": "Technology",
+      "industry": "Semiconductors",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Designs GPUs, AI accelerators, networking gear and software used in data centers, PCs, robots and vehicles.",
+      "foundedYear": 1993,
+      "listedSince": null,
+      "aliases": [
+        "Nvidia",
+        "GeForce"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "OKTA",
+      "mic": "XNAS",
+      "name": "Okta, Inc.",
+      "sector": "Technology",
+      "industry": "Cybersecurity",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides cloud-based identity and access management software for workforces and customers.",
+      "foundedYear": 2009,
+      "listedSince": null,
+      "aliases": [
+        "Okta",
+        "Auth0"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ORCL",
+      "mic": "XNYS",
+      "name": "Oracle Corporation",
+      "sector": "Technology",
+      "industry": "Enterprise Software",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Sells database software, enterprise applications and Oracle Cloud Infrastructure services.",
+      "foundedYear": 1977,
+      "listedSince": null,
+      "aliases": [
+        "Oracle",
+        "OCI",
+        "NetSuite"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "PLTR",
+      "mic": "XNAS",
+      "name": "Palantir Technologies Inc.",
+      "sector": "Technology",
+      "industry": "Enterprise Software",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Builds data analytics and AI software platforms (Gotham, Foundry, AIP) for governments and enterprises.",
+      "foundedYear": 2003,
+      "listedSince": "2020-09-30",
+      "aliases": [
+        "Palantir"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "PANW",
+      "mic": "XNAS",
+      "name": "Palo Alto Networks, Inc.",
+      "sector": "Technology",
+      "industry": "Cybersecurity",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides network firewalls, cloud security and AI-driven security operations platforms.",
+      "foundedYear": 2005,
+      "listedSince": null,
+      "aliases": [
+        "Palo Alto",
+        "PAN"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "QCOM",
+      "mic": "XNAS",
+      "name": "Qualcomm Incorporated",
+      "sector": "Technology",
+      "industry": "Semiconductors",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Designs Snapdragon mobile, PC and automotive chips and licenses wireless technology patents.",
+      "foundedYear": 1985,
+      "listedSince": null,
+      "aliases": [
+        "Qualcomm",
+        "Snapdragon"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "QNT",
+      "mic": "XNAS",
+      "name": "Quantinuum",
+      "sector": "Technology",
+      "industry": "Quantum Computing",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mid",
+      "description": "Builds trapped-ion quantum computers and quantum software; formed from Honeywell Quantum Solutions and Cambridge Quantum.",
+      "foundedYear": 2021,
+      "listedSince": "2026-06-04",
+      "aliases": [
+        "Honeywell Quantum Solutions",
+        "Cambridge Quantum"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CRM",
+      "mic": "XNYS",
+      "name": "Salesforce, Inc.",
+      "sector": "Technology",
+      "industry": "Enterprise Software",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides cloud customer relationship management software, Slack, Tableau and the Agentforce AI platform.",
+      "foundedYear": 1999,
+      "listedSince": null,
+      "aliases": [
+        "Salesforce",
+        "Slack",
+        "Tableau",
+        "MuleSoft"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "SNDK",
+      "mic": "XNAS",
+      "name": "Sandisk Corporation",
+      "sector": "Technology",
+      "industry": "Data Storage",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Makes NAND flash memory, solid-state drives and storage products; spun off from Western Digital in 2025.",
+      "foundedYear": 1988,
+      "listedSince": "2025-02-24",
+      "aliases": [
+        "SanDisk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "STX",
+      "mic": "XNAS",
+      "name": "Seagate Technology Holdings plc",
+      "sector": "Technology",
+      "industry": "Data Storage",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Manufactures hard disk drives and mass-capacity storage systems for data centers and devices.",
+      "foundedYear": 1978,
+      "listedSince": null,
+      "aliases": [
+        "Seagate"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "NOW",
+      "mic": "XNYS",
+      "name": "ServiceNow, Inc.",
+      "sector": "Technology",
+      "industry": "Enterprise Software",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides a cloud platform for automating IT, employee and customer service workflows.",
+      "foundedYear": 2004,
+      "listedSince": null,
+      "aliases": [
+        "ServiceNow"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "SNOW",
+      "mic": "XNYS",
+      "name": "Snowflake Inc.",
+      "sector": "Technology",
+      "industry": "Infrastructure Software",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides a cloud data platform for data warehousing, analytics, data sharing and AI applications.",
+      "foundedYear": 2012,
+      "listedSince": "2020-09-16",
+      "aliases": [
+        "Snowflake"
+      ],
+      "confidence": "check"
+    },
+    {
+      "ticker": "SMCI",
+      "mic": "XNAS",
+      "name": "Super Micro Computer, Inc.",
+      "sector": "Technology",
+      "industry": "Computer Hardware",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Builds servers, AI and GPU rack systems and storage hardware for data centers.",
+      "foundedYear": 1993,
+      "listedSince": null,
+      "aliases": [
+        "Supermicro"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "SNPS",
+      "mic": "XNAS",
+      "name": "Synopsys, Inc.",
+      "sector": "Technology",
+      "industry": "Electronic Design Automation",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Develops electronic design automation software, semiconductor IP and Ansys simulation software.",
+      "foundedYear": 1986,
+      "listedSince": null,
+      "aliases": [
+        "Synopsys",
+        "Ansys"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "TER",
+      "mic": "XNAS",
+      "name": "Teradyne, Inc.",
+      "sector": "Technology",
+      "industry": "Semiconductor Equipment",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Supplies automated test equipment for semiconductors and electronics and builds collaborative and mobile robots.",
+      "foundedYear": 1960,
+      "listedSince": null,
+      "aliases": [
+        "Teradyne",
+        "Universal Robots"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "TXN",
+      "mic": "XNAS",
+      "name": "Texas Instruments Incorporated",
+      "sector": "Technology",
+      "industry": "Semiconductors",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Designs and manufactures analog and embedded processing chips for industrial, automotive and consumer markets.",
+      "foundedYear": 1930,
+      "listedSince": null,
+      "aliases": [
+        "TI",
+        "Texas Instruments"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "TOST",
+      "mic": "XNYS",
+      "name": "Toast, Inc.",
+      "sector": "Technology",
+      "industry": "Payments",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides a cloud-based point-of-sale, payments and management platform for restaurants.",
+      "foundedYear": 2011,
+      "listedSince": "2021-09-22",
+      "aliases": [
+        "Toast"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "TWLO",
+      "mic": "XNYS",
+      "name": "Twilio Inc.",
+      "sector": "Technology",
+      "industry": "Infrastructure Software",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides cloud communications APIs for messaging, voice and email, plus customer engagement software.",
+      "foundedYear": 2008,
+      "listedSince": null,
+      "aliases": [
+        "Twilio",
+        "SendGrid",
+        "Segment"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "U",
+      "mic": "XNYS",
+      "name": "Unity Software Inc.",
+      "sector": "Technology",
+      "industry": "Design Software",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides the Unity real-time 3D engine for building games and apps, plus mobile advertising tools.",
+      "foundedYear": 2004,
+      "listedSince": "2020-09-18",
+      "aliases": [
+        "Unity",
+        "Unity Technologies"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "WDC",
+      "mic": "XNAS",
+      "name": "Western Digital Corporation",
+      "sector": "Technology",
+      "industry": "Data Storage",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Manufactures hard disk drives for cloud data centers, enterprises and consumers.",
+      "foundedYear": 1970,
+      "listedSince": null,
+      "aliases": [
+        "WD",
+        "Western Digital"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "WDAY",
+      "mic": "XNAS",
+      "name": "Workday, Inc.",
+      "sector": "Technology",
+      "industry": "Enterprise Software",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides cloud software for human resources, payroll and financial management.",
+      "foundedYear": 2005,
+      "listedSince": null,
+      "aliases": [
+        "Workday"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ZS",
+      "mic": "XNAS",
+      "name": "Zscaler, Inc.",
+      "sector": "Technology",
+      "industry": "Cybersecurity",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides a cloud-delivered zero trust security platform for secure internet and application access.",
+      "foundedYear": 2007,
+      "listedSince": "2018-03-16",
+      "aliases": [
+        "Zscaler"
+      ],
+      "confidence": "check"
+    }
+  ]
+}

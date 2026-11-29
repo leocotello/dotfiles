@@ -1,0 +1,84 @@
+{
+  "users": [
+    {
+      "username": "indexator",
+      "displayName": "Indexator Editorial",
+      "bio": "The official Indexator editorial account. We publish example indices that show what a thematic basket can look like. Illustrative only, not investment advice.",
+      "avatarColor": "cobalt",
+      "interests": ["technology", "artificial-intelligence", "energy", "healthcare", "leadership-founders"],
+      "isEditorial": true
+    },
+    {
+      "username": "marina_alves",
+      "displayName": "Marina Alves",
+      "bio": "Sample profile · Follows Brazilian companies beyond the usual large caps, and the businesses behind Latin America's everyday economy.",
+      "avatarColor": "emerald",
+      "interests": ["emerging-markets", "geography", "consumer-goods", "finance"],
+      "isEditorial": false
+    },
+    {
+      "username": "theo_lindqvist",
+      "displayName": "Theo Lindqvist",
+      "bio": "Sample profile · Nordic industrials, automation and the machines that build other machines.",
+      "avatarColor": "slate",
+      "interests": ["industrial", "technology", "sustainability"],
+      "isEditorial": false
+    },
+    {
+      "username": "priya_raman",
+      "displayName": "Priya Raman",
+      "bio": "Sample profile · Tracks AI infrastructure, semiconductors and the software built on top of them.",
+      "avatarColor": "violet",
+      "interests": ["artificial-intelligence", "technology"],
+      "isEditorial": false
+    },
+    {
+      "username": "orbital_dan",
+      "displayName": "Dan Okafor",
+      "bio": "Sample profile · Space, satellites and the aerospace supply chain, from launch providers to the companies that build the parts.",
+      "avatarColor": "sky",
+      "interests": ["alternative-themes", "defense", "technology"],
+      "isEditorial": false
+    },
+    {
+      "username": "gridwatcher",
+      "displayName": "Grid Watcher",
+      "bio": "Sample profile · Power grids, utilities, oil majors and the long road of the energy transition.",
+      "avatarColor": "amber",
+      "interests": ["energy", "sustainability", "industrial"],
+      "isEditorial": false
+    },
+    {
+      "username": "helix_notes",
+      "displayName": "Helix Notes",
+      "bio": "Sample profile · Biotech, medical devices and the business of living longer.",
+      "avatarColor": "rose",
+      "interests": ["healthcare", "technology"],
+      "isEditorial": false
+    },
+    {
+      "username": "steel_and_steam",
+      "displayName": "Steel & Steam",
+      "bio": "Sample profile · Old-economy enthusiast: railroads, steel, cement, shipping and other things you can drop on your foot.",
+      "avatarColor": "sand",
+      "interests": ["industrial", "energy", "consumer-goods"],
+      "isEditorial": false
+    },
+    {
+      "username": "ada_quant",
+      "displayName": "Ada Quant",
+      "bio": "Sample profile · Rules over stories. Likes baskets with explicit criteria and cited sources.",
+      "avatarColor": "teal",
+      "interests": ["leadership-founders", "finance", "alternative-themes"],
+      "isEditorial": false
+    },
+    {
+      "username": "demo",
+      "displayName": "Demo Investor",
+      "bio": "Sample profile · A shared demo account for exploring Indexator. Anything created here can be seen and changed by everyone who uses the demo login.",
+      "avatarColor": "plum",
+      "interests": ["technology", "artificial-intelligence", "energy", "healthcare", "emerging-markets"],
+      "isEditorial": false
+    }
+  ]
+}

@@ -1,0 +1,649 @@
+{
+  "slug": "old-economy",
+  "name": "The Old Economy Index",
+  "tagline": "Steel, mines, railroads, heavy machinery, chemicals, cement, ships and paper: the industries that built the physical economy.",
+  "thesis": "Before software there was steel. This index tracks the businesses that dig, smelt, haul and build: companies whose output is measured in tonnes rather than users. Many trace their history back a century or more, and the physical economy still depends on them for raw materials, machines and freight.\n\nA company is included when its largest business falls into one of eight traditional industries: steel (Nucor, ArcelorMittal, Nippon Steel, Gerdau); mining (BHP, Rio Tinto, Vale, Glencore, Freeport-McMoRan); railroads (Union Pacific, Canadian National); heavy machinery (Caterpillar, Deere, Komatsu); chemicals (BASF, Dow); cement and building materials (Holcim, Heidelberg Materials, CRH); shipping (A.P. Moller-Maersk, Nippon Yusen); and pulp and paper (Suzano, International Paper, UPM-Kymmene). The basket spans the United States, Canada, Brazil, Europe, Japan and Australia. Weights follow market capitalization and are reset once a year.\n\nDeliberately excluded: oil and gas producers and utilities, which are covered by the Global Energy Index; carmakers, aerospace and defense; conglomerates and industrial-technology companies whose main products are software or electronics; and companies that are no longer listed, such as U.S. Steel, which Nippon Steel acquired in 2025.",
+  "category": "industrial",
+  "tags": [
+    "steel",
+    "mining",
+    "railroads",
+    "machinery",
+    "commodities"
+  ],
+  "icon": "factory",
+  "color": "sand",
+  "creator": "steel_and_steam",
+  "editorPick": false,
+  "weightingMethod": "market_cap",
+  "rebalanceFrequency": "annual",
+  "currency": "USD",
+  "benchmark": "dow30",
+  "startDate": "2020-01-02",
+  "eligibility": {
+    "criteria": "Common or primary-listed shares of a company whose largest business by revenue, per its latest annual report, is steelmaking, mining and metals, freight railroads, heavy machinery, bulk chemicals, cement and building materials, ocean shipping, or pulp, paper and packaging, with its primary listing on a supported exchange.",
+    "evidenceRequired": false,
+    "asOf": "2026-11-29",
+    "caveat": "Industry assignment follows each company's largest business: Glencore also runs a large commodity-trading operation, and A.P. Moller-Maersk also sells logistics services. Gerdau is represented by its preferred shares (GGBR4), its most traded class, and A.P. Moller-Maersk by its B shares. Results in these industries tend to move with commodity prices and the economic cycle. Tickers and listing status are the curator's records as of the date shown; they were not re-confirmed against live exchange data on that date and can change through mergers, delistings or ticker changes. Dow Inc. has traded in its current form since April 2019."
+  },
+  "constituents": [
+    {
+      "ticker": "CAT",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Largest maker of construction and mining machinery, including excavators, bulldozers and haul trucks, and of large engines.",
+      "evidence": null,
+      "security": {
+        "ticker": "CAT",
+        "mic": "XNYS",
+        "name": "Caterpillar Inc.",
+        "sector": "Industrials",
+        "industry": "Machinery",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Manufactures construction and mining equipment, diesel and gas engines, industrial turbines and locomotives.",
+        "foundedYear": 1925,
+        "listedSince": null,
+        "aliases": [
+          "Caterpillar",
+          "CAT"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "BHP",
+      "mic": "XASX",
+      "weight": null,
+      "rationale": "Mines iron ore in Western Australia, copper in Chile and South Australia and steelmaking coal in Queensland.",
+      "evidence": null,
+      "security": {
+        "ticker": "BHP",
+        "mic": "XASX",
+        "name": "BHP Group Limited",
+        "sector": "Materials",
+        "industry": "Diversified Mining",
+        "country": "AU",
+        "currency": "AUD",
+        "sizeTier": "large",
+        "description": "Australian miner of iron ore, copper and steelmaking coal.",
+        "foundedYear": 1885,
+        "listedSince": null,
+        "aliases": [
+          "BHP Billiton",
+          "BHP Group",
+          "Broken Hill Proprietary"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "UNP",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Freight railroad chartered in 1862 that hauls grain, chemicals, coal, autos and containers across the western United States.",
+      "evidence": null,
+      "security": {
+        "ticker": "UNP",
+        "mic": "XNYS",
+        "name": "Union Pacific Corporation",
+        "sector": "Industrials",
+        "industry": "Railroads",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Operates a freight railroad across 23 states in the western two-thirds of the United States.",
+        "foundedYear": 1862,
+        "listedSince": null,
+        "aliases": [
+          "Union Pacific",
+          "UP"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "RIO",
+      "mic": "XLON",
+      "weight": null,
+      "rationale": "Mines iron ore in the Pilbara, produces aluminium in Canada and Australia, and operates copper mines including Oyu Tolgoi and Kennecott.",
+      "evidence": null,
+      "security": {
+        "ticker": "RIO",
+        "mic": "XLON",
+        "name": "Rio Tinto plc",
+        "sector": "Materials",
+        "industry": "Diversified Mining",
+        "country": "GB",
+        "currency": "GBP",
+        "sizeTier": "large",
+        "description": "Anglo-Australian miner of iron ore, aluminium, copper and lithium.",
+        "foundedYear": 1873,
+        "listedSince": null,
+        "aliases": [
+          "Rio Tinto",
+          "Rio Tinto Limited",
+          "RTNTF"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "DE",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Largest maker of farm machinery, founded in 1837, also producing construction and forestry equipment.",
+      "evidence": null,
+      "security": {
+        "ticker": "DE",
+        "mic": "XNYS",
+        "name": "Deere & Company",
+        "sector": "Industrials",
+        "industry": "Machinery",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Manufactures agricultural, construction and forestry machinery under the John Deere brand.",
+        "foundedYear": 1837,
+        "listedSince": null,
+        "aliases": [
+          "John Deere",
+          "Deere"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "CRH",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Largest building-materials supplier in North America, producing aggregates, asphalt, cement and concrete products.",
+      "evidence": null,
+      "security": {
+        "ticker": "CRH",
+        "mic": "XNYS",
+        "name": "CRH plc",
+        "sector": "Materials",
+        "industry": "Building Materials",
+        "country": "IE",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Building-materials group producing aggregates, cement, asphalt and concrete in North America and Europe.",
+        "foundedYear": 1970,
+        "listedSince": null,
+        "aliases": [
+          "CRH",
+          "Cement Roadstone Holdings"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "FCX",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "One of the largest listed copper producers, with the Grasberg copper and gold mine in Indonesia and mines in Arizona, Peru and Chile.",
+      "evidence": null,
+      "security": {
+        "ticker": "FCX",
+        "mic": "XNYS",
+        "name": "Freeport-McMoRan Inc.",
+        "sector": "Materials",
+        "industry": "Copper Mining",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Mines copper, gold and molybdenum, including the Grasberg district in Indonesia and mines in the Americas.",
+        "foundedYear": 1912,
+        "listedSince": null,
+        "aliases": [
+          "Freeport",
+          "Freeport McMoRan"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "GLEN",
+      "mic": "XLON",
+      "weight": null,
+      "rationale": "Mines copper, cobalt, zinc, nickel and coal and runs one of the largest physical commodity trading businesses.",
+      "evidence": null,
+      "security": {
+        "ticker": "GLEN",
+        "mic": "XLON",
+        "name": "Glencore plc",
+        "sector": "Materials",
+        "industry": "Diversified Mining & Commodity Trading",
+        "country": "CH",
+        "currency": "GBP",
+        "sizeTier": "large",
+        "description": "Swiss-based miner and commodity trader in copper, cobalt, zinc, nickel and coal.",
+        "foundedYear": 1974,
+        "listedSince": null,
+        "aliases": [
+          "Glencore",
+          "GLNCY",
+          "Xstrata"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "CNR",
+      "mic": "XTSE",
+      "weight": null,
+      "rationale": "Runs a freight rail network linking Canada's Atlantic and Pacific coasts with the US Midwest and Gulf Coast.",
+      "evidence": null,
+      "security": {
+        "ticker": "CNR",
+        "mic": "XTSE",
+        "name": "Canadian National Railway Company",
+        "sector": "Industrials",
+        "industry": "Railroads",
+        "country": "CA",
+        "currency": "CAD",
+        "sizeTier": "large",
+        "description": "Freight railroad spanning Canada from coast to coast and reaching the US Gulf Coast.",
+        "foundedYear": 1919,
+        "listedSince": null,
+        "aliases": [
+          "CN",
+          "CNI",
+          "Canadian National"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "VALE3",
+      "mic": "BVMF",
+      "weight": null,
+      "rationale": "One of the world's largest iron-ore producers, shipping from the Carajás and Minas Gerais mines, with nickel and copper operations.",
+      "evidence": null,
+      "security": {
+        "ticker": "VALE3",
+        "mic": "BVMF",
+        "name": "Vale S.A.",
+        "sector": "Materials",
+        "industry": "Iron Ore & Base Metals Mining",
+        "country": "BR",
+        "currency": "BRL",
+        "sizeTier": "large",
+        "description": "Brazilian miner and one of the world's largest producers of iron ore, with nickel and copper operations.",
+        "foundedYear": 1942,
+        "listedSince": null,
+        "aliases": [
+          "Vale",
+          "VALE",
+          "CVRD",
+          "Companhia Vale do Rio Doce"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "HOLN",
+      "mic": "XSWX",
+      "weight": null,
+      "rationale": "One of the largest cement and aggregates producers; its North American business was spun off as Amrize in 2025.",
+      "evidence": null,
+      "security": {
+        "ticker": "HOLN",
+        "mic": "XSWX",
+        "name": "Holcim Ltd",
+        "sector": "Materials",
+        "industry": "Cement & Building Materials",
+        "country": "CH",
+        "currency": "CHF",
+        "sizeTier": "large",
+        "description": "Swiss producer of cement, aggregates, ready-mix concrete and building products.",
+        "foundedYear": 1912,
+        "listedSince": null,
+        "aliases": [
+          "Holcim",
+          "LafargeHolcim",
+          "Lafarge",
+          "HCMLY"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "BAS",
+      "mic": "XETR",
+      "weight": null,
+      "rationale": "Produces basic chemicals, plastics, coatings and crop-protection products, centered on its integrated site in Ludwigshafen.",
+      "evidence": null,
+      "security": {
+        "ticker": "BAS",
+        "mic": "XETR",
+        "name": "BASF SE",
+        "sector": "Materials",
+        "industry": "Chemicals",
+        "country": "DE",
+        "currency": "EUR",
+        "sizeTier": "large",
+        "description": "German chemicals group and one of the world's largest chemical producers by sales.",
+        "foundedYear": 1865,
+        "listedSince": null,
+        "aliases": [
+          "BASF",
+          "BASFY"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "HEI",
+      "mic": "XETR",
+      "weight": null,
+      "rationale": "One of the largest producers of cement, aggregates and ready-mix concrete, with plants in Europe, North America, Asia and Africa.",
+      "evidence": null,
+      "security": {
+        "ticker": "HEI",
+        "mic": "XETR",
+        "name": "Heidelberg Materials AG",
+        "sector": "Materials",
+        "industry": "Cement & Building Materials",
+        "country": "DE",
+        "currency": "EUR",
+        "sizeTier": "large",
+        "description": "German producer of cement, aggregates and ready-mix concrete, formerly named HeidelbergCement.",
+        "foundedYear": 1873,
+        "listedSince": null,
+        "aliases": [
+          "HeidelbergCement",
+          "Heidelberg Cement"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "NUE",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Largest steel producer in the United States, making sheet, plate, bar and structural steel in electric arc furnace mills.",
+      "evidence": null,
+      "security": {
+        "ticker": "NUE",
+        "mic": "XNYS",
+        "name": "Nucor Corporation",
+        "sector": "Materials",
+        "industry": "Steel",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Produces steel and steel products from recycled scrap in electric arc furnace mills across North America.",
+        "foundedYear": 1940,
+        "listedSince": null,
+        "aliases": [
+          "Nucor"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "6301",
+      "mic": "XTKS",
+      "weight": null,
+      "rationale": "Second-largest maker of construction and mining equipment after Caterpillar.",
+      "evidence": null,
+      "security": {
+        "ticker": "6301",
+        "mic": "XTKS",
+        "name": "Komatsu Ltd.",
+        "sector": "Industrials",
+        "industry": "Machinery",
+        "country": "JP",
+        "currency": "JPY",
+        "sizeTier": "large",
+        "description": "Japanese maker of excavators, bulldozers, mining trucks and industrial machinery.",
+        "foundedYear": 1921,
+        "listedSince": null,
+        "aliases": [
+          "Komatsu",
+          "KMTUY"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "MT",
+      "mic": "XAMS",
+      "weight": null,
+      "rationale": "One of the largest steelmakers outside China, with integrated mills and its own iron-ore mines.",
+      "evidence": null,
+      "security": {
+        "ticker": "MT",
+        "mic": "XAMS",
+        "name": "ArcelorMittal S.A.",
+        "sector": "Materials",
+        "industry": "Steel",
+        "country": "LU",
+        "currency": "EUR",
+        "sizeTier": "large",
+        "description": "Luxembourg-based steelmaker with mills and iron-ore mines in Europe, the Americas, Africa and India.",
+        "foundedYear": 2006,
+        "listedSince": null,
+        "aliases": [
+          "ArcelorMittal",
+          "Arcelor",
+          "Mittal Steel"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "MAERSK B",
+      "mic": "XCSE",
+      "weight": null,
+      "rationale": "Operates one of the largest container shipping fleets, along with port terminals and inland logistics.",
+      "evidence": null,
+      "security": {
+        "ticker": "MAERSK B",
+        "mic": "XCSE",
+        "name": "A.P. Møller - Mærsk A/S",
+        "sector": "Industrials",
+        "industry": "Marine Shipping",
+        "country": "DK",
+        "currency": "DKK",
+        "sizeTier": "large",
+        "description": "Danish container shipping line that also operates port terminals and logistics services.",
+        "foundedYear": 1904,
+        "listedSince": null,
+        "aliases": [
+          "Maersk",
+          "Mærsk",
+          "MAERSK-B",
+          "MAERSK A",
+          "AMKBY"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "5401",
+      "mic": "XTKS",
+      "weight": null,
+      "rationale": "Japan's largest steelmaker, which acquired U.S. Steel in June 2025.",
+      "evidence": null,
+      "security": {
+        "ticker": "5401",
+        "mic": "XTKS",
+        "name": "Nippon Steel Corporation",
+        "sector": "Materials",
+        "industry": "Steel",
+        "country": "JP",
+        "currency": "JPY",
+        "sizeTier": "large",
+        "description": "Japan's largest steelmaker and, since June 2025, the owner of U.S. Steel.",
+        "foundedYear": 1950,
+        "listedSince": null,
+        "aliases": [
+          "Nippon Steel",
+          "NPSCY",
+          "U.S. Steel",
+          "United States Steel"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "IP",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Makes containerboard and corrugated boxes; founded in 1898 and enlarged by its acquisition of DS Smith in 2025.",
+      "evidence": null,
+      "security": {
+        "ticker": "IP",
+        "mic": "XNYS",
+        "name": "International Paper Company",
+        "sector": "Materials",
+        "industry": "Packaging",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Produces corrugated packaging and containerboard in North America and Europe.",
+        "foundedYear": 1898,
+        "listedSince": null,
+        "aliases": [
+          "International Paper",
+          "DS Smith"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "DOW",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Makes polyethylene and other commodity plastics and chemicals; separated from DowDuPont in April 2019.",
+      "evidence": null,
+      "security": {
+        "ticker": "DOW",
+        "mic": "XNYS",
+        "name": "Dow Inc.",
+        "sector": "Materials",
+        "industry": "Chemicals",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Produces plastics, industrial intermediates, coatings and silicones for packaging, infrastructure and consumer markets.",
+        "foundedYear": 1897,
+        "listedSince": "2019-04-02",
+        "aliases": [
+          "Dow Chemical",
+          "Dow"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "9101",
+      "mic": "XTKS",
+      "weight": null,
+      "rationale": "Japan's largest shipping company by revenue, founded in 1885, carrying bulk commodities, cars, energy and containers.",
+      "evidence": null,
+      "security": {
+        "ticker": "9101",
+        "mic": "XTKS",
+        "name": "Nippon Yusen Kabushiki Kaisha",
+        "sector": "Industrials",
+        "industry": "Marine Shipping",
+        "country": "JP",
+        "currency": "JPY",
+        "sizeTier": "large",
+        "description": "Japanese shipping group operating bulk carriers, car carriers, tankers and LNG carriers.",
+        "foundedYear": 1885,
+        "listedSince": null,
+        "aliases": [
+          "NYK",
+          "NYK Line",
+          "Nippon Yusen",
+          "NPNYY"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "UPM",
+      "mic": "XHEL",
+      "weight": null,
+      "rationale": "Produces pulp, paper, plywood and wood-based biofuels from mills in Finland, Germany and Uruguay.",
+      "evidence": null,
+      "security": {
+        "ticker": "UPM",
+        "mic": "XHEL",
+        "name": "UPM-Kymmene Oyj",
+        "sector": "Materials",
+        "industry": "Pulp & Paper",
+        "country": "FI",
+        "currency": "EUR",
+        "sizeTier": "large",
+        "description": "Finnish forest-industry company producing pulp, paper, plywood, timber and wood-based biofuels.",
+        "foundedYear": 1996,
+        "listedSince": null,
+        "aliases": [
+          "UPM",
+          "UPM-Kymmene",
+          "UPMMY"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "SUZB3",
+      "mic": "BVMF",
+      "weight": null,
+      "rationale": "World's largest producer of hardwood market pulp, made from eucalyptus plantations in Brazil.",
+      "evidence": null,
+      "security": {
+        "ticker": "SUZB3",
+        "mic": "BVMF",
+        "name": "Suzano S.A.",
+        "sector": "Materials",
+        "industry": "Pulp & Paper",
+        "country": "BR",
+        "currency": "BRL",
+        "sizeTier": "large",
+        "description": "Brazilian producer of eucalyptus pulp and paper and a leading global supplier of market pulp.",
+        "foundedYear": 1924,
+        "listedSince": null,
+        "aliases": [
+          "Suzano",
+          "SUZ",
+          "Fibria"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "GGBR4",
+      "mic": "BVMF",
+      "weight": null,
+      "rationale": "Largest Brazilian steel company, making rebar, beams and special steels from scrap and iron ore in Brazil and North America.",
+      "evidence": null,
+      "security": {
+        "ticker": "GGBR4",
+        "mic": "BVMF",
+        "name": "Gerdau S.A.",
+        "sector": "Materials",
+        "industry": "Steel",
+        "country": "BR",
+        "currency": "BRL",
+        "sizeTier": "mid",
+        "description": "Brazilian producer of long and special steel with mills in Brazil, North America and other Latin American countries.",
+        "foundedYear": 1901,
+        "listedSince": null,
+        "aliases": [
+          "Gerdau",
+          "GGB",
+          "GGBR3"
+        ],
+        "confidence": "high"
+      }
+    }
+  ]
+}

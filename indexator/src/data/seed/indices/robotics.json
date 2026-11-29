@@ -1,0 +1,480 @@
+{
+  "slug": "robotics",
+  "name": "The Robotics Index",
+  "tagline": "Robot makers and the automation, vision and motion-control suppliers behind them, from Japan to Europe and the US.",
+  "thesis": "Robots have moved beyond the car-factory welding line into warehouses, operating rooms and electronics plants. This index tracks listed companies that make robots or the equipment that lets machines see, move and coordinate, across Japan, Europe, the United States, Korea, Taiwan and China.\n\nA company is included when robots or automation equipment are a named product line or reporting segment in its annual report. Constituents fall into five groups: industrial and collaborative robots (FANUC, Yaskawa, Teradyne, Doosan Robotics, UBTECH); factory automation (Siemens, Rockwell Automation, SMC); warehouse automation (Daifuku, KION, Symbotic, AutoStore); surgical robots (Intuitive Surgical, Stryker); and machine vision and motion control (Keyence, Cognex, Harmonic Drive Systems, HIWIN). All are equally weighted and rebalanced quarterly, so a small specialist counts as much as a large conglomerate.\n\nDeliberately excluded: carmakers and consumer-electronics groups whose robot projects are a small part of the business; robot makers that are private or no longer independently listed, such as KUKA; ABB, which agreed in 2025 to sell its robotics division to SoftBank Group; and companies listed only on exchanges the platform does not support.",
+  "category": "technology",
+  "tags": [
+    "robotics",
+    "automation",
+    "machine-vision",
+    "surgical-robots",
+    "warehouse-automation"
+  ],
+  "icon": "bot",
+  "color": "orange",
+  "creator": "ada_quant",
+  "editorPick": false,
+  "weightingMethod": "equal",
+  "rebalanceFrequency": "quarterly",
+  "currency": "USD",
+  "benchmark": "world",
+  "startDate": "2021-01-04",
+  "eligibility": {
+    "criteria": "Common stock of a company that sells robots, robotic systems, or the automation, machine-vision or motion-control equipment used with them, as a named product line or reporting segment in its latest annual report, with its primary listing on a supported exchange.",
+    "evidenceRequired": false,
+    "asOf": "2026-11-29",
+    "caveat": "No revenue threshold is applied: Siemens, Stryker, Teradyne and KION are diversified, and robotics or automation is only part of their business. Companies listed only on unsupported exchanges (for example mainland China A-shares) are out of scope. Listing status was checked on the date shown and can change. AutoStore (2021), Symbotic (2022), Doosan Robotics (2023) and UBTECH (2023) listed after the index start date, so earlier backtest periods contain fewer constituents."
+  },
+  "constituents": [
+    {
+      "ticker": "6954",
+      "mic": "XTKS",
+      "weight": null,
+      "rationale": "Makes industrial robots, CNC controls and factory automation machinery used in automotive and electronics manufacturing.",
+      "evidence": null,
+      "security": {
+        "ticker": "6954",
+        "mic": "XTKS",
+        "name": "FANUC Corporation",
+        "sector": "Industrials",
+        "industry": "Industrial Robots & Factory Automation",
+        "country": "JP",
+        "currency": "JPY",
+        "sizeTier": "large",
+        "description": "Japanese maker of industrial robots, CNC controls and factory automation machinery.",
+        "foundedYear": 1972,
+        "listedSince": null,
+        "aliases": [
+          "FANUY",
+          "Fanuc"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "6506",
+      "mic": "XTKS",
+      "weight": null,
+      "rationale": "Makes Motoman industrial robots along with the servo motors and AC drives used in factory automation.",
+      "evidence": null,
+      "security": {
+        "ticker": "6506",
+        "mic": "XTKS",
+        "name": "YASKAWA Electric Corporation",
+        "sector": "Industrials",
+        "industry": "Industrial Robots & Motion Control",
+        "country": "JP",
+        "currency": "JPY",
+        "sizeTier": "mid",
+        "description": "Japanese maker of Motoman industrial robots, servo motors and AC drives.",
+        "foundedYear": 1915,
+        "listedSince": null,
+        "aliases": [
+          "YASKY",
+          "Yaskawa",
+          "Motoman"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "6861",
+      "mic": "XTKS",
+      "weight": null,
+      "rationale": "Makes sensors, machine-vision systems and measuring instruments used to automate inspection and control on production lines.",
+      "evidence": null,
+      "security": {
+        "ticker": "6861",
+        "mic": "XTKS",
+        "name": "Keyence Corporation",
+        "sector": "Technology",
+        "industry": "Sensors & Machine Vision",
+        "country": "JP",
+        "currency": "JPY",
+        "sizeTier": "large",
+        "description": "Japanese maker of sensors, machine-vision systems and measuring instruments for factory automation.",
+        "foundedYear": 1974,
+        "listedSince": null,
+        "aliases": [
+          "KYCCF",
+          "Keyence"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "6383",
+      "mic": "XTKS",
+      "weight": null,
+      "rationale": "Builds automated storage, conveying and sorting systems for warehouses, factories, semiconductor fabs and airports.",
+      "evidence": null,
+      "security": {
+        "ticker": "6383",
+        "mic": "XTKS",
+        "name": "Daifuku Co., Ltd.",
+        "sector": "Industrials",
+        "industry": "Material Handling Automation",
+        "country": "JP",
+        "currency": "JPY",
+        "sizeTier": "large",
+        "description": "Japanese maker of automated material-handling systems for warehouses, factories, fabs and airports.",
+        "foundedYear": 1937,
+        "listedSince": null,
+        "aliases": [
+          "DFKCY",
+          "Daifuku"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "6324",
+      "mic": "XTKS",
+      "weight": null,
+      "rationale": "Makes the compact strain-wave gears (precision speed reducers) used in the joints of industrial, collaborative and humanoid robots.",
+      "evidence": null,
+      "security": {
+        "ticker": "6324",
+        "mic": "XTKS",
+        "name": "Harmonic Drive Systems Inc.",
+        "sector": "Industrials",
+        "industry": "Precision Gears & Motion Control",
+        "country": "JP",
+        "currency": "JPY",
+        "sizeTier": "mid",
+        "description": "Japanese maker of strain-wave gears and precision actuators used in robot joints.",
+        "foundedYear": 1970,
+        "listedSince": null,
+        "aliases": [
+          "HSYDF",
+          "Harmonic Drive"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "6273",
+      "mic": "XTKS",
+      "weight": null,
+      "rationale": "Makes pneumatic actuators, valves and other motion components built into factory automation equipment.",
+      "evidence": null,
+      "security": {
+        "ticker": "6273",
+        "mic": "XTKS",
+        "name": "SMC Corporation",
+        "sector": "Industrials",
+        "industry": "Pneumatic Automation Components",
+        "country": "JP",
+        "currency": "JPY",
+        "sizeTier": "large",
+        "description": "Japanese maker of pneumatic actuators, valves and control components for factory automation.",
+        "foundedYear": 1959,
+        "listedSince": null,
+        "aliases": [
+          "SMCAY",
+          "SMC"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "SIE",
+      "mic": "XETR",
+      "weight": null,
+      "rationale": "Its Digital Industries business supplies the programmable controllers, drives and industrial software that run automated factories.",
+      "evidence": null,
+      "security": {
+        "ticker": "SIE",
+        "mic": "XETR",
+        "name": "Siemens AG",
+        "sector": "Industrials",
+        "industry": "Industrial Automation & Electrification",
+        "country": "DE",
+        "currency": "EUR",
+        "sizeTier": "mega",
+        "description": "German industrial group spanning factory automation and software, smart infrastructure and rail.",
+        "foundedYear": 1847,
+        "listedSince": null,
+        "aliases": [
+          "SIEGY",
+          "Siemens"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "KGX",
+      "mic": "XETR",
+      "weight": null,
+      "rationale": "Builds automated warehouse systems through its Intelligent Automation Solutions segment (the Dematic business), alongside forklift trucks and mobile robots.",
+      "evidence": null,
+      "security": {
+        "ticker": "KGX",
+        "mic": "XETR",
+        "name": "KION GROUP AG",
+        "sector": "Industrials",
+        "industry": "Material Handling & Warehouse Automation",
+        "country": "DE",
+        "currency": "EUR",
+        "sizeTier": "mid",
+        "description": "German maker of Linde and STILL forklift trucks and of automated warehouse systems.",
+        "foundedYear": 2006,
+        "listedSince": null,
+        "aliases": [
+          "KIGRY",
+          "KION",
+          "Dematic"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "AUTO",
+      "mic": "XOSL",
+      "weight": null,
+      "rationale": "Develops cube-storage warehouse systems in which robots retrieve bins from a dense storage grid.",
+      "evidence": null,
+      "security": {
+        "ticker": "AUTO",
+        "mic": "XOSL",
+        "name": "AutoStore Holdings Ltd.",
+        "sector": "Industrials",
+        "industry": "Warehouse Automation",
+        "country": "NO",
+        "currency": "NOK",
+        "sizeTier": "mid",
+        "description": "Norwegian developer of cube-storage warehouse systems operated by robots.",
+        "foundedYear": 1996,
+        "listedSince": "2021-10-20",
+        "aliases": [
+          "AutoStore"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "ROK",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Supplies industrial controllers, drives and software for factory automation, and autonomous mobile robots through OTTO Motors.",
+      "evidence": null,
+      "security": {
+        "ticker": "ROK",
+        "mic": "XNYS",
+        "name": "Rockwell Automation, Inc.",
+        "sector": "Industrials",
+        "industry": "Industrial Automation",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "US supplier of industrial controllers, drives and software for factory automation.",
+        "foundedYear": 1903,
+        "listedSince": null,
+        "aliases": [
+          "Rockwell",
+          "Allen-Bradley"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "ISRG",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Makes the da Vinci robotic surgical systems and the Ion robotic bronchoscopy platform.",
+      "evidence": null,
+      "security": {
+        "ticker": "ISRG",
+        "mic": "XNAS",
+        "name": "Intuitive Surgical, Inc.",
+        "sector": "Healthcare",
+        "industry": "Surgical Robotics",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Maker of the da Vinci robotic surgical systems and the Ion bronchoscopy platform.",
+        "foundedYear": 1995,
+        "listedSince": null,
+        "aliases": [
+          "Intuitive",
+          "da Vinci"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "SYK",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Sells the Mako robotic-arm system for joint-replacement surgery as part of a broad medical-technology portfolio.",
+      "evidence": null,
+      "security": {
+        "ticker": "SYK",
+        "mic": "XNYS",
+        "name": "Stryker Corporation",
+        "sector": "Healthcare",
+        "industry": "Medical Devices",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Medical-technology company spanning orthopedic implants, surgical equipment and the Mako robot.",
+        "foundedYear": 1941,
+        "listedSince": null,
+        "aliases": [
+          "Stryker",
+          "Mako"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "CGNX",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Makes machine-vision systems and barcode readers that guide robots and inspect products on automated lines.",
+      "evidence": null,
+      "security": {
+        "ticker": "CGNX",
+        "mic": "XNAS",
+        "name": "Cognex Corporation",
+        "sector": "Technology",
+        "industry": "Machine Vision",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mid",
+        "description": "Maker of machine-vision systems and industrial barcode readers.",
+        "foundedYear": 1981,
+        "listedSince": null,
+        "aliases": [
+          "Cognex"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "TER",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Owns Universal Robots (collaborative robot arms) and Mobile Industrial Robots, alongside its larger semiconductor test business.",
+      "evidence": null,
+      "security": {
+        "ticker": "TER",
+        "mic": "XNAS",
+        "name": "Teradyne, Inc.",
+        "sector": "Technology",
+        "industry": "Test Equipment & Robotics",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Maker of semiconductor test equipment; owns Universal Robots and Mobile Industrial Robots.",
+        "foundedYear": 1960,
+        "listedSince": null,
+        "aliases": [
+          "Teradyne",
+          "Universal Robots",
+          "MiR"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "SYM",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Builds robotic warehouse systems that store, retrieve and palletize goods for large retailers and wholesalers.",
+      "evidence": null,
+      "security": {
+        "ticker": "SYM",
+        "mic": "XNAS",
+        "name": "Symbotic Inc.",
+        "sector": "Industrials",
+        "industry": "Warehouse Automation",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Builder of robotic warehouse automation systems for retailers and wholesalers.",
+        "foundedYear": 2007,
+        "listedSince": "2022-06-08",
+        "aliases": [
+          "Symbotic"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "454910",
+      "mic": "XKRX",
+      "weight": null,
+      "rationale": "Makes collaborative robot arms (cobots) for manufacturing, logistics and service applications.",
+      "evidence": null,
+      "security": {
+        "ticker": "454910",
+        "mic": "XKRX",
+        "name": "Doosan Robotics Inc.",
+        "sector": "Industrials",
+        "industry": "Collaborative Robots",
+        "country": "KR",
+        "currency": "KRW",
+        "sizeTier": "mid",
+        "description": "South Korean maker of collaborative robot arms.",
+        "foundedYear": 2015,
+        "listedSince": "2023-10-05",
+        "aliases": [
+          "Doosan Robotics"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "9880",
+      "mic": "XHKG",
+      "weight": null,
+      "rationale": "Develops humanoid robots (the Walker series) for industrial use, along with service and educational robots.",
+      "evidence": null,
+      "security": {
+        "ticker": "9880",
+        "mic": "XHKG",
+        "name": "UBTECH Robotics Corp Ltd",
+        "sector": "Industrials",
+        "industry": "Humanoid & Service Robots",
+        "country": "CN",
+        "currency": "HKD",
+        "sizeTier": "mid",
+        "description": "Shenzhen-based developer of humanoid, service and educational robots.",
+        "foundedYear": 2012,
+        "listedSince": "2023-12-29",
+        "aliases": [
+          "UBTech",
+          "UBTECH",
+          "Walker"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "2049",
+      "mic": "XTAI",
+      "weight": null,
+      "rationale": "Makes ball screws, linear guideways and other motion-control components, as well as industrial robots.",
+      "evidence": null,
+      "security": {
+        "ticker": "2049",
+        "mic": "XTAI",
+        "name": "HIWIN Technologies Corp.",
+        "sector": "Industrials",
+        "industry": "Motion Control Components",
+        "country": "TW",
+        "currency": "TWD",
+        "sizeTier": "mid",
+        "description": "Taiwanese maker of ball screws, linear guideways and industrial robots.",
+        "foundedYear": 1989,
+        "listedSince": null,
+        "aliases": [
+          "Hiwin"
+        ],
+        "confidence": "high"
+      }
+    }
+  ]
+}

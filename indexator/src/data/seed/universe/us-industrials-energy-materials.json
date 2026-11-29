@@ -1,0 +1,1444 @@
+{
+  "region": "us-industrials-energy-materials",
+  "asOf": "2026-11-29",
+  "securities": [
+    {
+      "ticker": "BKR",
+      "mic": "XNAS",
+      "name": "Baker Hughes Company",
+      "sector": "Energy",
+      "industry": "Oilfield Services",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Supplies oilfield services and equipment and builds turbines, compressors and LNG equipment for energy and industry.",
+      "foundedYear": 1907,
+      "listedSince": null,
+      "aliases": [
+        "Baker Hughes",
+        "BHGE"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "LEU",
+      "mic": "XNYS",
+      "name": "Centrus Energy Corp.",
+      "sector": "Energy",
+      "industry": "Nuclear Fuel",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mid",
+      "description": "Supplies enriched uranium fuel for nuclear reactors and is building U.S. HALEU enrichment capacity in Ohio.",
+      "foundedYear": null,
+      "listedSince": null,
+      "aliases": [
+        "Centrus",
+        "USEC"
+      ],
+      "confidence": "check"
+    },
+    {
+      "ticker": "LNG",
+      "mic": "XNYS",
+      "name": "Cheniere Energy, Inc.",
+      "sector": "Energy",
+      "industry": "Liquefied Natural Gas",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Liquefies and exports U.S. natural gas as LNG from the Sabine Pass and Corpus Christi terminals.",
+      "foundedYear": 1996,
+      "listedSince": null,
+      "aliases": [
+        "Cheniere"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CVX",
+      "mic": "XNYS",
+      "name": "Chevron Corporation",
+      "sector": "Energy",
+      "industry": "Integrated Oil & Gas",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Integrated oil and gas company with exploration, production, refining and chemicals operations worldwide.",
+      "foundedYear": 1879,
+      "listedSince": null,
+      "aliases": [
+        "Chevron",
+        "Texaco",
+        "Hess"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "COP",
+      "mic": "XNYS",
+      "name": "ConocoPhillips",
+      "sector": "Energy",
+      "industry": "Oil & Gas Exploration & Production",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Independent exploration and production company producing oil, natural gas and LNG in the U.S. and abroad.",
+      "foundedYear": 1875,
+      "listedSince": null,
+      "aliases": [
+        "Conoco",
+        "Marathon Oil"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "DVN",
+      "mic": "XNYS",
+      "name": "Devon Energy Corporation",
+      "sector": "Energy",
+      "industry": "Oil & Gas Exploration & Production",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Independent oil and natural gas producer operating in the Delaware Basin and other U.S. onshore basins.",
+      "foundedYear": 1971,
+      "listedSince": null,
+      "aliases": [
+        "Devon"
+      ],
+      "confidence": "check"
+    },
+    {
+      "ticker": "FANG",
+      "mic": "XNAS",
+      "name": "Diamondback Energy, Inc.",
+      "sector": "Energy",
+      "industry": "Oil & Gas Exploration & Production",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Independent oil and natural gas producer focused on the Permian Basin in West Texas.",
+      "foundedYear": 2007,
+      "listedSince": null,
+      "aliases": [
+        "Diamondback",
+        "Endeavor Energy Resources"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ENPH",
+      "mic": "XNAS",
+      "name": "Enphase Energy, Inc.",
+      "sector": "Energy",
+      "industry": "Solar",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mid",
+      "description": "Makes microinverters, home batteries and energy management software for residential solar systems.",
+      "foundedYear": 2006,
+      "listedSince": null,
+      "aliases": [
+        "Enphase"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "EOG",
+      "mic": "XNYS",
+      "name": "EOG Resources, Inc.",
+      "sector": "Energy",
+      "industry": "Oil & Gas Exploration & Production",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Explores for and produces crude oil and natural gas, mainly from U.S. shale basins.",
+      "foundedYear": 1999,
+      "listedSince": null,
+      "aliases": [
+        "EOG"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "EQT",
+      "mic": "XNYS",
+      "name": "EQT Corporation",
+      "sector": "Energy",
+      "industry": "Oil & Gas Exploration & Production",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Produces natural gas in the Appalachian Basin and operates related gathering and transmission pipelines.",
+      "foundedYear": 1888,
+      "listedSince": null,
+      "aliases": [
+        "Equitable Resources",
+        "Equitrans"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "XOM",
+      "mic": "XNYS",
+      "name": "Exxon Mobil Corporation",
+      "sector": "Energy",
+      "industry": "Integrated Oil & Gas",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Integrated oil and gas company with exploration, production, refining, chemicals and low-carbon businesses.",
+      "foundedYear": 1870,
+      "listedSince": null,
+      "aliases": [
+        "Exxon",
+        "ExxonMobil",
+        "Mobil",
+        "Esso"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "FSLR",
+      "mic": "XNAS",
+      "name": "First Solar, Inc.",
+      "sector": "Energy",
+      "industry": "Solar",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Manufactures thin-film cadmium telluride solar modules for utility-scale power plants.",
+      "foundedYear": 1999,
+      "listedSince": null,
+      "aliases": [
+        "First Solar"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "HAL",
+      "mic": "XNYS",
+      "name": "Halliburton Company",
+      "sector": "Energy",
+      "industry": "Oilfield Services",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides hydraulic fracturing, drilling, well construction and completion services to oil and gas producers.",
+      "foundedYear": 1919,
+      "listedSince": null,
+      "aliases": [
+        "Halliburton"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "KMI",
+      "mic": "XNYS",
+      "name": "Kinder Morgan, Inc.",
+      "sector": "Energy",
+      "industry": "Oil & Gas Midstream",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates natural gas pipelines, storage facilities and terminals across North America.",
+      "foundedYear": 1997,
+      "listedSince": null,
+      "aliases": [
+        "Kinder Morgan"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MPC",
+      "mic": "XNYS",
+      "name": "Marathon Petroleum Corporation",
+      "sector": "Energy",
+      "industry": "Oil & Gas Refining",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Refines crude oil into fuels, markets them under the Marathon brand and controls pipeline operator MPLX.",
+      "foundedYear": 1887,
+      "listedSince": null,
+      "aliases": [
+        "Marathon Petroleum",
+        "Marathon",
+        "MPLX"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "NXT",
+      "mic": "XNAS",
+      "name": "Nextpower Inc.",
+      "sector": "Energy",
+      "industry": "Solar",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Supplies solar trackers, electrical balance-of-system equipment and software for utility-scale solar plants.",
+      "foundedYear": 2013,
+      "listedSince": "2023-02-09",
+      "aliases": [
+        "Nextracker",
+        "Nextpower"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "SMR",
+      "mic": "XNYS",
+      "name": "NuScale Power Corporation",
+      "sector": "Energy",
+      "industry": "Nuclear Energy",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mid",
+      "description": "Develops small modular nuclear reactor technology based on its NuScale Power Module design.",
+      "foundedYear": 2007,
+      "listedSince": "2022-05-03",
+      "aliases": [
+        "NuScale"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "OXY",
+      "mic": "XNYS",
+      "name": "Occidental Petroleum Corporation",
+      "sector": "Energy",
+      "industry": "Oil & Gas Exploration & Production",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Produces oil and natural gas in the Permian Basin, Rockies, U.S. Gulf and Middle East and develops carbon capture.",
+      "foundedYear": 1920,
+      "listedSince": null,
+      "aliases": [
+        "Occidental",
+        "Oxy",
+        "Anadarko"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "SLB",
+      "mic": "XNYS",
+      "name": "SLB N.V.",
+      "sector": "Energy",
+      "industry": "Oilfield Services",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides oilfield services, equipment and digital technology for reservoir characterization, drilling and production.",
+      "foundedYear": 1926,
+      "listedSince": null,
+      "aliases": [
+        "Schlumberger",
+        "SLB",
+        "Schlumberger Limited"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "WMB",
+      "mic": "XNYS",
+      "name": "The Williams Companies, Inc.",
+      "sector": "Energy",
+      "industry": "Oil & Gas Midstream",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates natural gas pipelines, including the Transco system, plus gathering and processing assets.",
+      "foundedYear": 1908,
+      "listedSince": null,
+      "aliases": [
+        "Williams",
+        "Transco"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "VG",
+      "mic": "XNYS",
+      "name": "Venture Global, Inc.",
+      "sector": "Energy",
+      "industry": "Liquefied Natural Gas",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Develops and operates LNG export facilities in Louisiana, including Calcasieu Pass and Plaquemines.",
+      "foundedYear": 2013,
+      "listedSince": "2025-01-24",
+      "aliases": [
+        "Venture Global LNG"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "AVAV",
+      "mic": "XNAS",
+      "name": "AeroVironment, Inc.",
+      "sector": "Industrials",
+      "industry": "Aerospace & Defense",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Makes small unmanned aircraft, loitering munitions, counter-drone and space technologies for defense customers.",
+      "foundedYear": 1971,
+      "listedSince": null,
+      "aliases": [
+        "AV",
+        "BlueHalo",
+        "Switchblade"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ACHR",
+      "mic": "XNYS",
+      "name": "Archer Aviation Inc.",
+      "sector": "Industrials",
+      "industry": "eVTOL Aircraft",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mid",
+      "description": "Develops the Midnight electric vertical takeoff and landing aircraft for air taxi and defense uses.",
+      "foundedYear": 2018,
+      "listedSince": "2021-09-17",
+      "aliases": [
+        "Archer",
+        "Midnight"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "AXON",
+      "mic": "XNAS",
+      "name": "Axon Enterprise, Inc.",
+      "sector": "Industrials",
+      "industry": "Public Safety Technology",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Makes TASER energy weapons, body cameras and cloud software for law enforcement and public safety agencies.",
+      "foundedYear": 1993,
+      "listedSince": null,
+      "aliases": [
+        "Axon",
+        "TASER",
+        "TASER International"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "BE",
+      "mic": "XNYS",
+      "name": "Bloom Energy Corporation",
+      "sector": "Industrials",
+      "industry": "Electrical Equipment",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Makes solid oxide fuel cell systems that generate on-site electricity for data centers and businesses.",
+      "foundedYear": 2001,
+      "listedSince": "2018-07-25",
+      "aliases": [
+        "Bloom",
+        "Bloom Energy"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "BWXT",
+      "mic": "XNYS",
+      "name": "BWX Technologies, Inc.",
+      "sector": "Industrials",
+      "industry": "Aerospace & Defense",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Manufactures naval nuclear reactors and fuel for the U.S. Navy and components for commercial nuclear power.",
+      "foundedYear": 1867,
+      "listedSince": null,
+      "aliases": [
+        "BWXT",
+        "BWX"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CAT",
+      "mic": "XNYS",
+      "name": "Caterpillar Inc.",
+      "sector": "Industrials",
+      "industry": "Machinery",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Manufactures construction and mining equipment, diesel and gas engines, industrial turbines and locomotives.",
+      "foundedYear": 1925,
+      "listedSince": null,
+      "aliases": [
+        "Caterpillar",
+        "CAT"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CSX",
+      "mic": "XNAS",
+      "name": "CSX Corporation",
+      "sector": "Industrials",
+      "industry": "Railroads",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates a freight railroad network across the eastern United States.",
+      "foundedYear": 1980,
+      "listedSince": null,
+      "aliases": [
+        "CSX Transportation"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "DE",
+      "mic": "XNYS",
+      "name": "Deere & Company",
+      "sector": "Industrials",
+      "industry": "Machinery",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Manufactures agricultural, construction and forestry machinery under the John Deere brand.",
+      "foundedYear": 1837,
+      "listedSince": null,
+      "aliases": [
+        "John Deere",
+        "Deere"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "DAL",
+      "mic": "XNYS",
+      "name": "Delta Air Lines, Inc.",
+      "sector": "Industrials",
+      "industry": "Airlines",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Passenger airline operating a global network from hubs including Atlanta, Detroit, Minneapolis and New York.",
+      "foundedYear": 1925,
+      "listedSince": null,
+      "aliases": [
+        "Delta"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ETN",
+      "mic": "XNYS",
+      "name": "Eaton Corporation plc",
+      "sector": "Industrials",
+      "industry": "Electrical Equipment",
+      "country": "IE",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Makes electrical power management equipment for data centers, utilities, buildings, aircraft and vehicles.",
+      "foundedYear": 1911,
+      "listedSince": null,
+      "aliases": [
+        "Eaton"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "EME",
+      "mic": "XNYS",
+      "name": "EMCOR Group, Inc.",
+      "sector": "Industrials",
+      "industry": "Engineering & Construction",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides electrical and mechanical construction, industrial and building services.",
+      "foundedYear": 1994,
+      "listedSince": null,
+      "aliases": [
+        "EMCOR"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "EMR",
+      "mic": "XNYS",
+      "name": "Emerson Electric Co.",
+      "sector": "Industrials",
+      "industry": "Industrial Automation",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides industrial automation equipment, control systems, measurement instruments and industrial software.",
+      "foundedYear": 1890,
+      "listedSince": null,
+      "aliases": [
+        "Emerson",
+        "AspenTech"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "FDX",
+      "mic": "XNYS",
+      "name": "FedEx Corporation",
+      "sector": "Industrials",
+      "industry": "Air Freight & Logistics",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides express parcel delivery, ground shipping and logistics services worldwide.",
+      "foundedYear": 1971,
+      "listedSince": null,
+      "aliases": [
+        "FedEx",
+        "Federal Express"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "FLY",
+      "mic": "XNAS",
+      "name": "Firefly Aerospace Inc.",
+      "sector": "Industrials",
+      "industry": "Space",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mid",
+      "description": "Builds the Alpha launch vehicle, Blue Ghost lunar landers and Elytra orbital vehicles.",
+      "foundedYear": 2017,
+      "listedSince": "2025-08-07",
+      "aliases": [
+        "Firefly",
+        "Blue Ghost"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "GE",
+      "mic": "XNYS",
+      "name": "GE Aerospace",
+      "sector": "Industrials",
+      "industry": "Aerospace & Defense",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Designs, manufactures and services commercial and military jet engines and aircraft systems.",
+      "foundedYear": 1892,
+      "listedSince": null,
+      "aliases": [
+        "General Electric",
+        "General Electric Company",
+        "GE"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "GEV",
+      "mic": "XNYS",
+      "name": "GE Vernova Inc.",
+      "sector": "Industrials",
+      "industry": "Electrical Equipment",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Makes gas turbines, wind turbines, nuclear and grid electrification equipment for power generation and transmission.",
+      "foundedYear": 2024,
+      "listedSince": "2024-04-02",
+      "aliases": [
+        "GE Vernova",
+        "Vernova",
+        "GE Power"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "GD",
+      "mic": "XNYS",
+      "name": "General Dynamics Corporation",
+      "sector": "Industrials",
+      "industry": "Aerospace & Defense",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Builds Gulfstream business jets, nuclear submarines, combat vehicles and defense IT systems.",
+      "foundedYear": 1952,
+      "listedSince": null,
+      "aliases": [
+        "Gulfstream",
+        "Electric Boat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "HEI",
+      "mic": "XNYS",
+      "name": "HEICO Corporation",
+      "sector": "Industrials",
+      "industry": "Aerospace & Defense",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Makes FAA-approved replacement aircraft parts and niche electronic components for aerospace and defense.",
+      "foundedYear": 1957,
+      "listedSince": null,
+      "aliases": [
+        "HEICO",
+        "HEI.A"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "HON",
+      "mic": "XNAS",
+      "name": "Honeywell International Inc.",
+      "sector": "Industrials",
+      "industry": "Industrial Conglomerates",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides building, industrial and process automation technologies, control systems and software.",
+      "foundedYear": 1906,
+      "listedSince": null,
+      "aliases": [
+        "Honeywell"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "HWM",
+      "mic": "XNYS",
+      "name": "Howmet Aerospace Inc.",
+      "sector": "Industrials",
+      "industry": "Aerospace & Defense",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Makes engineered metal components for jet engines, aircraft structures, fasteners and forged truck wheels.",
+      "foundedYear": 1888,
+      "listedSince": null,
+      "aliases": [
+        "Howmet",
+        "Arconic"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "LUNR",
+      "mic": "XNAS",
+      "name": "Intuitive Machines, Inc.",
+      "sector": "Industrials",
+      "industry": "Space",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mid",
+      "description": "Builds lunar landers and provides lunar delivery, data relay and space infrastructure services for NASA and others.",
+      "foundedYear": 2013,
+      "listedSince": "2023-02-14",
+      "aliases": [
+        "Intuitive Machines"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "JOBY",
+      "mic": "XNYS",
+      "name": "Joby Aviation, Inc.",
+      "sector": "Industrials",
+      "industry": "eVTOL Aircraft",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Develops electric vertical takeoff and landing aircraft for commercial air taxi service.",
+      "foundedYear": 2009,
+      "listedSince": "2021-08-11",
+      "aliases": [
+        "Joby"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "KRMN",
+      "mic": "XNYS",
+      "name": "Karman Holdings Inc.",
+      "sector": "Industrials",
+      "industry": "Aerospace & Defense",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Supplies payload protection, propulsion and interstage systems for missiles, launch vehicles and spacecraft.",
+      "foundedYear": null,
+      "listedSince": "2025-02-13",
+      "aliases": [
+        "Karman",
+        "Karman Space & Defense"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "KTOS",
+      "mic": "XNAS",
+      "name": "Kratos Defense & Security Solutions, Inc.",
+      "sector": "Industrials",
+      "industry": "Aerospace & Defense",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Builds jet-powered target and tactical drones, hypersonic test systems, rocket motors and satellite ground systems.",
+      "foundedYear": 1994,
+      "listedSince": null,
+      "aliases": [
+        "Kratos",
+        "Valkyrie"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "LHX",
+      "mic": "XNYS",
+      "name": "L3Harris Technologies, Inc.",
+      "sector": "Industrials",
+      "industry": "Aerospace & Defense",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Supplies defense communications, sensors, space payloads, electronic warfare systems and rocket motors.",
+      "foundedYear": 2019,
+      "listedSince": null,
+      "aliases": [
+        "L3Harris",
+        "Harris Corporation",
+        "L3 Technologies"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "LMT",
+      "mic": "XNYS",
+      "name": "Lockheed Martin Corporation",
+      "sector": "Industrials",
+      "industry": "Aerospace & Defense",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Defense contractor building the F-35 fighter, missiles, helicopters, space systems and missile defense.",
+      "foundedYear": 1995,
+      "listedSince": null,
+      "aliases": [
+        "Lockheed",
+        "Skunk Works",
+        "Sikorsky"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "NSC",
+      "mic": "XNYS",
+      "name": "Norfolk Southern Corporation",
+      "sector": "Industrials",
+      "industry": "Railroads",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates a freight railroad serving 22 states in the eastern United States.",
+      "foundedYear": 1982,
+      "listedSince": null,
+      "aliases": [
+        "Norfolk Southern",
+        "NS"
+      ],
+      "confidence": "check"
+    },
+    {
+      "ticker": "NOC",
+      "mic": "XNYS",
+      "name": "Northrop Grumman Corporation",
+      "sector": "Industrials",
+      "industry": "Aerospace & Defense",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Defense contractor building the B-21 bomber, space systems, missiles and mission electronics.",
+      "foundedYear": 1994,
+      "listedSince": null,
+      "aliases": [
+        "Northrop",
+        "Grumman"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "PH",
+      "mic": "XNYS",
+      "name": "Parker-Hannifin Corporation",
+      "sector": "Industrials",
+      "industry": "Machinery",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Makes motion and control technologies including hydraulics, pneumatics, filtration and aerospace systems.",
+      "foundedYear": 1917,
+      "listedSince": null,
+      "aliases": [
+        "Parker",
+        "Parker Hannifin"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "PL",
+      "mic": "XNYS",
+      "name": "Planet Labs PBC",
+      "sector": "Industrials",
+      "industry": "Space",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mid",
+      "description": "Operates a fleet of Earth-imaging satellites and sells daily imagery and geospatial data services.",
+      "foundedYear": 2010,
+      "listedSince": "2021-12-08",
+      "aliases": [
+        "Planet",
+        "Planet Labs"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "PWR",
+      "mic": "XNYS",
+      "name": "Quanta Services, Inc.",
+      "sector": "Industrials",
+      "industry": "Engineering & Construction",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Builds and maintains electric transmission, distribution, renewable energy and communications infrastructure.",
+      "foundedYear": 1997,
+      "listedSince": null,
+      "aliases": [
+        "Quanta"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "RDW",
+      "mic": "XNYS",
+      "name": "Redwire Corporation",
+      "sector": "Industrials",
+      "industry": "Space",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "small",
+      "description": "Supplies space infrastructure such as solar arrays, spacecraft and components, plus uncrewed aircraft systems.",
+      "foundedYear": 2020,
+      "listedSince": "2021-09-03",
+      "aliases": [
+        "Redwire",
+        "Redwire Space",
+        "Edge Autonomy"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "RKLB",
+      "mic": "XNAS",
+      "name": "Rocket Lab Corporation",
+      "sector": "Industrials",
+      "industry": "Space",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Launches small satellites on its Electron rocket, builds spacecraft and components and is developing the Neutron rocket.",
+      "foundedYear": 2006,
+      "listedSince": "2021-08-25",
+      "aliases": [
+        "Rocket Lab",
+        "Rocket Lab USA",
+        "Electron",
+        "Neutron"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ROK",
+      "mic": "XNYS",
+      "name": "Rockwell Automation, Inc.",
+      "sector": "Industrials",
+      "industry": "Industrial Automation",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides industrial automation hardware, control systems and software for factories.",
+      "foundedYear": 1903,
+      "listedSince": null,
+      "aliases": [
+        "Rockwell",
+        "Allen-Bradley"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "RTX",
+      "mic": "XNYS",
+      "name": "RTX Corporation",
+      "sector": "Industrials",
+      "industry": "Aerospace & Defense",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Aerospace and defense group comprising Collins Aerospace, Pratt & Whitney engines and Raytheon missiles and sensors.",
+      "foundedYear": 1922,
+      "listedSince": null,
+      "aliases": [
+        "Raytheon",
+        "Raytheon Technologies",
+        "United Technologies",
+        "Pratt & Whitney",
+        "Collins Aerospace"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "SERV",
+      "mic": "XNAS",
+      "name": "Serve Robotics Inc.",
+      "sector": "Industrials",
+      "industry": "Robotics",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "small",
+      "description": "Designs and operates autonomous sidewalk robots for last-mile food delivery.",
+      "foundedYear": 2017,
+      "listedSince": "2024-04-18",
+      "aliases": [
+        "Serve"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "SPCX",
+      "mic": "XNAS",
+      "name": "Space Exploration Technologies Corp.",
+      "sector": "Industrials",
+      "industry": "Space",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Builds and launches Falcon and Starship rockets and Dragon spacecraft and operates the Starlink satellite network.",
+      "foundedYear": 2002,
+      "listedSince": "2026-06-12",
+      "aliases": [
+        "SpaceX",
+        "Starlink",
+        "xAI"
+      ],
+      "confidence": "check"
+    },
+    {
+      "ticker": "SYM",
+      "mic": "XNAS",
+      "name": "Symbotic Inc.",
+      "sector": "Industrials",
+      "industry": "Robotics",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Builds AI-enabled robotic warehouse automation systems for retailers and wholesalers such as Walmart.",
+      "foundedYear": 2007,
+      "listedSince": "2022-06-08",
+      "aliases": [
+        "Symbotic"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "BA",
+      "mic": "XNYS",
+      "name": "The Boeing Company",
+      "sector": "Industrials",
+      "industry": "Aerospace & Defense",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Designs and manufactures commercial jetliners, military aircraft, satellites and defense systems.",
+      "foundedYear": 1916,
+      "listedSince": null,
+      "aliases": [
+        "Boeing"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "TDG",
+      "mic": "XNYS",
+      "name": "TransDigm Group Incorporated",
+      "sector": "Industrials",
+      "industry": "Aerospace & Defense",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Designs and produces proprietary engineered components for commercial and military aircraft.",
+      "foundedYear": 1993,
+      "listedSince": null,
+      "aliases": [
+        "TransDigm"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "UBER",
+      "mic": "XNYS",
+      "name": "Uber Technologies, Inc.",
+      "sector": "Industrials",
+      "industry": "Ride-Hailing & Delivery",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates a global platform for ride-hailing, food and grocery delivery and freight brokerage.",
+      "foundedYear": 2009,
+      "listedSince": "2019-05-10",
+      "aliases": [
+        "Uber",
+        "Uber Eats",
+        "Uber Freight"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "UNP",
+      "mic": "XNYS",
+      "name": "Union Pacific Corporation",
+      "sector": "Industrials",
+      "industry": "Railroads",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates a freight railroad across 23 states in the western two-thirds of the United States.",
+      "foundedYear": 1862,
+      "listedSince": null,
+      "aliases": [
+        "Union Pacific",
+        "UP"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "UAL",
+      "mic": "XNAS",
+      "name": "United Airlines Holdings, Inc.",
+      "sector": "Industrials",
+      "industry": "Airlines",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Passenger airline operating a global network from hubs including Chicago, Denver, Houston, Newark and San Francisco.",
+      "foundedYear": 1926,
+      "listedSince": null,
+      "aliases": [
+        "United",
+        "United Airlines"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "UPS",
+      "mic": "XNYS",
+      "name": "United Parcel Service, Inc.",
+      "sector": "Industrials",
+      "industry": "Air Freight & Logistics",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Delivers packages worldwide and provides supply chain, freight forwarding and logistics services.",
+      "foundedYear": 1907,
+      "listedSince": null,
+      "aliases": [
+        "UPS"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "VRT",
+      "mic": "XNYS",
+      "name": "Vertiv Holdings Co",
+      "sector": "Industrials",
+      "industry": "Electrical Equipment",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Supplies power, cooling and IT infrastructure equipment and services for data centers.",
+      "foundedYear": 2016,
+      "listedSince": "2020-02-10",
+      "aliases": [
+        "Vertiv",
+        "Liebert"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ALB",
+      "mic": "XNYS",
+      "name": "Albemarle Corporation",
+      "sector": "Materials",
+      "industry": "Lithium",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Produces lithium compounds for batteries and bromine-based specialty chemicals.",
+      "foundedYear": 1994,
+      "listedSince": null,
+      "aliases": [
+        "Albemarle"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "AA",
+      "mic": "XNYS",
+      "name": "Alcoa Corporation",
+      "sector": "Materials",
+      "industry": "Aluminum",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Mines bauxite, refines alumina and smelts primary aluminum.",
+      "foundedYear": 1888,
+      "listedSince": null,
+      "aliases": [
+        "Alcoa"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "BALL",
+      "mic": "XNYS",
+      "name": "Ball Corporation",
+      "sector": "Materials",
+      "industry": "Packaging",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Manufactures aluminum beverage cans and other aluminum packaging for beverage and household brands.",
+      "foundedYear": 1880,
+      "listedSince": null,
+      "aliases": [
+        "Ball",
+        "BLL"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CLF",
+      "mic": "XNYS",
+      "name": "Cleveland-Cliffs Inc.",
+      "sector": "Materials",
+      "industry": "Steel",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mid",
+      "description": "Produces flat-rolled steel for automotive and industrial customers and mines iron ore in North America.",
+      "foundedYear": 1847,
+      "listedSince": null,
+      "aliases": [
+        "Cliffs",
+        "Cleveland Cliffs",
+        "AK Steel"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "DOW",
+      "mic": "XNYS",
+      "name": "Dow Inc.",
+      "sector": "Materials",
+      "industry": "Chemicals",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Produces plastics, industrial intermediates, coatings and silicones for packaging, infrastructure and consumer markets.",
+      "foundedYear": 1897,
+      "listedSince": "2019-04-02",
+      "aliases": [
+        "Dow Chemical",
+        "Dow"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "FCX",
+      "mic": "XNYS",
+      "name": "Freeport-McMoRan Inc.",
+      "sector": "Materials",
+      "industry": "Copper Mining",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Mines copper, gold and molybdenum, including the Grasberg district in Indonesia and mines in the Americas.",
+      "foundedYear": 1912,
+      "listedSince": null,
+      "aliases": [
+        "Freeport",
+        "Freeport McMoRan"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "IP",
+      "mic": "XNYS",
+      "name": "International Paper Company",
+      "sector": "Materials",
+      "industry": "Packaging",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Produces corrugated packaging and containerboard in North America and Europe.",
+      "foundedYear": 1898,
+      "listedSince": null,
+      "aliases": [
+        "International Paper",
+        "DS Smith"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "LIN",
+      "mic": "XNAS",
+      "name": "Linde plc",
+      "sector": "Materials",
+      "industry": "Industrial Gases",
+      "country": "GB",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Produces and distributes industrial gases such as oxygen, nitrogen and hydrogen and builds gas processing plants.",
+      "foundedYear": 1879,
+      "listedSince": null,
+      "aliases": [
+        "Linde",
+        "Praxair"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MP",
+      "mic": "XNYS",
+      "name": "MP Materials Corp.",
+      "sector": "Materials",
+      "industry": "Rare Earths",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates the Mountain Pass rare earth mine in California and produces rare earth materials and magnets.",
+      "foundedYear": 2017,
+      "listedSince": "2020-11-18",
+      "aliases": [
+        "MP Materials",
+        "Mountain Pass"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "NEM",
+      "mic": "XNYS",
+      "name": "Newmont Corporation",
+      "sector": "Materials",
+      "industry": "Gold Mining",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Mines gold, with copper, silver, zinc and lead by-products, at operations in the Americas, Africa and Australia.",
+      "foundedYear": 1921,
+      "listedSince": null,
+      "aliases": [
+        "Newmont",
+        "Newmont Mining",
+        "Newcrest"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "NUE",
+      "mic": "XNYS",
+      "name": "Nucor Corporation",
+      "sector": "Materials",
+      "industry": "Steel",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Produces steel and steel products from recycled scrap in electric arc furnace mills across North America.",
+      "foundedYear": 1940,
+      "listedSince": null,
+      "aliases": [
+        "Nucor"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "SOLS",
+      "mic": "XNAS",
+      "name": "Solstice Advanced Materials Inc.",
+      "sector": "Materials",
+      "industry": "Specialty Chemicals",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mid",
+      "description": "Makes refrigerants, semiconductor materials, protective fibers and nuclear fuel conversion products; ex-Honeywell unit.",
+      "foundedYear": 2025,
+      "listedSince": "2025-10-30",
+      "aliases": [
+        "Solstice",
+        "Honeywell Advanced Materials"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "STLD",
+      "mic": "XNAS",
+      "name": "Steel Dynamics, Inc.",
+      "sector": "Materials",
+      "industry": "Steel",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates electric arc furnace steel mills, metals recycling and flat-rolled aluminum production in North America.",
+      "foundedYear": 1993,
+      "listedSince": null,
+      "aliases": [
+        "Steel Dynamics",
+        "SDI"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "SHW",
+      "mic": "XNYS",
+      "name": "The Sherwin-Williams Company",
+      "sector": "Materials",
+      "industry": "Paints & Coatings",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Manufactures and sells paints, coatings and related products through company-operated stores and retailers.",
+      "foundedYear": 1866,
+      "listedSince": null,
+      "aliases": [
+        "Sherwin-Williams",
+        "Sherwin Williams",
+        "Valspar"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,599 @@
+{
+  "slug": "defense-aerospace",
+  "name": "Defense & Aerospace Index",
+  "tagline": "Defense primes and aircraft and engine makers from the US, Europe, Asia and Brazil, each on its home exchange.",
+  "thesis": "Governments order fighter jets, missiles, submarines and radar from a small group of large contractors, and airlines order aircraft and engines from an even smaller one. Many of these companies do both. This index tracks the listed defense primes and aerospace manufacturers of the United States, Europe, Asia and Brazil, each on its home exchange.\n\nA company is included when it designs or builds military systems, aircraft or aircraft engines as a named business in its annual report. The United States contributes Lockheed Martin, RTX, Northrop Grumman, General Dynamics, L3Harris, Boeing and GE Aerospace. Europe contributes BAE Systems and Rolls-Royce (London), Airbus, Safran, Thales and Dassault Aviation (Paris), Rheinmetall (Xetra), Leonardo (Milan), Saab (Stockholm) and Kongsberg (Oslo). Asia and Latin America contribute Mitsubishi Heavy Industries, Hanwha Aerospace, Hindustan Aeronautics, ST Engineering and Embraer, which is listed on B3 in São Paulo. Weights follow market capitalization and are reset every quarter.\n\nDeliberately excluded: component and aftermarket suppliers such as TransDigm, Howmet Aerospace and HEICO; government IT and services contractors; pure-play space companies, which have their own index; smaller drone and defense-technology specialists; and companies whose home exchange is not supported by the platform, such as Elbit Systems in Tel Aviv and the aerospace groups listed in mainland China.",
+  "category": "defense",
+  "tags": [
+    "defense",
+    "aerospace",
+    "aviation",
+    "naval",
+    "global"
+  ],
+  "icon": "plane",
+  "color": "slate",
+  "creator": "theo_lindqvist",
+  "editorPick": false,
+  "weightingMethod": "market_cap",
+  "rebalanceFrequency": "quarterly",
+  "currency": "USD",
+  "benchmark": "world",
+  "startDate": "2020-01-02",
+  "eligibility": {
+    "criteria": "Common or primary-listed shares of a company that reports the design or manufacture of military systems, military or commercial aircraft, or aircraft engines as a named business segment in its latest annual report, with its primary listing on a supported exchange.",
+    "evidenceRequired": false,
+    "asOf": "2026-11-29",
+    "caveat": "No revenue threshold is applied: Mitsubishi Heavy Industries, ST Engineering, Kongsberg and General Dynamics have large non-defense businesses, and Boeing, Airbus, GE Aerospace, Safran and Rolls-Royce earn much of their revenue from commercial aviation. Market-cap weighting uses the value of the whole company, so these diversified groups weigh more than their defense revenue alone would imply. Tickers and listing status are the curator's records as of the date shown; they were not re-confirmed against live exchange data on that date and can change through mergers, delistings or ticker changes. Embraer's B3 ticker is recorded as EMBJ3 (changed from EMBR3 in late 2025) and is flagged for confirmation."
+  },
+  "constituents": [
+    {
+      "ticker": "GE",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Operating as GE Aerospace, makes and services engines for commercial airliners and for military fighters and helicopters.",
+      "evidence": null,
+      "security": {
+        "ticker": "GE",
+        "mic": "XNYS",
+        "name": "GE Aerospace",
+        "sector": "Industrials",
+        "industry": "Aerospace & Defense",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Designs, manufactures and services commercial and military jet engines and aircraft systems.",
+        "foundedYear": 1892,
+        "listedSince": null,
+        "aliases": [
+          "General Electric",
+          "General Electric Company",
+          "GE"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "RTX",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Makes Pratt & Whitney jet engines, Collins Aerospace aircraft systems and Raytheon missiles and air-defense systems such as Patriot.",
+      "evidence": null,
+      "security": {
+        "ticker": "RTX",
+        "mic": "XNYS",
+        "name": "RTX Corporation",
+        "sector": "Industrials",
+        "industry": "Aerospace & Defense",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Aerospace and defense group comprising Collins Aerospace, Pratt & Whitney engines and Raytheon missiles and sensors.",
+        "foundedYear": 1922,
+        "listedSince": null,
+        "aliases": [
+          "Raytheon",
+          "Raytheon Technologies",
+          "United Technologies",
+          "Pratt & Whitney",
+          "Collins Aerospace"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "BA",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "One of the two large commercial jetliner makers, also building F-15 and F/A-18 fighters, tankers, helicopters and satellites.",
+      "evidence": null,
+      "security": {
+        "ticker": "BA",
+        "mic": "XNYS",
+        "name": "The Boeing Company",
+        "sector": "Industrials",
+        "industry": "Aerospace & Defense",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Designs and manufactures commercial jetliners, military aircraft, satellites and defense systems.",
+        "foundedYear": 1916,
+        "listedSince": null,
+        "aliases": [
+          "Boeing"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "LMT",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Largest defense contractor by revenue, maker of the F-35 fighter, missile-defense systems, Sikorsky helicopters and military satellites.",
+      "evidence": null,
+      "security": {
+        "ticker": "LMT",
+        "mic": "XNYS",
+        "name": "Lockheed Martin Corporation",
+        "sector": "Industrials",
+        "industry": "Aerospace & Defense",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Defense contractor building the F-35 fighter, missiles, helicopters, space systems and missile defense.",
+        "foundedYear": 1995,
+        "listedSince": null,
+        "aliases": [
+          "Lockheed",
+          "Skunk Works",
+          "Sikorsky"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "GD",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Builds nuclear submarines at Electric Boat, Abrams tanks and Stryker vehicles, and Gulfstream business jets.",
+      "evidence": null,
+      "security": {
+        "ticker": "GD",
+        "mic": "XNYS",
+        "name": "General Dynamics Corporation",
+        "sector": "Industrials",
+        "industry": "Aerospace & Defense",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Builds Gulfstream business jets, nuclear submarines, combat vehicles and defense IT systems.",
+        "foundedYear": 1952,
+        "listedSince": null,
+        "aliases": [
+          "Gulfstream",
+          "Electric Boat"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "NOC",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Builds the B-21 stealth bomber, the Sentinel intercontinental missile, radar and military space systems.",
+      "evidence": null,
+      "security": {
+        "ticker": "NOC",
+        "mic": "XNYS",
+        "name": "Northrop Grumman Corporation",
+        "sector": "Industrials",
+        "industry": "Aerospace & Defense",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Defense contractor building the B-21 bomber, space systems, missiles and mission electronics.",
+        "foundedYear": 1994,
+        "listedSince": null,
+        "aliases": [
+          "Northrop",
+          "Grumman"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "LHX",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Supplies military communications, electronic-warfare and sensor systems, and solid rocket motors through Aerojet Rocketdyne.",
+      "evidence": null,
+      "security": {
+        "ticker": "LHX",
+        "mic": "XNYS",
+        "name": "L3Harris Technologies, Inc.",
+        "sector": "Industrials",
+        "industry": "Aerospace & Defense",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Supplies defense communications, sensors, space payloads, electronic warfare systems and rocket motors.",
+        "foundedYear": 2019,
+        "listedSince": null,
+        "aliases": [
+          "L3Harris",
+          "Harris Corporation",
+          "L3 Technologies"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "AIR",
+      "mic": "XPAR",
+      "weight": null,
+      "rationale": "Largest maker of commercial airliners by deliveries, with helicopter and defense and space divisions.",
+      "evidence": null,
+      "security": {
+        "ticker": "AIR",
+        "mic": "XPAR",
+        "name": "Airbus SE",
+        "sector": "Industrials",
+        "industry": "Aerospace & Defense",
+        "country": "FR",
+        "currency": "EUR",
+        "sizeTier": "large",
+        "description": "European maker of commercial airliners, helicopters, military aircraft and satellites.",
+        "foundedYear": 1970,
+        "listedSince": null,
+        "aliases": [
+          "Airbus",
+          "EADS",
+          "EADSY"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "SAF",
+      "mic": "XPAR",
+      "weight": null,
+      "rationale": "Builds the LEAP narrowbody engine with GE Aerospace through the CFM International joint venture, plus military engines and landing gear.",
+      "evidence": null,
+      "security": {
+        "ticker": "SAF",
+        "mic": "XPAR",
+        "name": "Safran S.A.",
+        "sector": "Industrials",
+        "industry": "Aircraft Engines & Equipment",
+        "country": "FR",
+        "currency": "EUR",
+        "sizeTier": "large",
+        "description": "French maker of aircraft engines, landing gear, aircraft equipment and defense electronics.",
+        "foundedYear": 2005,
+        "listedSince": null,
+        "aliases": [
+          "Safran",
+          "SAFRY",
+          "Snecma"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "RR",
+      "mic": "XLON",
+      "weight": null,
+      "rationale": "Makes engines for widebody airliners and military aircraft and the nuclear reactors that power Royal Navy submarines.",
+      "evidence": null,
+      "security": {
+        "ticker": "RR",
+        "mic": "XLON",
+        "name": "Rolls-Royce Holdings plc",
+        "sector": "Industrials",
+        "industry": "Aircraft Engines",
+        "country": "GB",
+        "currency": "GBP",
+        "sizeTier": "large",
+        "description": "British maker of engines for widebody airliners, military aircraft and naval vessels, and of power systems.",
+        "foundedYear": 1906,
+        "listedSince": null,
+        "aliases": [
+          "RR.",
+          "Rolls-Royce",
+          "RYCEY"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "BA",
+      "mic": "XLON",
+      "weight": null,
+      "rationale": "Builds Typhoon combat aircraft, nuclear submarines, warships and armored vehicles for the UK, US and other governments.",
+      "evidence": null,
+      "security": {
+        "ticker": "BA",
+        "mic": "XLON",
+        "name": "BAE Systems plc",
+        "sector": "Industrials",
+        "industry": "Aerospace & Defense",
+        "country": "GB",
+        "currency": "GBP",
+        "sizeTier": "large",
+        "description": "Britain's largest defense contractor, building combat aircraft, warships, submarines and armored vehicles.",
+        "foundedYear": 1999,
+        "listedSince": null,
+        "aliases": [
+          "BA.",
+          "BAE",
+          "BAESY",
+          "British Aerospace"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "RHM",
+      "mic": "XETR",
+      "weight": null,
+      "rationale": "Germany's largest defense company, producing tanks and armored vehicles, artillery, ammunition and air-defense systems.",
+      "evidence": null,
+      "security": {
+        "ticker": "RHM",
+        "mic": "XETR",
+        "name": "Rheinmetall AG",
+        "sector": "Industrials",
+        "industry": "Aerospace & Defense",
+        "country": "DE",
+        "currency": "EUR",
+        "sizeTier": "large",
+        "description": "German maker of armored vehicles, artillery, ammunition and air-defense systems.",
+        "foundedYear": 1889,
+        "listedSince": null,
+        "aliases": [
+          "Rheinmetall",
+          "RNMBY"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "HO",
+      "mic": "XPAR",
+      "weight": null,
+      "rationale": "Supplies radar, sonar, avionics, military communications and air-defense systems to armed forces and aircraft makers.",
+      "evidence": null,
+      "security": {
+        "ticker": "HO",
+        "mic": "XPAR",
+        "name": "Thales S.A.",
+        "sector": "Industrials",
+        "industry": "Defense Electronics",
+        "country": "FR",
+        "currency": "EUR",
+        "sizeTier": "large",
+        "description": "French maker of defense electronics, radar, avionics, satellites and cybersecurity systems.",
+        "foundedYear": null,
+        "listedSince": null,
+        "aliases": [
+          "Thales",
+          "THLLY",
+          "Thomson-CSF"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "LDO",
+      "mic": "XMIL",
+      "weight": null,
+      "rationale": "Builds military and civil helicopters, trainer aircraft and defense electronics; the Italian state is its largest shareholder.",
+      "evidence": null,
+      "security": {
+        "ticker": "LDO",
+        "mic": "XMIL",
+        "name": "Leonardo S.p.A.",
+        "sector": "Industrials",
+        "industry": "Aerospace & Defense",
+        "country": "IT",
+        "currency": "EUR",
+        "sizeTier": "large",
+        "description": "Italian maker of helicopters, military aircraft, defense electronics and space systems.",
+        "foundedYear": 1948,
+        "listedSince": null,
+        "aliases": [
+          "Leonardo",
+          "Finmeccanica",
+          "FINMY"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "AM",
+      "mic": "XPAR",
+      "weight": null,
+      "rationale": "Builds the Rafale multirole fighter and Falcon business jets.",
+      "evidence": null,
+      "security": {
+        "ticker": "AM",
+        "mic": "XPAR",
+        "name": "Dassault Aviation SA",
+        "sector": "Industrials",
+        "industry": "Aerospace & Defense",
+        "country": "FR",
+        "currency": "EUR",
+        "sizeTier": "large",
+        "description": "French maker of Rafale fighter aircraft and Falcon business jets.",
+        "foundedYear": 1929,
+        "listedSince": null,
+        "aliases": [
+          "Dassault",
+          "Dassault Aviation",
+          "DUAVF"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "SAAB B",
+      "mic": "XSTO",
+      "weight": null,
+      "rationale": "Builds the Gripen fighter, airborne early-warning systems, anti-tank weapons, radar and submarines.",
+      "evidence": null,
+      "security": {
+        "ticker": "SAAB B",
+        "mic": "XSTO",
+        "name": "Saab AB",
+        "sector": "Industrials",
+        "industry": "Aerospace & Defense",
+        "country": "SE",
+        "currency": "SEK",
+        "sizeTier": "large",
+        "description": "Swedish maker of Gripen fighter aircraft, radar, missiles, anti-tank weapons and submarines.",
+        "foundedYear": 1937,
+        "listedSince": null,
+        "aliases": [
+          "Saab",
+          "SAAB-B",
+          "SAABY"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "KOG",
+      "mic": "XOSL",
+      "weight": null,
+      "rationale": "Makes the Naval Strike Missile and Joint Strike Missile, the NASAMS air-defense system with RTX, and remote weapon stations.",
+      "evidence": null,
+      "security": {
+        "ticker": "KOG",
+        "mic": "XOSL",
+        "name": "Kongsberg Gruppen ASA",
+        "sector": "Industrials",
+        "industry": "Aerospace & Defense",
+        "country": "NO",
+        "currency": "NOK",
+        "sizeTier": "large",
+        "description": "Norwegian technology group whose defense unit makes missiles, air-defense systems and remote weapon stations.",
+        "foundedYear": 1814,
+        "listedSince": null,
+        "aliases": [
+          "Kongsberg",
+          "Kongsberg Defence & Aerospace"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "7011",
+      "mic": "XTKS",
+      "weight": null,
+      "rationale": "Japan's largest defense contractor, building fighter aircraft, missiles, warships and submarines alongside its energy and machinery businesses.",
+      "evidence": null,
+      "security": {
+        "ticker": "7011",
+        "mic": "XTKS",
+        "name": "Mitsubishi Heavy Industries, Ltd.",
+        "sector": "Industrials",
+        "industry": "Heavy Industry & Defense",
+        "country": "JP",
+        "currency": "JPY",
+        "sizeTier": "large",
+        "description": "Japanese heavy-industry group making gas turbines, defense equipment, aircraft parts, ships and rockets.",
+        "foundedYear": 1884,
+        "listedSince": null,
+        "aliases": [
+          "MHI",
+          "Mitsubishi Heavy",
+          "MHVYF"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "012450",
+      "mic": "XKRX",
+      "weight": null,
+      "rationale": "South Korea's largest defense company, exporting K9 howitzers and Chunmoo rocket launchers and building aircraft engines.",
+      "evidence": null,
+      "security": {
+        "ticker": "012450",
+        "mic": "XKRX",
+        "name": "Hanwha Aerospace Co., Ltd.",
+        "sector": "Industrials",
+        "industry": "Aerospace & Defense",
+        "country": "KR",
+        "currency": "KRW",
+        "sizeTier": "large",
+        "description": "South Korean maker of self-propelled artillery, rocket systems, armored vehicles and aircraft engines.",
+        "foundedYear": 1977,
+        "listedSince": null,
+        "aliases": [
+          "Hanwha Aerospace",
+          "Hanwha Techwin",
+          "Samsung Techwin"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "HAL",
+      "mic": "XNSE",
+      "weight": null,
+      "rationale": "State-owned company that builds the Tejas fighter, military helicopters and licensed aircraft and engines for India's armed forces.",
+      "evidence": null,
+      "security": {
+        "ticker": "HAL",
+        "mic": "XNSE",
+        "name": "Hindustan Aeronautics Limited",
+        "sector": "Industrials",
+        "industry": "Aerospace & Defense",
+        "country": "IN",
+        "currency": "INR",
+        "sizeTier": "large",
+        "description": "Indian state-owned maker of military aircraft, helicopters and aero engines.",
+        "foundedYear": 1940,
+        "listedSince": "2018-03-28",
+        "aliases": [
+          "Hindustan Aeronautics"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "S63",
+      "mic": "XSES",
+      "weight": null,
+      "rationale": "Provides airframe and engine maintenance and builds armored vehicles, naval ships and munitions for Singapore and export customers.",
+      "evidence": null,
+      "security": {
+        "ticker": "S63",
+        "mic": "XSES",
+        "name": "Singapore Technologies Engineering Ltd",
+        "sector": "Industrials",
+        "industry": "Aerospace & Defense",
+        "country": "SG",
+        "currency": "SGD",
+        "sizeTier": "large",
+        "description": "Singapore engineering group active in aircraft maintenance, defense systems and urban technology.",
+        "foundedYear": 1967,
+        "listedSince": null,
+        "aliases": [
+          "ST Engineering",
+          "STE",
+          "SGGKY"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "EMBJ3",
+      "mic": "BVMF",
+      "weight": null,
+      "rationale": "Brazilian maker of E-Jet regional airliners, executive jets, the C-390 military transport and the Super Tucano light attack aircraft.",
+      "evidence": null,
+      "security": {
+        "ticker": "EMBJ3",
+        "mic": "BVMF",
+        "name": "Embraer S.A.",
+        "sector": "Industrials",
+        "industry": "Aerospace & Defense",
+        "country": "BR",
+        "currency": "BRL",
+        "sizeTier": "large",
+        "description": "Brazilian maker of regional jets, business jets and military aircraft.",
+        "foundedYear": 1969,
+        "listedSince": null,
+        "aliases": [
+          "Embraer",
+          "EMBR3",
+          "EMBJ",
+          "ERJ"
+        ],
+        "confidence": "check"
+      }
+    }
+  ]
+}

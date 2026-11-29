@@ -1,0 +1,488 @@
+{
+  "slug": "next-generation",
+  "name": "The Next Generation Index",
+  "tagline": "Listed companies with at least one founder who was under 25 on the day the company was founded.",
+  "thesis": "Some of the world's best-known companies were started by people barely out of their teens, often in a dormitory, a spare room or a first small shop. This index groups listed companies that share that origin so they can be followed side by side. It records a historical fact about how each company began. It does not describe who runs or owns the company today, and it says nothing about how its shares will perform.\n\nThe rule: at least one recognised founder was under 25 years old on the date the company was founded. Age is worked out from the founder's date of birth and the founding date the company itself uses, and every entry is meant to cite a source for both. The company must still be publicly listed. The 18 constituents run from Kroger (1883), UPS (1907) and Disney (1923) through Microsoft, Apple and Dell to recent listings such as Reddit, Figma and Klarna. They are equally weighted and the list is reviewed once a year. Entries whose source has not yet been attached are provisional (see the eligibility note).\n\nDeliberately excluded: companies whose founders had already turned 25 by the founding date, even narrowly. That is why Alphabet is absent: Larry Page and Sergey Brin were both 25 when Google was incorporated in September 1998. Also excluded are companies where the founder's birth date or the founding date is unclear or disputed, businesses that a young person later took over rather than founded, and companies that are private or have been acquired.",
+  "category": "leadership-founders",
+  "tags": [
+    "founders",
+    "young-founders",
+    "startups",
+    "company-history",
+    "rules-based"
+  ],
+  "icon": "graduation-cap",
+  "color": "lime",
+  "creator": "indexator",
+  "editorPick": true,
+  "weightingMethod": "equal",
+  "rebalanceFrequency": "annual",
+  "currency": "USD",
+  "benchmark": "sp500",
+  "startDate": "2021-01-04",
+  "eligibility": {
+    "criteria": "Common stock of a currently listed company, with its primary listing on a supported exchange, that has at least one recognised founder who was under 25 years old on the date the company was founded. Age is computed from the founder's date of birth and the founding date the company itself uses in its filings or official history; where only the founding year is known, the founder must have been under 25 on every day of that year. A company is excluded if every founder was 25 or older, or if either date is unclear or disputed. Each constituent must cite a company history page, regulatory filing, encyclopaedia entry or major-outlet profile that supports both dates.",
+    "evidenceRequired": true,
+    "asOf": "2025-12-31",
+    "caveat": "Provisional list. It was assembled on 2026-11-29 without access to live sources, so no entry carries a citation yet and listings were not re-checked on that date; it reflects widely documented founding histories and listings as known at the end of 2025. A founding date can be defined in more than one way (first product launch, incorporation, a predecessor business); the company's own stated date is used. The rule describes founders at the start, many of whom no longer run or own the company. Reddit (2024), Figma (2025) and Klarna (2025) listed after the index start date, so earlier backtest periods contain fewer constituents."
+  },
+  "constituents": [
+    {
+      "ticker": "MSFT",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Develops Windows, Office and the Azure cloud platform; Bill Gates and Paul Allen founded it in April 1975.",
+      "evidence": null,
+      "security": {
+        "ticker": "MSFT",
+        "mic": "XNAS",
+        "name": "Microsoft Corporation",
+        "sector": "Technology",
+        "industry": "Enterprise Software",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Develops Windows, Office, the Azure cloud platform, Copilot AI tools, LinkedIn and Xbox.",
+        "foundedYear": 1975,
+        "listedSince": null,
+        "aliases": [
+          "Microsoft",
+          "Azure",
+          "Windows",
+          "Xbox",
+          "LinkedIn"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Designs the iPhone, Mac and iPad and sells related services; Steve Jobs, Steve Wozniak and Ronald Wayne founded it in April 1976.",
+      "evidence": null,
+      "security": {
+        "ticker": "AAPL",
+        "mic": "XNAS",
+        "name": "Apple Inc.",
+        "sector": "Technology",
+        "industry": "Consumer Electronics",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Designs the iPhone, Mac, iPad and wearables and sells related software and services.",
+        "foundedYear": 1976,
+        "listedSince": null,
+        "aliases": [
+          "Apple",
+          "iPhone"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "META",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Runs Facebook, Instagram and WhatsApp; it grew out of a website Mark Zuckerberg launched from a Harvard dormitory in February 2004.",
+      "evidence": null,
+      "security": {
+        "ticker": "META",
+        "mic": "XNAS",
+        "name": "Meta Platforms, Inc.",
+        "sector": "Communication & Media",
+        "industry": "Interactive Media",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Operates Facebook, Instagram, WhatsApp and Messenger and develops AI models and mixed-reality devices.",
+        "foundedYear": 2004,
+        "listedSince": null,
+        "aliases": [
+          "Facebook",
+          "FB",
+          "Instagram",
+          "WhatsApp"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "DELL",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Sells PCs, servers and storage; Michael Dell started the business in 1984 from his room at the University of Texas at Austin.",
+      "evidence": null,
+      "security": {
+        "ticker": "DELL",
+        "mic": "XNYS",
+        "name": "Dell Technologies Inc.",
+        "sector": "Technology",
+        "industry": "Computer Hardware",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Sells PCs, servers including AI systems, storage and related IT infrastructure services.",
+        "foundedYear": 1984,
+        "listedSince": "2018-12-28",
+        "aliases": [
+          "Dell",
+          "Dell EMC",
+          "Alienware"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "PLTR",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Builds data analytics and AI software for governments and companies; its 2003 founding team included Joe Lonsdale and Stephen Cohen alongside Peter Thiel and Alex Karp.",
+      "evidence": null,
+      "security": {
+        "ticker": "PLTR",
+        "mic": "XNAS",
+        "name": "Palantir Technologies Inc.",
+        "sector": "Technology",
+        "industry": "Enterprise Software",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Builds data analytics and AI software platforms (Gotham, Foundry, AIP) for governments and enterprises.",
+        "foundedYear": 2003,
+        "listedSince": "2020-09-30",
+        "aliases": [
+          "Palantir"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "SNAP",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Operates the Snapchat camera and messaging app, which Evan Spiegel and Bobby Murphy built in 2011 while at Stanford University.",
+      "evidence": null,
+      "security": {
+        "ticker": "SNAP",
+        "mic": "XNYS",
+        "name": "Snap Inc.",
+        "sector": "Communication & Media",
+        "industry": "Interactive Media",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Operates the Snapchat camera and messaging app and develops augmented-reality products.",
+        "foundedYear": 2011,
+        "listedSince": null,
+        "aliases": [
+          "Snapchat"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "SPOT",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Runs an audio streaming service for music, podcasts and audiobooks, founded in Stockholm in 2006 by Daniel Ek and Martin Lorentzon.",
+      "evidence": null,
+      "security": {
+        "ticker": "SPOT",
+        "mic": "XNYS",
+        "name": "Spotify Technology S.A.",
+        "sector": "Communication & Media",
+        "industry": "Streaming",
+        "country": "SE",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Operates a subscription and ad-supported audio streaming service for music, podcasts and audiobooks.",
+        "foundedYear": 2006,
+        "listedSince": "2018-04-03",
+        "aliases": [
+          "Spotify"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "RDDT",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Operates a network of online discussion communities, started in 2005 by Steve Huffman and Alexis Ohanian after they left the University of Virginia.",
+      "evidence": null,
+      "security": {
+        "ticker": "RDDT",
+        "mic": "XNYS",
+        "name": "Reddit, Inc.",
+        "sector": "Communication & Media",
+        "industry": "Interactive Media",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Operates an online network of user-moderated communities, earning revenue from advertising and data licensing.",
+        "foundedYear": 2005,
+        "listedSince": "2024-03-21",
+        "aliases": [
+          "Reddit"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "DASH",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Runs restaurant and grocery delivery marketplaces; Tony Xu, Stanley Tang, Andy Fang and Evan Moore started it at Stanford University in 2013.",
+      "evidence": null,
+      "security": {
+        "ticker": "DASH",
+        "mic": "XNAS",
+        "name": "DoorDash, Inc.",
+        "sector": "Consumer Discretionary",
+        "industry": "Food Delivery",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Operates local commerce platforms for restaurant and grocery delivery, including DoorDash, Wolt and Deliveroo.",
+        "foundedYear": 2013,
+        "listedSince": "2020-12-09",
+        "aliases": [
+          "DoorDash",
+          "Wolt",
+          "Deliveroo"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "DBX",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Provides cloud file storage and sharing tools, founded in 2007 by Drew Houston and Arash Ferdowsi, who met at MIT.",
+      "evidence": null,
+      "security": {
+        "ticker": "DBX",
+        "mic": "XNAS",
+        "name": "Dropbox, Inc.",
+        "sector": "Technology",
+        "industry": "Cloud Storage & Collaboration",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mid",
+        "description": "Provides cloud file storage, sync and document-sharing tools for individuals and teams.",
+        "foundedYear": 2007,
+        "listedSince": "2018-03-23",
+        "aliases": [
+          "Dropbox"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "TEAM",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Makes Jira, Confluence and other team software; Mike Cannon-Brookes and Scott Farquhar founded it in Sydney in 2002.",
+      "evidence": null,
+      "security": {
+        "ticker": "TEAM",
+        "mic": "XNAS",
+        "name": "Atlassian Corporation",
+        "sector": "Technology",
+        "industry": "Enterprise Software",
+        "country": "AU",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Makes team collaboration and software development tools including Jira, Confluence and Trello.",
+        "foundedYear": 2002,
+        "listedSince": null,
+        "aliases": [
+          "Atlassian",
+          "Jira",
+          "Confluence",
+          "Trello"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "FIG",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Provides browser-based collaborative design software; Dylan Field and Evan Wallace founded it in 2012 after meeting at Brown University.",
+      "evidence": null,
+      "security": {
+        "ticker": "FIG",
+        "mic": "XNYS",
+        "name": "Figma, Inc.",
+        "sector": "Technology",
+        "industry": "Design Software",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Provides a browser-based collaborative platform for interface design, prototyping and product development.",
+        "foundedYear": 2012,
+        "listedSince": "2025-07-31",
+        "aliases": [
+          "Figma"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "KLAR",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Offers buy now, pay later and other payment services; Sebastian Siemiatkowski, Niklas Adalberth and Victor Jacobsson founded it in Stockholm in 2005.",
+      "evidence": null,
+      "security": {
+        "ticker": "KLAR",
+        "mic": "XNYS",
+        "name": "Klarna Group plc",
+        "sector": "Financials",
+        "industry": "Fintech",
+        "country": "SE",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Swedish payments company offering buy now, pay later and other consumer payment services.",
+        "foundedYear": 2005,
+        "listedSince": "2025-09-10",
+        "aliases": [
+          "Klarna"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "PYPL",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Operates the PayPal and Venmo payment networks; it traces its origin to Confinity, founded in December 1998 by Max Levchin, Peter Thiel and Luke Nosek.",
+      "evidence": null,
+      "security": {
+        "ticker": "PYPL",
+        "mic": "XNAS",
+        "name": "PayPal Holdings, Inc.",
+        "sector": "Financials",
+        "industry": "Payments",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Operates digital payment platforms including PayPal, Venmo and Braintree for consumers and merchants.",
+        "foundedYear": 1998,
+        "listedSince": null,
+        "aliases": [
+          "PayPal",
+          "Venmo"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "9984",
+      "mic": "XTKS",
+      "weight": null,
+      "rationale": "Technology investment holding company that Masayoshi Son founded in Tokyo in September 1981 as a software distributor.",
+      "evidence": null,
+      "security": {
+        "ticker": "9984",
+        "mic": "XTKS",
+        "name": "SoftBank Group Corp.",
+        "sector": "Communication & Media",
+        "industry": "Technology Investment Holding",
+        "country": "JP",
+        "currency": "JPY",
+        "sizeTier": "large",
+        "description": "Japanese holding company owning most of Arm, a stake in telecom operator SoftBank Corp. and the Vision Funds.",
+        "foundedYear": 1981,
+        "listedSince": null,
+        "aliases": [
+          "SoftBank",
+          "SFTBY",
+          "Vision Fund"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "DIS",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Runs film and TV studios, streaming services and theme parks; Walt and Roy Disney founded it in October 1923 as the Disney Brothers Cartoon Studio.",
+      "evidence": null,
+      "security": {
+        "ticker": "DIS",
+        "mic": "XNYS",
+        "name": "The Walt Disney Company",
+        "sector": "Communication & Media",
+        "industry": "Media & Entertainment",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Operates film and TV studios, Disney+, Hulu and ESPN, plus theme parks, resorts and cruise lines.",
+        "foundedYear": 1923,
+        "listedSince": null,
+        "aliases": [
+          "Disney",
+          "ESPN",
+          "Hulu",
+          "Pixar",
+          "Marvel"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "UPS",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Delivers packages and runs logistics networks worldwide; Jim Casey and Claude Ryan started it in Seattle in August 1907 as the American Messenger Company.",
+      "evidence": null,
+      "security": {
+        "ticker": "UPS",
+        "mic": "XNYS",
+        "name": "United Parcel Service, Inc.",
+        "sector": "Industrials",
+        "industry": "Air Freight & Logistics",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Delivers packages worldwide and provides supply chain, freight forwarding and logistics services.",
+        "foundedYear": 1907,
+        "listedSince": null,
+        "aliases": [
+          "UPS"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "KR",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Operates supermarkets across the United States; Bernard Kroger opened its first grocery store in Cincinnati in 1883.",
+      "evidence": null,
+      "security": {
+        "ticker": "KR",
+        "mic": "XNYS",
+        "name": "Kroger Co.",
+        "sector": "Consumer Staples",
+        "industry": "Food Retail",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Operates supermarkets across the US under banners including Kroger, Ralphs, Fred Meyer and Harris Teeter.",
+        "foundedYear": 1883,
+        "listedSince": null,
+        "aliases": [
+          "Kroger",
+          "The Kroger Co.",
+          "Ralphs",
+          "Harris Teeter"
+        ],
+        "confidence": "high"
+      }
+    }
+  ]
+}

@@ -1,0 +1,372 @@
+{
+  "slug": "cybersecurity",
+  "name": "Cybersecurity Shield",
+  "tagline": "Independent, pure-play security companies covering endpoint, network, identity, cloud and zero trust.",
+  "thesis": "Every organization that works online has to defend its devices, networks, cloud systems and user identities. This index tracks listed companies whose main business is selling that defense: security software and services, rather than general IT.\n\nA company is included when cybersecurity is its principal business and it is independently listed today. The fourteen constituents cover endpoint protection (CrowdStrike, SentinelOne, Trend Micro); network security (Palo Alto Networks, Fortinet, Check Point); zero trust and cloud-delivered security (Zscaler, Netskope, Cloudflare); identity (Okta, SailPoint); and exposure management and security operations (Qualys, Tenable, Rapid7). All are equally weighted and rebalanced quarterly.\n\nDeliberately excluded: large technology groups where security is one product line among many, such as Microsoft, Cisco and Alphabet; and former public companies that have been acquired or taken private, including CyberArk (bought by Palo Alto Networks in February 2026), Splunk, Darktrace and KnowBe4. Varonis is also left out because it agreed in October 2026 to be acquired by Proofpoint and is expected to delist.",
+  "category": "technology",
+  "tags": [
+    "cybersecurity",
+    "zero-trust",
+    "identity",
+    "endpoint",
+    "cloud-security"
+  ],
+  "icon": "shield",
+  "color": "cobalt",
+  "creator": "priya_raman",
+  "editorPick": false,
+  "weightingMethod": "equal",
+  "rebalanceFrequency": "quarterly",
+  "currency": "USD",
+  "benchmark": "nasdaq100",
+  "startDate": "2021-01-04",
+  "eligibility": {
+    "criteria": "Common stock of a company whose principal business, per its latest annual report, is cybersecurity software or services, with its primary listing on a supported exchange and no announced or completed acquisition or take-private of the company as of the check date.",
+    "evidenceRequired": false,
+    "asOf": "2026-11-29",
+    "caveat": "Takeovers are frequent in this sector, so a constituent can be acquired or delisted between rebalances. \"Principal business\" is judged from company disclosures without a fixed revenue threshold; Cloudflare also sells content-delivery and developer services. SentinelOne (2021), SailPoint (2025) and Netskope (2025) listed after the index start date, so earlier backtest periods contain fewer constituents."
+  },
+  "constituents": [
+    {
+      "ticker": "CRWD",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Sells the cloud-delivered Falcon platform for endpoint protection, threat intelligence, identity protection and cloud security.",
+      "evidence": null,
+      "security": {
+        "ticker": "CRWD",
+        "mic": "XNAS",
+        "name": "CrowdStrike Holdings, Inc.",
+        "sector": "Technology",
+        "industry": "Cybersecurity",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Provider of the cloud-delivered Falcon platform for endpoint, identity and cloud security.",
+        "foundedYear": 2011,
+        "listedSince": "2019-06-12",
+        "aliases": [
+          "CrowdStrike",
+          "Falcon"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "PANW",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Sells network firewalls, cloud security and security-operations platforms, and added identity security by acquiring CyberArk in February 2026.",
+      "evidence": null,
+      "security": {
+        "ticker": "PANW",
+        "mic": "XNAS",
+        "name": "Palo Alto Networks, Inc.",
+        "sector": "Technology",
+        "industry": "Cybersecurity",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Provider of network firewalls and cloud, identity and security-operations platforms.",
+        "foundedYear": 2005,
+        "listedSince": null,
+        "aliases": [
+          "Palo Alto Networks"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "FTNT",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Sells FortiGate firewalls and a broad network-security and SASE portfolio built on its own security processors.",
+      "evidence": null,
+      "security": {
+        "ticker": "FTNT",
+        "mic": "XNAS",
+        "name": "Fortinet, Inc.",
+        "sector": "Technology",
+        "industry": "Cybersecurity",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Provider of FortiGate firewalls and a broad network-security and SASE portfolio.",
+        "foundedYear": 2000,
+        "listedSince": null,
+        "aliases": [
+          "Fortinet",
+          "FortiGate"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "ZS",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Operates a cloud security platform that connects users to applications on zero-trust principles rather than through a network perimeter.",
+      "evidence": null,
+      "security": {
+        "ticker": "ZS",
+        "mic": "XNAS",
+        "name": "Zscaler, Inc.",
+        "sector": "Technology",
+        "industry": "Cybersecurity",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Operator of a cloud security platform built on zero-trust access.",
+        "foundedYear": 2007,
+        "listedSince": "2018-03-16",
+        "aliases": [
+          "Zscaler"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "NET",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Runs a global network that provides DDoS protection, web application firewalls and zero-trust access services alongside content delivery.",
+      "evidence": null,
+      "security": {
+        "ticker": "NET",
+        "mic": "XNYS",
+        "name": "Cloudflare, Inc.",
+        "sector": "Technology",
+        "industry": "Cybersecurity & Network Services",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Operator of a global network providing web security, zero-trust access and content delivery.",
+        "foundedYear": 2009,
+        "listedSince": "2019-09-13",
+        "aliases": [
+          "Cloudflare"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "OKTA",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Provides identity and access management software for workforce and customer logins.",
+      "evidence": null,
+      "security": {
+        "ticker": "OKTA",
+        "mic": "XNAS",
+        "name": "Okta, Inc.",
+        "sector": "Technology",
+        "industry": "Cybersecurity",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Provider of identity and access management software.",
+        "foundedYear": 2009,
+        "listedSince": null,
+        "aliases": [
+          "Okta",
+          "Auth0"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "CHKP",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Sells network firewalls, cloud security and endpoint security products to enterprises.",
+      "evidence": null,
+      "security": {
+        "ticker": "CHKP",
+        "mic": "XNAS",
+        "name": "Check Point Software Technologies Ltd.",
+        "sector": "Technology",
+        "industry": "Cybersecurity",
+        "country": "IL",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Israeli provider of network firewalls, cloud security and endpoint security products.",
+        "foundedYear": 1993,
+        "listedSince": null,
+        "aliases": [
+          "Check Point"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "S",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Sells the Singularity platform for AI-driven endpoint, cloud and identity threat detection and response.",
+      "evidence": null,
+      "security": {
+        "ticker": "S",
+        "mic": "XNYS",
+        "name": "SentinelOne, Inc.",
+        "sector": "Technology",
+        "industry": "Cybersecurity",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mid",
+        "description": "Provider of the Singularity platform for endpoint, cloud and identity threat detection and response.",
+        "foundedYear": 2013,
+        "listedSince": "2021-06-30",
+        "aliases": [
+          "SentinelOne"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "QLYS",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Provides cloud-based vulnerability management, compliance and risk-assessment software.",
+      "evidence": null,
+      "security": {
+        "ticker": "QLYS",
+        "mic": "XNAS",
+        "name": "Qualys, Inc.",
+        "sector": "Technology",
+        "industry": "Cybersecurity",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mid",
+        "description": "Provider of cloud-based vulnerability management and compliance software.",
+        "foundedYear": 1999,
+        "listedSince": null,
+        "aliases": [
+          "Qualys"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "TENB",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Provides exposure-management and vulnerability-scanning software, including Nessus and the Tenable One platform.",
+      "evidence": null,
+      "security": {
+        "ticker": "TENB",
+        "mic": "XNAS",
+        "name": "Tenable Holdings, Inc.",
+        "sector": "Technology",
+        "industry": "Cybersecurity",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mid",
+        "description": "Provider of exposure-management and vulnerability-scanning software, including Nessus.",
+        "foundedYear": 2002,
+        "listedSince": "2018-07-26",
+        "aliases": [
+          "Tenable",
+          "Nessus"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "RPD",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Provides vulnerability management, threat detection and response software and managed security services.",
+      "evidence": null,
+      "security": {
+        "ticker": "RPD",
+        "mic": "XNAS",
+        "name": "Rapid7, Inc.",
+        "sector": "Technology",
+        "industry": "Cybersecurity",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "small",
+        "description": "Provider of vulnerability management, detection and response software and managed security services.",
+        "foundedYear": 2000,
+        "listedSince": null,
+        "aliases": [
+          "Rapid7"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "SAIL",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Provides identity security software that governs which people and machines can access enterprise systems.",
+      "evidence": null,
+      "security": {
+        "ticker": "SAIL",
+        "mic": "XNAS",
+        "name": "SailPoint, Inc.",
+        "sector": "Technology",
+        "industry": "Cybersecurity",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Provider of identity security and governance software for enterprises.",
+        "foundedYear": 2005,
+        "listedSince": "2025-02-13",
+        "aliases": [
+          "SailPoint"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "NTSK",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Provides a cloud-delivered security platform combining secure web gateway, cloud access security and zero-trust network access.",
+      "evidence": null,
+      "security": {
+        "ticker": "NTSK",
+        "mic": "XNAS",
+        "name": "Netskope, Inc.",
+        "sector": "Technology",
+        "industry": "Cybersecurity",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mid",
+        "description": "Provider of a cloud-delivered security service edge (SASE) platform.",
+        "foundedYear": 2012,
+        "listedSince": "2025-09-18",
+        "aliases": [
+          "Netskope"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "4704",
+      "mic": "XTKS",
+      "weight": null,
+      "rationale": "Sells endpoint, server, cloud and network security software to enterprises and consumers.",
+      "evidence": null,
+      "security": {
+        "ticker": "4704",
+        "mic": "XTKS",
+        "name": "Trend Micro Incorporated",
+        "sector": "Technology",
+        "industry": "Cybersecurity",
+        "country": "JP",
+        "currency": "JPY",
+        "sizeTier": "mid",
+        "description": "Japanese provider of endpoint, server, cloud and network security software.",
+        "foundedYear": 1988,
+        "listedSince": null,
+        "aliases": [
+          "TMICY",
+          "Trend Micro"
+        ],
+        "confidence": "high"
+      }
+    }
+  ]
+}

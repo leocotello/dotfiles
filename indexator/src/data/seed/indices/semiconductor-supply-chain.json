@@ -1,0 +1,477 @@
+{
+  "slug": "semiconductor-supply-chain",
+  "name": "Semiconductor Supply Chain",
+  "tagline": "The chain behind every chip: design software, IP, equipment, materials, foundries, memory, packaging and test.",
+  "thesis": "Before a chip reaches a phone, a car or a data center, it passes through a long chain of specialists. Engineers design it with dedicated software and licensed building blocks; a foundry or memory maker manufactures it using machines and ultra-pure materials from a small group of suppliers; and packaging and test houses finish it. This index tracks the listed companies that make up that chain.\n\nEach constituent is assigned one role, and weights follow the role: wafer-fab equipment 35% (five companies at 7% each), design software and IP 15%, memory 15%, foundries 13%, packaging and test 12%, and materials 10%. Weights are equal within each role except foundries, where TSMC is 10% and GlobalFoundries 3% to reflect TSMC's much larger share of contract chip production. Weights are reset to these targets twice a year.\n\nDeliberately excluded: chip designers that outsource manufacturing, such as NVIDIA, AMD, Qualcomm and Broadcom, which are customers of this chain rather than links in it; chipmakers that mainly build their own products, such as Intel and Texas Instruments; suppliers that are private or listed only on exchanges the platform does not support; and companies that have been taken private, such as JSR.",
+  "category": "technology",
+  "tags": [
+    "semiconductors",
+    "chip-equipment",
+    "foundry",
+    "memory",
+    "eda"
+  ],
+  "icon": "cpu",
+  "color": "teal",
+  "creator": "ada_quant",
+  "editorPick": false,
+  "weightingMethod": "custom",
+  "rebalanceFrequency": "semiannual",
+  "currency": "USD",
+  "benchmark": "nasdaq100",
+  "startDate": "2020-01-02",
+  "eligibility": {
+    "criteria": "Common stock (or primary-listed depositary shares) of a company that reports a business in one of six supply-chain roles (design software and IP, wafer-fab equipment, materials, foundry, memory, or packaging and test) in its latest annual report, with its primary listing on a supported exchange.",
+    "evidenceRequired": false,
+    "asOf": "2026-11-29",
+    "caveat": "Role assignment and role weights are editorial judgments. Samsung Electronics and Shin-Etsu Chemical have large businesses outside semiconductors. Suppliers listed only on unsupported exchanges (for example mainland China A-shares) are out of scope. Listing status was checked on the date shown and can change. GlobalFoundries (2021) and Arm (2023) listed after the index start date, so earlier backtest periods contain fewer constituents."
+  },
+  "constituents": [
+    {
+      "ticker": "SNPS",
+      "mic": "XNAS",
+      "weight": 0.05,
+      "rationale": "Design software and IP: sells the electronic design automation (EDA) tools and licensable IP blocks chip designers use to create and verify chips.",
+      "evidence": null,
+      "security": {
+        "ticker": "SNPS",
+        "mic": "XNAS",
+        "name": "Synopsys, Inc.",
+        "sector": "Technology",
+        "industry": "Electronic Design Automation",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Provider of chip-design (EDA) software, semiconductor IP and engineering simulation software.",
+        "foundedYear": 1986,
+        "listedSince": null,
+        "aliases": [
+          "Synopsys",
+          "Ansys"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "CDNS",
+      "mic": "XNAS",
+      "weight": 0.05,
+      "rationale": "Design software and IP: sells EDA software, verification hardware and IP used to design and verify chips and electronic systems.",
+      "evidence": null,
+      "security": {
+        "ticker": "CDNS",
+        "mic": "XNAS",
+        "name": "Cadence Design Systems, Inc.",
+        "sector": "Technology",
+        "industry": "Electronic Design Automation",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Provider of chip-design (EDA) software, verification hardware and semiconductor IP.",
+        "foundedYear": 1988,
+        "listedSince": null,
+        "aliases": [
+          "Cadence"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "ARM",
+      "mic": "XNAS",
+      "weight": 0.05,
+      "rationale": "Design software and IP: licenses CPU architectures and processor designs that chip designers build into their own chips for license fees and royalties.",
+      "evidence": null,
+      "security": {
+        "ticker": "ARM",
+        "mic": "XNAS",
+        "name": "Arm Holdings plc",
+        "sector": "Technology",
+        "industry": "Semiconductor IP",
+        "country": "GB",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "UK designer of CPU architectures licensed to chipmakers; its Nasdaq-listed shares trade as ADSs.",
+        "foundedYear": 1990,
+        "listedSince": "2023-09-14",
+        "aliases": [
+          "ARM Holdings",
+          "Arm Ltd"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "ASML",
+      "mic": "XAMS",
+      "weight": 0.07,
+      "rationale": "Equipment: makes the lithography systems that print circuit patterns onto wafers, and is the sole supplier of EUV machines.",
+      "evidence": null,
+      "security": {
+        "ticker": "ASML",
+        "mic": "XAMS",
+        "name": "ASML Holding N.V.",
+        "sector": "Technology",
+        "industry": "Semiconductor Equipment",
+        "country": "NL",
+        "currency": "EUR",
+        "sizeTier": "mega",
+        "description": "Maker of the lithography systems chip manufacturers use to print circuits, including all EUV machines.",
+        "foundedYear": 1984,
+        "listedSince": null,
+        "aliases": [
+          "ASML Holding"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "AMAT",
+      "mic": "XNAS",
+      "weight": 0.07,
+      "rationale": "Equipment: makes deposition, etch, ion-implant and inspection equipment used across most steps of chip fabrication.",
+      "evidence": null,
+      "security": {
+        "ticker": "AMAT",
+        "mic": "XNAS",
+        "name": "Applied Materials, Inc.",
+        "sector": "Technology",
+        "industry": "Semiconductor Equipment",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Maker of deposition, etch, implant and inspection equipment for chip and display manufacturing.",
+        "foundedYear": 1967,
+        "listedSince": null,
+        "aliases": [
+          "Applied Materials"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "LRCX",
+      "mic": "XNAS",
+      "weight": 0.07,
+      "rationale": "Equipment: makes the etch and deposition equipment used to build the layered structures of memory and logic chips.",
+      "evidence": null,
+      "security": {
+        "ticker": "LRCX",
+        "mic": "XNAS",
+        "name": "Lam Research Corporation",
+        "sector": "Technology",
+        "industry": "Semiconductor Equipment",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Maker of etch and deposition equipment used in memory and logic chip manufacturing.",
+        "foundedYear": 1980,
+        "listedSince": null,
+        "aliases": [
+          "Lam Research"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "KLAC",
+      "mic": "XNAS",
+      "weight": 0.07,
+      "rationale": "Equipment: makes inspection and metrology systems chipmakers use to find defects and control yield during manufacturing.",
+      "evidence": null,
+      "security": {
+        "ticker": "KLAC",
+        "mic": "XNAS",
+        "name": "KLA Corporation",
+        "sector": "Technology",
+        "industry": "Semiconductor Equipment",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Maker of inspection and metrology systems used to control yield in chip manufacturing.",
+        "foundedYear": 1975,
+        "listedSince": null,
+        "aliases": [
+          "KLA",
+          "KLA-Tencor"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "8035",
+      "mic": "XTKS",
+      "weight": 0.07,
+      "rationale": "Equipment: makes coater/developer, etch, deposition and cleaning equipment for chip fabrication.",
+      "evidence": null,
+      "security": {
+        "ticker": "8035",
+        "mic": "XTKS",
+        "name": "Tokyo Electron Limited",
+        "sector": "Technology",
+        "industry": "Semiconductor Equipment",
+        "country": "JP",
+        "currency": "JPY",
+        "sizeTier": "large",
+        "description": "Japanese maker of coater/developer, etch, deposition and cleaning equipment for chip fabs.",
+        "foundedYear": 1963,
+        "listedSince": null,
+        "aliases": [
+          "TOELY",
+          "TEL"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "4063",
+      "mic": "XTKS",
+      "weight": 0.05,
+      "rationale": "Materials: a leading producer of the silicon wafers chips are built on, and a supplier of photoresists and photomask blanks.",
+      "evidence": null,
+      "security": {
+        "ticker": "4063",
+        "mic": "XTKS",
+        "name": "Shin-Etsu Chemical Co., Ltd.",
+        "sector": "Materials",
+        "industry": "Specialty Chemicals",
+        "country": "JP",
+        "currency": "JPY",
+        "sizeTier": "large",
+        "description": "Japanese chemical company; a leading maker of silicon wafers and PVC, also supplying photoresists.",
+        "foundedYear": 1926,
+        "listedSince": null,
+        "aliases": [
+          "SHECY",
+          "Shin-Etsu"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "ENTG",
+      "mic": "XNAS",
+      "weight": 0.05,
+      "rationale": "Materials: supplies the specialty chemicals, filters and wafer-handling products that keep chip-fabrication processes free of contamination.",
+      "evidence": null,
+      "security": {
+        "ticker": "ENTG",
+        "mic": "XNAS",
+        "name": "Entegris, Inc.",
+        "sector": "Technology",
+        "industry": "Semiconductor Materials",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Supplier of specialty chemicals, filtration and wafer-handling products for chip manufacturing.",
+        "foundedYear": 1966,
+        "listedSince": null,
+        "aliases": [
+          "Entegris"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "2330",
+      "mic": "XTAI",
+      "weight": 0.1,
+      "rationale": "Foundry: the largest contract chip manufacturer, producing leading-edge logic chips for fabless designers and providing advanced packaging.",
+      "evidence": null,
+      "security": {
+        "ticker": "2330",
+        "mic": "XTAI",
+        "name": "Taiwan Semiconductor Manufacturing Company Limited",
+        "sector": "Technology",
+        "industry": "Semiconductor Foundry",
+        "country": "TW",
+        "currency": "TWD",
+        "sizeTier": "mega",
+        "description": "World's largest contract chip manufacturer, producing leading-edge logic chips for fabless designers.",
+        "foundedYear": 1987,
+        "listedSince": null,
+        "aliases": [
+          "TSM",
+          "TSMC",
+          "Taiwan Semiconductor"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "GFS",
+      "mic": "XNAS",
+      "weight": 0.03,
+      "rationale": "Foundry: manufactures chips under contract on specialty and mature-node processes at fabs in the United States, Germany and Singapore.",
+      "evidence": null,
+      "security": {
+        "ticker": "GFS",
+        "mic": "XNAS",
+        "name": "GlobalFoundries Inc.",
+        "sector": "Technology",
+        "industry": "Semiconductor Foundry",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Contract chip manufacturer focused on specialty processes, with fabs in the US, Germany and Singapore.",
+        "foundedYear": 2009,
+        "listedSince": "2021-10-28",
+        "aliases": [
+          "GlobalFoundries",
+          "GF"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "000660",
+      "mic": "XKRX",
+      "weight": 0.05,
+      "rationale": "Memory: produces DRAM, NAND flash and high-bandwidth memory chips.",
+      "evidence": null,
+      "security": {
+        "ticker": "000660",
+        "mic": "XKRX",
+        "name": "SK hynix Inc.",
+        "sector": "Technology",
+        "industry": "Memory Semiconductors",
+        "country": "KR",
+        "currency": "KRW",
+        "sizeTier": "mega",
+        "description": "South Korean maker of DRAM, NAND flash and high-bandwidth memory chips.",
+        "foundedYear": 1983,
+        "listedSince": null,
+        "aliases": [
+          "SK Hynix",
+          "Hynix"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "005930",
+      "mic": "XKRX",
+      "weight": 0.05,
+      "rationale": "Memory: one of the largest producers of DRAM and NAND memory chips, also running a contract foundry alongside its consumer-electronics businesses.",
+      "evidence": null,
+      "security": {
+        "ticker": "005930",
+        "mic": "XKRX",
+        "name": "Samsung Electronics Co., Ltd.",
+        "sector": "Technology",
+        "industry": "Semiconductors & Consumer Electronics",
+        "country": "KR",
+        "currency": "KRW",
+        "sizeTier": "mega",
+        "description": "South Korean maker of memory chips, smartphones, displays and appliances; also runs a chip foundry.",
+        "foundedYear": 1969,
+        "listedSince": null,
+        "aliases": [
+          "Samsung",
+          "SSNLF",
+          "SMSN"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "MU",
+      "mic": "XNAS",
+      "weight": 0.05,
+      "rationale": "Memory: produces DRAM, NAND flash and high-bandwidth memory chips, with fabs in the United States and Asia.",
+      "evidence": null,
+      "security": {
+        "ticker": "MU",
+        "mic": "XNAS",
+        "name": "Micron Technology, Inc.",
+        "sector": "Technology",
+        "industry": "Memory Semiconductors",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "US maker of DRAM, NAND flash and high-bandwidth memory chips.",
+        "foundedYear": 1978,
+        "listedSince": null,
+        "aliases": [
+          "Micron"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "3711",
+      "mic": "XTAI",
+      "weight": 0.04,
+      "rationale": "Packaging and test: the largest outsourced provider of chip assembly, packaging and testing services.",
+      "evidence": null,
+      "security": {
+        "ticker": "3711",
+        "mic": "XTAI",
+        "name": "ASE Technology Holding Co., Ltd.",
+        "sector": "Technology",
+        "industry": "Semiconductor Packaging & Test",
+        "country": "TW",
+        "currency": "TWD",
+        "sizeTier": "large",
+        "description": "Taiwanese provider of outsourced chip assembly, packaging and test services.",
+        "foundedYear": 1984,
+        "listedSince": "2018-04-30",
+        "aliases": [
+          "ASX",
+          "ASE",
+          "Advanced Semiconductor Engineering"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "AMKR",
+      "mic": "XNAS",
+      "weight": 0.04,
+      "rationale": "Packaging and test: provides outsourced chip packaging and test services, including advanced packaging for mobile, automotive and computing chips.",
+      "evidence": null,
+      "security": {
+        "ticker": "AMKR",
+        "mic": "XNAS",
+        "name": "Amkor Technology, Inc.",
+        "sector": "Technology",
+        "industry": "Semiconductor Packaging & Test",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Provider of outsourced chip packaging and test services.",
+        "foundedYear": 1968,
+        "listedSince": null,
+        "aliases": [
+          "Amkor"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "6857",
+      "mic": "XTKS",
+      "weight": 0.04,
+      "rationale": "Packaging and test: makes the automated test equipment used to test logic, AI and memory chips before they ship.",
+      "evidence": null,
+      "security": {
+        "ticker": "6857",
+        "mic": "XTKS",
+        "name": "Advantest Corporation",
+        "sector": "Technology",
+        "industry": "Semiconductor Test Equipment",
+        "country": "JP",
+        "currency": "JPY",
+        "sizeTier": "large",
+        "description": "Japanese maker of automated test equipment for logic, AI and memory chips.",
+        "foundedYear": 1954,
+        "listedSince": null,
+        "aliases": [
+          "ATEYY",
+          "Advantest"
+        ],
+        "confidence": "high"
+      }
+    }
+  ]
+}

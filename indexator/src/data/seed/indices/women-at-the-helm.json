@@ -1,0 +1,587 @@
+{
+  "slug": "women-at-the-helm",
+  "name": "Women at the Helm Index",
+  "tagline": "Large listed companies around the world whose chief executive is a woman. A leadership screen, not a performance call.",
+  "thesis": "Women lead only a small minority of the world's large listed companies. This index gathers some of the biggest companies that have a woman as chief executive so that they can be followed as one group across countries and sectors. It tracks a leadership characteristic and nothing else: it makes no claim that these companies will perform better or worse than any others, and it is not a judgement on any individual.\n\nA company qualifies when the person holding the top executive role (chief executive officer, or the local equivalent such as managing director or group president) is a woman on the as-of date, and its ordinary shares have their primary listing on a supported exchange. Every entry is meant to carry a cited source that names the chief executive and the year she took office. The current list spans North America, Europe, Asia-Pacific and Latin America and covers all eleven sectors. Constituents are equally weighted and the list is reviewed twice a year. Entries whose source has not yet been attached are provisional (see the eligibility note).\n\nDeliberately excluded: companies where a woman is chair or executive chair but someone else is chief executive, interim or acting chief executives, shared co-chief-executive roles, and women who run a division or subsidiary of a larger listed group. Membership follows the role, not the person. When a chief executive leaves and her successor is not a woman, the company leaves the index at the next review; a company joins once a woman is confirmed in the permanent role.",
+  "category": "leadership-founders",
+  "tags": [
+    "women-ceos",
+    "leadership",
+    "governance",
+    "global",
+    "rules-based"
+  ],
+  "icon": "crown",
+  "color": "plum",
+  "creator": "indexator",
+  "editorPick": true,
+  "weightingMethod": "equal",
+  "rebalanceFrequency": "semiannual",
+  "currency": "USD",
+  "benchmark": "world",
+  "startDate": "2021-01-04",
+  "eligibility": {
+    "criteria": "Common stock of a company whose sole chief executive officer (or local equivalent top executive, such as managing director or group president) is a woman on the as-of date, with its primary listing on a supported exchange. Interim or acting chief executives, co-chief executives and executive chairs do not qualify. Each constituent must cite a company leadership page, filing or press release, or a major news outlet (Reuters, Bloomberg, FT, WSJ, AP), naming the chief executive and the year she took office.",
+    "evidenceRequired": true,
+    "asOf": "2025-12-31",
+    "caveat": "Provisional list. It was assembled on 2026-11-29 without access to live sources, so no entry carries a citation yet and none was re-checked on that date. It reflects the chief executives in office at the end of 2025 to the best of the editors' knowledge; appointments, retirements and resignations since then are not captured. Chief executives change often, so each entry must be confirmed against a company or major-news source before it is relied on. Backtested history applies the current list to past dates, although several of these chief executives took office after the 2021 start date, so it does not show how the rule would have selected companies over time."
+  },
+  "constituents": [
+    {
+      "ticker": "GM",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Designs, builds and sells cars, trucks and SUVs under the Chevrolet, GMC, Buick and Cadillac brands, with its own financing arm.",
+      "evidence": null,
+      "security": {
+        "ticker": "GM",
+        "mic": "XNYS",
+        "name": "General Motors Company",
+        "sector": "Consumer Discretionary",
+        "industry": "Automobiles",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Manufactures cars, trucks and SUVs under the Chevrolet, GMC, Buick and Cadillac brands and provides auto financing.",
+        "foundedYear": 1908,
+        "listedSince": null,
+        "aliases": [
+          "General Motors",
+          "Chevrolet",
+          "Cadillac",
+          "GMC"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "C",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Global bank serving companies, governments and consumers through treasury services, markets, investment banking, wealth management and US cards.",
+      "evidence": null,
+      "security": {
+        "ticker": "C",
+        "mic": "XNYS",
+        "name": "Citigroup Inc.",
+        "sector": "Financials",
+        "industry": "Banks",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Global bank providing treasury and trade services, markets, investment banking, wealth management and U.S. consumer cards.",
+        "foundedYear": 1812,
+        "listedSince": null,
+        "aliases": [
+          "Citi",
+          "Citibank"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "AMD",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Designs processors, graphics chips and AI accelerators for PCs, data centers and game consoles.",
+      "evidence": null,
+      "security": {
+        "ticker": "AMD",
+        "mic": "XNAS",
+        "name": "Advanced Micro Devices, Inc.",
+        "sector": "Technology",
+        "industry": "Semiconductors",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Designs CPUs, GPUs and AI accelerators for PCs, data centers, gaming consoles and embedded systems.",
+        "foundedYear": 1969,
+        "listedSince": null,
+        "aliases": [
+          "AMD",
+          "Ryzen",
+          "Xilinx"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "ACN",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Provides consulting, technology and outsourcing services to large organizations worldwide.",
+      "evidence": null,
+      "security": {
+        "ticker": "ACN",
+        "mic": "XNYS",
+        "name": "Accenture plc",
+        "sector": "Technology",
+        "industry": "IT Services",
+        "country": "IE",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Provides consulting, technology, outsourcing and managed services to enterprises worldwide.",
+        "foundedYear": 1989,
+        "listedSince": null,
+        "aliases": [
+          "Accenture",
+          "Andersen Consulting"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "ANET",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Sells networking switches, routers and software used in cloud and AI data centers.",
+      "evidence": null,
+      "security": {
+        "ticker": "ANET",
+        "mic": "XNYS",
+        "name": "Arista Networks, Inc.",
+        "sector": "Technology",
+        "industry": "Networking Equipment",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Sells cloud networking switches, routers and software for data centers and AI clusters.",
+        "foundedYear": 2004,
+        "listedSince": null,
+        "aliases": [
+          "Arista"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "ELV",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "US health insurer serving commercial, Medicare and Medicaid members, mainly under Anthem Blue Cross Blue Shield brands.",
+      "evidence": null,
+      "security": {
+        "ticker": "ELV",
+        "mic": "XNYS",
+        "name": "Elevance Health, Inc.",
+        "sector": "Healthcare",
+        "industry": "Managed Care",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Health insurer serving commercial, Medicare and Medicaid members under the Anthem Blue Cross Blue Shield and Carelon brands.",
+        "foundedYear": 2004,
+        "listedSince": null,
+        "aliases": [
+          "Elevance",
+          "Anthem",
+          "ANTM",
+          "WellPoint"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "VRTX",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Develops medicines for cystic fibrosis and other serious diseases, including a gene-editing therapy for sickle cell disease.",
+      "evidence": null,
+      "security": {
+        "ticker": "VRTX",
+        "mic": "XNAS",
+        "name": "Vertex Pharmaceuticals Incorporated",
+        "sector": "Healthcare",
+        "industry": "Biotechnology",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Develops and sells medicines for cystic fibrosis, sickle cell disease and acute pain, including Trikafta and Casgevy.",
+        "foundedYear": 1989,
+        "listedSince": null,
+        "aliases": [
+          "Vertex"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "NOC",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Defense contractor building military aircraft, space systems, missiles and mission electronics.",
+      "evidence": null,
+      "security": {
+        "ticker": "NOC",
+        "mic": "XNYS",
+        "name": "Northrop Grumman Corporation",
+        "sector": "Industrials",
+        "industry": "Aerospace & Defense",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Defense contractor building the B-21 bomber, space systems, missiles and mission electronics.",
+        "foundedYear": 1994,
+        "listedSince": null,
+        "aliases": [
+          "Northrop",
+          "Grumman"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "UPS",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Delivers packages worldwide and provides freight and supply-chain services.",
+      "evidence": null,
+      "security": {
+        "ticker": "UPS",
+        "mic": "XNYS",
+        "name": "United Parcel Service, Inc.",
+        "sector": "Industrials",
+        "industry": "Air Freight & Logistics",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Delivers packages worldwide and provides supply chain, freight forwarding and logistics services.",
+        "foundedYear": 1907,
+        "listedSince": null,
+        "aliases": [
+          "UPS"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "PGR",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Sells personal and commercial auto insurance and other property-casualty coverage in the United States.",
+      "evidence": null,
+      "security": {
+        "ticker": "PGR",
+        "mic": "XNYS",
+        "name": "Progressive Corporation",
+        "sector": "Financials",
+        "industry": "Insurance",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Underwrites personal and commercial auto insurance and other property-casualty coverage in the United States.",
+        "foundedYear": 1937,
+        "listedSince": null,
+        "aliases": [
+          "Progressive",
+          "The Progressive Corporation"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "FCX",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Mines copper, gold and molybdenum in the Americas and Indonesia.",
+      "evidence": null,
+      "security": {
+        "ticker": "FCX",
+        "mic": "XNYS",
+        "name": "Freeport-McMoRan Inc.",
+        "sector": "Materials",
+        "industry": "Copper Mining",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Mines copper, gold and molybdenum, including the Grasberg district in Indonesia and mines in the Americas.",
+        "foundedYear": 1912,
+        "listedSince": null,
+        "aliases": [
+          "Freeport",
+          "Freeport McMoRan"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "VTR",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Real estate investment trust that owns senior housing communities, medical office buildings and research properties.",
+      "evidence": null,
+      "security": {
+        "ticker": "VTR",
+        "mic": "XNYS",
+        "name": "Ventas, Inc.",
+        "sector": "Real Estate",
+        "industry": "Healthcare REITs",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Real estate investment trust owning senior housing communities, medical office buildings and research centers.",
+        "foundedYear": 1998,
+        "listedSince": null,
+        "aliases": [
+          "Ventas"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "MQG",
+      "mic": "XASX",
+      "weight": null,
+      "rationale": "Australian financial group active in asset management, banking, commodities and infrastructure investment.",
+      "evidence": null,
+      "security": {
+        "ticker": "MQG",
+        "mic": "XASX",
+        "name": "Macquarie Group Limited",
+        "sector": "Financials",
+        "industry": "Investment Banking & Asset Management",
+        "country": "AU",
+        "currency": "AUD",
+        "sizeTier": "large",
+        "description": "Australian financial group spanning asset management, banking, commodities trading and infrastructure investment.",
+        "foundedYear": 1969,
+        "listedSince": null,
+        "aliases": [
+          "Macquarie",
+          "Macquarie Bank",
+          "MQBKY"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "AV",
+      "mic": "XLON",
+      "weight": null,
+      "rationale": "UK insurer providing general, life and health insurance, pensions and investments in the UK, Ireland and Canada.",
+      "evidence": null,
+      "security": {
+        "ticker": "AV",
+        "mic": "XLON",
+        "name": "Aviva plc",
+        "sector": "Financials",
+        "industry": "Insurance",
+        "country": "GB",
+        "currency": "GBP",
+        "sizeTier": "large",
+        "description": "UK insurer providing general, life and health insurance, pensions and investments in the UK, Ireland and Canada.",
+        "foundedYear": 2000,
+        "listedSince": null,
+        "aliases": [
+          "Aviva",
+          "AV.",
+          "Norwich Union"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "VOD",
+      "mic": "XLON",
+      "weight": null,
+      "rationale": "Provides mobile and fixed-line telecom services in Europe and Africa.",
+      "evidence": null,
+      "security": {
+        "ticker": "VOD",
+        "mic": "XLON",
+        "name": "Vodafone Group Plc",
+        "sector": "Communication & Media",
+        "industry": "Telecommunications",
+        "country": "GB",
+        "currency": "GBP",
+        "sizeTier": "large",
+        "description": "Provides mobile and fixed-line telecom services across Europe and Africa.",
+        "foundedYear": 1984,
+        "listedSince": null,
+        "aliases": [
+          "Vodafone",
+          "Vodacom"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "ENGI",
+      "mic": "XPAR",
+      "weight": null,
+      "rationale": "French utility that generates power, including renewables, and operates gas networks and energy services.",
+      "evidence": null,
+      "security": {
+        "ticker": "ENGI",
+        "mic": "XPAR",
+        "name": "Engie SA",
+        "sector": "Utilities",
+        "industry": "Multi-Utilities",
+        "country": "FR",
+        "currency": "EUR",
+        "sizeTier": "large",
+        "description": "French utility active in power generation, renewables, gas networks and energy services.",
+        "foundedYear": 2008,
+        "listedSince": null,
+        "aliases": [
+          "Engie",
+          "GDF Suez"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "ORA",
+      "mic": "XPAR",
+      "weight": null,
+      "rationale": "French telecom operator providing mobile, broadband and business services in Europe, Africa and the Middle East.",
+      "evidence": null,
+      "security": {
+        "ticker": "ORA",
+        "mic": "XPAR",
+        "name": "Orange S.A.",
+        "sector": "Communication & Media",
+        "industry": "Telecommunications",
+        "country": "FR",
+        "currency": "EUR",
+        "sizeTier": "large",
+        "description": "French telecom operator providing mobile, broadband and business services in Europe, Africa and the Middle East.",
+        "foundedYear": 1988,
+        "listedSince": null,
+        "aliases": [
+          "Orange",
+          "France Telecom"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "D05",
+      "mic": "XSES",
+      "weight": null,
+      "rationale": "Singapore-based bank offering consumer, corporate and wealth banking across Asia.",
+      "evidence": null,
+      "security": {
+        "ticker": "D05",
+        "mic": "XSES",
+        "name": "DBS Group Holdings Ltd",
+        "sector": "Financials",
+        "industry": "Banks",
+        "country": "SG",
+        "currency": "SGD",
+        "sizeTier": "large",
+        "description": "Singapore-based bank offering consumer, corporate and wealth banking across Asia.",
+        "foundedYear": 1968,
+        "listedSince": null,
+        "aliases": [
+          "DBS",
+          "DBS Bank",
+          "DBSDY"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "388",
+      "mic": "XHKG",
+      "weight": null,
+      "rationale": "Operates Hong Kong's stock and derivatives markets and their clearing houses, and owns the London Metal Exchange.",
+      "evidence": null,
+      "security": {
+        "ticker": "388",
+        "mic": "XHKG",
+        "name": "Hong Kong Exchanges and Clearing Limited",
+        "sector": "Financials",
+        "industry": "Exchanges",
+        "country": "HK",
+        "currency": "HKD",
+        "sizeTier": "large",
+        "description": "Operates Hong Kong's stock and derivatives markets, their clearing houses and the London Metal Exchange.",
+        "foundedYear": 2000,
+        "listedSince": null,
+        "aliases": [
+          "HKEX",
+          "0388",
+          "HKXCY"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "035420",
+      "mic": "XKRX",
+      "weight": null,
+      "rationale": "Runs South Korea's largest search portal along with e-commerce, payments, webtoon and cloud services.",
+      "evidence": null,
+      "security": {
+        "ticker": "035420",
+        "mic": "XKRX",
+        "name": "NAVER Corporation",
+        "sector": "Communication & Media",
+        "industry": "Interactive Media",
+        "country": "KR",
+        "currency": "KRW",
+        "sizeTier": "large",
+        "description": "Operates South Korea's largest search portal plus e-commerce, payments, webtoon and cloud services.",
+        "foundedYear": 1999,
+        "listedSince": null,
+        "aliases": [
+          "Naver",
+          "NHN"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "HINDUNILVR",
+      "mic": "XNSE",
+      "weight": null,
+      "rationale": "Sells soaps, detergents, skin care, tea and packaged foods in India.",
+      "evidence": null,
+      "security": {
+        "ticker": "HINDUNILVR",
+        "mic": "XNSE",
+        "name": "Hindustan Unilever Limited",
+        "sector": "Consumer Staples",
+        "industry": "Household & Personal Products",
+        "country": "IN",
+        "currency": "INR",
+        "sizeTier": "large",
+        "description": "Sells soaps, detergents, skin care, tea and packaged foods in India; majority-owned by Unilever.",
+        "foundedYear": 1933,
+        "listedSince": null,
+        "aliases": [
+          "HUL",
+          "Hindustan Lever"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "PETR3",
+      "mic": "BVMF",
+      "weight": null,
+      "rationale": "Brazil's state-controlled oil company, producing oil and gas mainly from offshore fields and refining fuels.",
+      "evidence": null,
+      "security": {
+        "ticker": "PETR3",
+        "mic": "BVMF",
+        "name": "Petróleo Brasileiro S.A. - Petrobras",
+        "sector": "Energy",
+        "industry": "Integrated Oil & Gas",
+        "country": "BR",
+        "currency": "BRL",
+        "sizeTier": "large",
+        "description": "State-controlled Brazilian oil company producing oil and gas, mainly offshore, and refining fuels.",
+        "foundedYear": 1953,
+        "listedSince": null,
+        "aliases": [
+          "Petrobras",
+          "PETR4",
+          "PBR"
+        ],
+        "confidence": "check"
+      }
+    }
+  ]
+}

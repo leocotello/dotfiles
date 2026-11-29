@@ -1,0 +1,1194 @@
+{
+  "region": "us-consumer-utilities-realestate",
+  "asOf": "2026-11-29",
+  "securities": [
+    {
+      "ticker": "ABNB",
+      "mic": "XNAS",
+      "name": "Airbnb, Inc.",
+      "sector": "Consumer Discretionary",
+      "industry": "Online Travel",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates an online marketplace for short-term home rentals and travel experiences.",
+      "foundedYear": 2008,
+      "listedSince": "2020-12-10",
+      "aliases": [
+        "Airbnb"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "AMZN",
+      "mic": "XNAS",
+      "name": "Amazon.com, Inc.",
+      "sector": "Consumer Discretionary",
+      "industry": "E-Commerce",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Operates the largest US online marketplace and the Amazon Web Services cloud platform, plus advertising, Prime and devices.",
+      "foundedYear": 1994,
+      "listedSince": null,
+      "aliases": [
+        "Amazon",
+        "AWS",
+        "Amazon Web Services"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "BKNG",
+      "mic": "XNAS",
+      "name": "Booking Holdings Inc.",
+      "sector": "Consumer Discretionary",
+      "industry": "Online Travel",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates online travel platforms including Booking.com, Priceline, Agoda, Kayak and OpenTable.",
+      "foundedYear": 1997,
+      "listedSince": null,
+      "aliases": [
+        "Booking.com",
+        "Priceline",
+        "The Priceline Group",
+        "Kayak"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CVNA",
+      "mic": "XNYS",
+      "name": "Carvana Co.",
+      "sector": "Consumer Discretionary",
+      "industry": "Auto Retail",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates an e-commerce platform for buying, selling and financing used cars, with home delivery.",
+      "foundedYear": 2012,
+      "listedSince": null,
+      "aliases": [
+        "Carvana"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CAVA",
+      "mic": "XNYS",
+      "name": "CAVA Group, Inc.",
+      "sector": "Consumer Discretionary",
+      "industry": "Restaurants",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mid",
+      "description": "Operates a chain of fast-casual Mediterranean restaurants and sells dips and spreads through grocery stores.",
+      "foundedYear": 2006,
+      "listedSince": "2023-06-15",
+      "aliases": [
+        "Cava"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CHWY",
+      "mic": "XNYS",
+      "name": "Chewy, Inc.",
+      "sector": "Consumer Discretionary",
+      "industry": "E-Commerce",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Online retailer of pet food, supplies and pharmacy products, with subscription-based Autoship delivery.",
+      "foundedYear": 2011,
+      "listedSince": "2019-06-14",
+      "aliases": [
+        "Chewy",
+        "Chewy.com"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CMG",
+      "mic": "XNYS",
+      "name": "Chipotle Mexican Grill, Inc.",
+      "sector": "Consumer Discretionary",
+      "industry": "Restaurants",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates fast-casual restaurants serving burritos, bowls and tacos, primarily in the United States.",
+      "foundedYear": 1993,
+      "listedSince": null,
+      "aliases": [
+        "Chipotle"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "DHI",
+      "mic": "XNYS",
+      "name": "D.R. Horton, Inc.",
+      "sector": "Consumer Discretionary",
+      "industry": "Homebuilders",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Largest US homebuilder by volume, building and selling single-family homes with mortgage and title services.",
+      "foundedYear": 1978,
+      "listedSince": null,
+      "aliases": [
+        "D.R. Horton",
+        "DR Horton"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "DASH",
+      "mic": "XNAS",
+      "name": "DoorDash, Inc.",
+      "sector": "Consumer Discretionary",
+      "industry": "Food Delivery",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates local commerce platforms for restaurant and grocery delivery, including DoorDash, Wolt and Deliveroo.",
+      "foundedYear": 2013,
+      "listedSince": "2020-12-09",
+      "aliases": [
+        "DoorDash",
+        "Wolt",
+        "Deliveroo"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "DKNG",
+      "mic": "XNAS",
+      "name": "DraftKings Inc.",
+      "sector": "Consumer Discretionary",
+      "industry": "Casinos & Gaming",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates online sports betting, iGaming and daily fantasy sports platforms in North America.",
+      "foundedYear": 2012,
+      "listedSince": "2020-04-24",
+      "aliases": [
+        "DraftKings"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "EBAY",
+      "mic": "XNAS",
+      "name": "eBay Inc.",
+      "sector": "Consumer Discretionary",
+      "industry": "E-Commerce",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates an online marketplace connecting buyers and sellers of new, used and collectible goods.",
+      "foundedYear": 1995,
+      "listedSince": null,
+      "aliases": [
+        "eBay"
+      ],
+      "confidence": "check"
+    },
+    {
+      "ticker": "F",
+      "mic": "XNYS",
+      "name": "Ford Motor Company",
+      "sector": "Consumer Discretionary",
+      "industry": "Automobiles",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Manufactures Ford and Lincoln cars, trucks and commercial vehicles and provides financing through Ford Credit.",
+      "foundedYear": 1903,
+      "listedSince": null,
+      "aliases": [
+        "Ford",
+        "Lincoln"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "GM",
+      "mic": "XNYS",
+      "name": "General Motors Company",
+      "sector": "Consumer Discretionary",
+      "industry": "Automobiles",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Manufactures cars, trucks and SUVs under the Chevrolet, GMC, Buick and Cadillac brands and provides auto financing.",
+      "foundedYear": 1908,
+      "listedSince": null,
+      "aliases": [
+        "General Motors",
+        "Chevrolet",
+        "Cadillac",
+        "GMC"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "HLT",
+      "mic": "XNYS",
+      "name": "Hilton Worldwide Holdings Inc.",
+      "sector": "Consumer Discretionary",
+      "industry": "Hotels & Resorts",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Franchises and manages hotels under brands including Hilton, Waldorf Astoria, DoubleTree and Hampton.",
+      "foundedYear": 1919,
+      "listedSince": null,
+      "aliases": [
+        "Hilton",
+        "Hilton Hotels"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "HD",
+      "mic": "XNYS",
+      "name": "Home Depot, Inc.",
+      "sector": "Consumer Discretionary",
+      "industry": "Home Improvement Retail",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Largest US home improvement retailer, selling building materials, tools and services to homeowners and contractors.",
+      "foundedYear": 1978,
+      "listedSince": null,
+      "aliases": [
+        "The Home Depot",
+        "Home Depot"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "LEN",
+      "mic": "XNYS",
+      "name": "Lennar Corporation",
+      "sector": "Consumer Discretionary",
+      "industry": "Homebuilders",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Builds and sells single-family homes across the United States and provides mortgage financing and title services.",
+      "foundedYear": 1954,
+      "listedSince": null,
+      "aliases": [
+        "Lennar",
+        "Lennar Homes"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "LOW",
+      "mic": "XNYS",
+      "name": "Lowe's Companies, Inc.",
+      "sector": "Consumer Discretionary",
+      "industry": "Home Improvement Retail",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Home improvement retailer operating stores across the US for homeowners and professional contractors.",
+      "foundedYear": 1921,
+      "listedSince": null,
+      "aliases": [
+        "Lowe's",
+        "Lowes"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "LULU",
+      "mic": "XNAS",
+      "name": "Lululemon Athletica Inc.",
+      "sector": "Consumer Discretionary",
+      "industry": "Apparel & Footwear",
+      "country": "CA",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Designs and sells athletic and yoga-inspired apparel, footwear and accessories through its own stores and online.",
+      "foundedYear": 1998,
+      "listedSince": null,
+      "aliases": [
+        "Lululemon",
+        "lululemon"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MAR",
+      "mic": "XNAS",
+      "name": "Marriott International, Inc.",
+      "sector": "Consumer Discretionary",
+      "industry": "Hotels & Resorts",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Franchises and manages hotels under brands including Marriott, Ritz-Carlton, Sheraton, Westin and Courtyard.",
+      "foundedYear": 1927,
+      "listedSince": null,
+      "aliases": [
+        "Marriott",
+        "Marriott Bonvoy"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MCD",
+      "mic": "XNYS",
+      "name": "McDonald's Corporation",
+      "sector": "Consumer Discretionary",
+      "industry": "Restaurants",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Operates and franchises McDonald's quick-service restaurants in more than 100 countries.",
+      "foundedYear": 1940,
+      "listedSince": null,
+      "aliases": [
+        "McDonald's",
+        "McDonalds"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "NKE",
+      "mic": "XNYS",
+      "name": "Nike, Inc.",
+      "sector": "Consumer Discretionary",
+      "industry": "Apparel & Footwear",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Designs and sells athletic footwear, apparel and equipment under the Nike, Jordan and Converse brands.",
+      "foundedYear": 1964,
+      "listedSince": null,
+      "aliases": [
+        "Nike",
+        "Jordan Brand",
+        "Converse"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ORLY",
+      "mic": "XNAS",
+      "name": "O'Reilly Automotive, Inc.",
+      "sector": "Consumer Discretionary",
+      "industry": "Auto Parts Retail",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Retails aftermarket automotive parts, tools and accessories to do-it-yourself customers and professional repair shops.",
+      "foundedYear": 1957,
+      "listedSince": null,
+      "aliases": [
+        "O'Reilly",
+        "O'Reilly Auto Parts",
+        "OReilly"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "RIVN",
+      "mic": "XNAS",
+      "name": "Rivian Automotive, Inc.",
+      "sector": "Consumer Discretionary",
+      "industry": "Electric Vehicles",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Designs and manufactures electric pickup trucks, SUVs and commercial delivery vans.",
+      "foundedYear": 2009,
+      "listedSince": "2021-11-10",
+      "aliases": [
+        "Rivian"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "RCL",
+      "mic": "XNYS",
+      "name": "Royal Caribbean Cruises Ltd.",
+      "sector": "Consumer Discretionary",
+      "industry": "Cruise Lines",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates cruise ships under the Royal Caribbean International, Celebrity Cruises and Silversea brands.",
+      "foundedYear": 1968,
+      "listedSince": null,
+      "aliases": [
+        "Royal Caribbean",
+        "Royal Caribbean Group",
+        "Celebrity Cruises"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "SBUX",
+      "mic": "XNAS",
+      "name": "Starbucks Corporation",
+      "sector": "Consumer Discretionary",
+      "industry": "Restaurants",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates and licenses coffeehouses worldwide and sells packaged coffee and ready-to-drink beverages.",
+      "foundedYear": 1971,
+      "listedSince": null,
+      "aliases": [
+        "Starbucks"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "TSLA",
+      "mic": "XNAS",
+      "name": "Tesla, Inc.",
+      "sector": "Consumer Discretionary",
+      "industry": "Electric Vehicles",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Designs and manufactures electric vehicles, battery energy storage and solar products, and develops self-driving software.",
+      "foundedYear": 2003,
+      "listedSince": null,
+      "aliases": [
+        "Tesla",
+        "Tesla Motors"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "TJX",
+      "mic": "XNYS",
+      "name": "TJX Companies, Inc.",
+      "sector": "Consumer Discretionary",
+      "industry": "Apparel Retail",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Off-price retailer of apparel and home goods operating T.J. Maxx, Marshalls, HomeGoods and TK Maxx stores.",
+      "foundedYear": 1987,
+      "listedSince": null,
+      "aliases": [
+        "The TJX Companies",
+        "TJ Maxx",
+        "T.J. Maxx",
+        "Marshalls",
+        "HomeGoods"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MO",
+      "mic": "XNYS",
+      "name": "Altria Group, Inc.",
+      "sector": "Consumer Staples",
+      "industry": "Tobacco",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Sells cigarettes, cigars and oral tobacco in the United States, led by the Marlboro brand.",
+      "foundedYear": 1985,
+      "listedSince": null,
+      "aliases": [
+        "Altria",
+        "Philip Morris USA",
+        "Philip Morris Companies",
+        "Marlboro"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CELH",
+      "mic": "XNAS",
+      "name": "Celsius Holdings, Inc.",
+      "sector": "Consumer Staples",
+      "industry": "Beverages",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Develops and markets functional energy drinks under the Celsius and Alani Nu brands.",
+      "foundedYear": 2004,
+      "listedSince": null,
+      "aliases": [
+        "Celsius",
+        "Alani Nu"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "KO",
+      "mic": "XNYS",
+      "name": "Coca-Cola Company",
+      "sector": "Consumer Staples",
+      "industry": "Beverages",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Produces and markets soft drinks and other beverages including Coca-Cola, Sprite, Fanta and Minute Maid.",
+      "foundedYear": 1892,
+      "listedSince": null,
+      "aliases": [
+        "Coca-Cola",
+        "Coke",
+        "Coca Cola",
+        "The Coca-Cola Company"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CL",
+      "mic": "XNYS",
+      "name": "Colgate-Palmolive Company",
+      "sector": "Consumer Staples",
+      "industry": "Household Products",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Makes oral care, personal care and home care products and Hill's pet nutrition.",
+      "foundedYear": 1806,
+      "listedSince": null,
+      "aliases": [
+        "Colgate",
+        "Colgate Palmolive",
+        "Hill's Pet Nutrition"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "STZ",
+      "mic": "XNYS",
+      "name": "Constellation Brands, Inc.",
+      "sector": "Consumer Staples",
+      "industry": "Alcoholic Beverages",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Produces and imports beer, wine and spirits, including Corona and Modelo beers for the US market.",
+      "foundedYear": 1945,
+      "listedSince": null,
+      "aliases": [
+        "Constellation Brands",
+        "Modelo",
+        "Corona"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "COST",
+      "mic": "XNAS",
+      "name": "Costco Wholesale Corporation",
+      "sector": "Consumer Staples",
+      "industry": "General Merchandise Retail",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Operates membership-only warehouse clubs selling groceries and general merchandise, including the Kirkland Signature brand.",
+      "foundedYear": 1983,
+      "listedSince": null,
+      "aliases": [
+        "Costco",
+        "Kirkland Signature"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "DG",
+      "mic": "XNYS",
+      "name": "Dollar General Corporation",
+      "sector": "Consumer Staples",
+      "industry": "General Merchandise Retail",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates small-format discount stores selling consumables and household goods, mainly in rural and suburban US areas.",
+      "foundedYear": 1939,
+      "listedSince": null,
+      "aliases": [
+        "Dollar General"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "EL",
+      "mic": "XNYS",
+      "name": "Estée Lauder Companies Inc.",
+      "sector": "Consumer Staples",
+      "industry": "Beauty & Personal Care",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Makes prestige skincare, makeup, fragrance and hair care under brands including Estée Lauder, Clinique, M·A·C and La Mer.",
+      "foundedYear": 1946,
+      "listedSince": null,
+      "aliases": [
+        "Estee Lauder",
+        "Estée Lauder",
+        "The Estée Lauder Companies",
+        "Clinique",
+        "MAC Cosmetics"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "HSY",
+      "mic": "XNYS",
+      "name": "Hershey Company",
+      "sector": "Consumer Staples",
+      "industry": "Packaged Foods",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Makes chocolate, confectionery and salty snacks including Hershey's, Reese's and SkinnyPop.",
+      "foundedYear": 1894,
+      "listedSince": null,
+      "aliases": [
+        "Hershey",
+        "Hershey's",
+        "The Hershey Company",
+        "Reese's"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "KR",
+      "mic": "XNYS",
+      "name": "Kroger Co.",
+      "sector": "Consumer Staples",
+      "industry": "Food Retail",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates supermarkets across the US under banners including Kroger, Ralphs, Fred Meyer and Harris Teeter.",
+      "foundedYear": 1883,
+      "listedSince": null,
+      "aliases": [
+        "Kroger",
+        "The Kroger Co.",
+        "Ralphs",
+        "Harris Teeter"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MDLZ",
+      "mic": "XNAS",
+      "name": "Mondelez International, Inc.",
+      "sector": "Consumer Staples",
+      "industry": "Packaged Foods",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Makes snacks including Oreo and belVita biscuits, Cadbury and Milka chocolate and Ritz crackers.",
+      "foundedYear": 2012,
+      "listedSince": null,
+      "aliases": [
+        "Mondelez",
+        "Mondelēz",
+        "Kraft Foods",
+        "Oreo",
+        "Cadbury"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MNST",
+      "mic": "XNAS",
+      "name": "Monster Beverage Corporation",
+      "sector": "Consumer Staples",
+      "industry": "Beverages",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Develops and markets energy drinks including Monster Energy, Reign and Bang.",
+      "foundedYear": 1935,
+      "listedSince": null,
+      "aliases": [
+        "Monster",
+        "Monster Energy",
+        "Hansen Natural"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "PEP",
+      "mic": "XNAS",
+      "name": "PepsiCo, Inc.",
+      "sector": "Consumer Staples",
+      "industry": "Beverages",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Produces beverages and snacks including Pepsi, Gatorade, Lay's, Doritos and Quaker.",
+      "foundedYear": 1965,
+      "listedSince": null,
+      "aliases": [
+        "Pepsi",
+        "PepsiCo",
+        "Frito-Lay",
+        "Gatorade"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "PM",
+      "mic": "XNYS",
+      "name": "Philip Morris International Inc.",
+      "sector": "Consumer Staples",
+      "industry": "Tobacco",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Sells cigarettes outside the US and smoke-free products including IQOS heated tobacco and Zyn nicotine pouches.",
+      "foundedYear": 1847,
+      "listedSince": null,
+      "aliases": [
+        "PMI",
+        "Philip Morris",
+        "IQOS",
+        "Zyn"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "PG",
+      "mic": "XNYS",
+      "name": "Procter & Gamble Company",
+      "sector": "Consumer Staples",
+      "industry": "Household Products",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Makes household and personal care products including Tide, Pampers, Gillette, Crest and Head & Shoulders.",
+      "foundedYear": 1837,
+      "listedSince": null,
+      "aliases": [
+        "P&G",
+        "Procter & Gamble",
+        "Procter and Gamble",
+        "The Procter & Gamble Company"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "TGT",
+      "mic": "XNYS",
+      "name": "Target Corporation",
+      "sector": "Consumer Staples",
+      "industry": "General Merchandise Retail",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates general merchandise stores and online retail across the United States.",
+      "foundedYear": 1902,
+      "listedSince": null,
+      "aliases": [
+        "Target",
+        "Dayton Hudson"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "WMT",
+      "mic": "XNAS",
+      "name": "Walmart Inc.",
+      "sector": "Consumer Staples",
+      "industry": "General Merchandise Retail",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "World's largest retailer by revenue, operating Walmart stores, Sam's Club warehouse clubs and e-commerce sites.",
+      "foundedYear": 1962,
+      "listedSince": null,
+      "aliases": [
+        "Walmart",
+        "Wal-Mart",
+        "Wal-Mart Stores",
+        "Sam's Club"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "AMT",
+      "mic": "XNYS",
+      "name": "American Tower Corporation",
+      "sector": "Real Estate",
+      "industry": "Tower REITs",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Owns and operates wireless communications towers worldwide and US data centers through CoreSite.",
+      "foundedYear": 1995,
+      "listedSince": null,
+      "aliases": [
+        "American Tower",
+        "CoreSite"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CCI",
+      "mic": "XNYS",
+      "name": "Crown Castle Inc.",
+      "sector": "Real Estate",
+      "industry": "Tower REITs",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Owns and leases wireless communications towers across the United States.",
+      "foundedYear": 1994,
+      "listedSince": null,
+      "aliases": [
+        "Crown Castle",
+        "Crown Castle International"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "DLR",
+      "mic": "XNYS",
+      "name": "Digital Realty Trust, Inc.",
+      "sector": "Real Estate",
+      "industry": "Data Center REITs",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Owns and operates data centers offering colocation and interconnection for cloud, AI and enterprise customers.",
+      "foundedYear": 2004,
+      "listedSince": null,
+      "aliases": [
+        "Digital Realty"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "EQIX",
+      "mic": "XNAS",
+      "name": "Equinix, Inc.",
+      "sector": "Real Estate",
+      "industry": "Data Center REITs",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates interconnection and colocation data centers in major metropolitan markets worldwide.",
+      "foundedYear": 1998,
+      "listedSince": null,
+      "aliases": [
+        "Equinix"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "PLD",
+      "mic": "XNYS",
+      "name": "Prologis, Inc.",
+      "sector": "Real Estate",
+      "industry": "Industrial REITs",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Owns and develops logistics warehouses and distribution centers in the Americas, Europe and Asia.",
+      "foundedYear": 1983,
+      "listedSince": null,
+      "aliases": [
+        "Prologis",
+        "AMB Property"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "PSA",
+      "mic": "XNYS",
+      "name": "Public Storage",
+      "sector": "Real Estate",
+      "industry": "Self-Storage REITs",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Owns and operates self-storage facilities across the United States.",
+      "foundedYear": 1972,
+      "listedSince": null,
+      "aliases": [
+        "Public Storage"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "O",
+      "mic": "XNYS",
+      "name": "Realty Income Corporation",
+      "sector": "Real Estate",
+      "industry": "Net Lease REITs",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Owns single-tenant commercial properties under long-term net leases and pays dividends monthly.",
+      "foundedYear": 1969,
+      "listedSince": null,
+      "aliases": [
+        "Realty Income",
+        "The Monthly Dividend Company"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "SPG",
+      "mic": "XNYS",
+      "name": "Simon Property Group, Inc.",
+      "sector": "Real Estate",
+      "industry": "Retail REITs",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Owns and operates shopping malls, premium outlets and mixed-use retail destinations.",
+      "foundedYear": 1993,
+      "listedSince": null,
+      "aliases": [
+        "Simon",
+        "Simon Property",
+        "Simon Malls",
+        "Premium Outlets"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "WELL",
+      "mic": "XNYS",
+      "name": "Welltower Inc.",
+      "sector": "Real Estate",
+      "industry": "Healthcare REITs",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Owns senior housing and other healthcare properties in the United States, Canada and the United Kingdom.",
+      "foundedYear": 1970,
+      "listedSince": null,
+      "aliases": [
+        "Welltower",
+        "Health Care REIT"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "AEP",
+      "mic": "XNAS",
+      "name": "American Electric Power Company, Inc.",
+      "sector": "Utilities",
+      "industry": "Electric Utilities",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Regulated electric utility with the largest US transmission network, serving customers across 11 states.",
+      "foundedYear": 1906,
+      "listedSince": null,
+      "aliases": [
+        "AEP",
+        "American Electric Power"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CEG",
+      "mic": "XNAS",
+      "name": "Constellation Energy Corporation",
+      "sector": "Utilities",
+      "industry": "Independent Power Producers",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Largest US nuclear power operator, also running gas, hydro and renewable plants and a retail energy business.",
+      "foundedYear": 1999,
+      "listedSince": "2022-02-02",
+      "aliases": [
+        "Constellation",
+        "Constellation Energy",
+        "Calpine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "DUK",
+      "mic": "XNYS",
+      "name": "Duke Energy Corporation",
+      "sector": "Utilities",
+      "industry": "Electric Utilities",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Regulated electric and gas utility serving customers in the Carolinas, Florida and the Midwest.",
+      "foundedYear": 1904,
+      "listedSince": null,
+      "aliases": [
+        "Duke Energy",
+        "Duke"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "NEE",
+      "mic": "XNYS",
+      "name": "NextEra Energy, Inc.",
+      "sector": "Utilities",
+      "industry": "Electric Utilities",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Owns Florida Power & Light and NextEra Energy Resources, a major developer of wind, solar and battery storage.",
+      "foundedYear": 1925,
+      "listedSince": null,
+      "aliases": [
+        "NextEra",
+        "Florida Power & Light",
+        "FPL",
+        "FPL Group"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "NRG",
+      "mic": "XNYS",
+      "name": "NRG Energy, Inc.",
+      "sector": "Utilities",
+      "industry": "Independent Power Producers",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Power generator and retail energy provider that also sells smart-home services through Vivint.",
+      "foundedYear": 1989,
+      "listedSince": null,
+      "aliases": [
+        "NRG",
+        "Reliant",
+        "Vivint"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "OKLO",
+      "mic": "XNYS",
+      "name": "Oklo Inc.",
+      "sector": "Utilities",
+      "industry": "Nuclear Energy",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Develops small fast-fission nuclear power plants and nuclear fuel recycling technology.",
+      "foundedYear": 2013,
+      "listedSince": "2024-05-10",
+      "aliases": [
+        "Oklo",
+        "AltC Acquisition"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ORA",
+      "mic": "XNYS",
+      "name": "Ormat Technologies, Inc.",
+      "sector": "Utilities",
+      "industry": "Renewable Energy",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mid",
+      "description": "Develops, builds and operates geothermal and recovered-energy power plants and energy storage facilities.",
+      "foundedYear": 1965,
+      "listedSince": null,
+      "aliases": [
+        "Ormat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "SRE",
+      "mic": "XNYS",
+      "name": "Sempra",
+      "sector": "Utilities",
+      "industry": "Multi-Utilities",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Energy infrastructure company owning California utilities SDG&E and SoCalGas and a majority stake in Texas utility Oncor.",
+      "foundedYear": 1998,
+      "listedSince": null,
+      "aliases": [
+        "Sempra Energy",
+        "SDG&E",
+        "SoCalGas",
+        "Oncor"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "SO",
+      "mic": "XNYS",
+      "name": "Southern Company",
+      "sector": "Utilities",
+      "industry": "Electric Utilities",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Electric and gas utility holding company serving the US Southeast; operates the Vogtle nuclear plant in Georgia.",
+      "foundedYear": 1945,
+      "listedSince": null,
+      "aliases": [
+        "Southern Co",
+        "The Southern Company",
+        "Georgia Power",
+        "Alabama Power"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "TLN",
+      "mic": "XNAS",
+      "name": "Talen Energy Corporation",
+      "sector": "Utilities",
+      "industry": "Independent Power Producers",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Independent power producer whose fleet includes the Susquehanna nuclear plant in Pennsylvania, which supplies data centers.",
+      "foundedYear": 2015,
+      "listedSince": "2024-07-10",
+      "aliases": [
+        "Talen",
+        "Talen Energy"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "VST",
+      "mic": "XNYS",
+      "name": "Vistra Corp.",
+      "sector": "Utilities",
+      "industry": "Independent Power Producers",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Power generator and retail electricity provider operating nuclear, gas, coal, solar and battery plants across US markets.",
+      "foundedYear": 2016,
+      "listedSince": null,
+      "aliases": [
+        "Vistra",
+        "Vistra Energy",
+        "TXU Energy",
+        "Luminant"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

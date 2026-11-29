@@ -1,0 +1,1379 @@
+{
+  "region": "us-health-fin",
+  "asOf": "2026-11-29",
+  "securities": [
+    {
+      "ticker": "AFRM",
+      "mic": "XNAS",
+      "name": "Affirm Holdings, Inc.",
+      "sector": "Financials",
+      "industry": "Fintech",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates a buy now, pay later network offering installment loans to consumers at the point of sale.",
+      "foundedYear": 2012,
+      "listedSince": "2021-01-13",
+      "aliases": [
+        "Affirm"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "AXP",
+      "mic": "XNYS",
+      "name": "American Express Company",
+      "sector": "Financials",
+      "industry": "Payments",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Issues charge and credit cards and operates a global payments network for consumers and businesses.",
+      "foundedYear": 1850,
+      "listedSince": null,
+      "aliases": [
+        "Amex",
+        "American Express"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "APO",
+      "mic": "XNYS",
+      "name": "Apollo Global Management, Inc.",
+      "sector": "Financials",
+      "industry": "Asset Management",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Alternative asset manager focused on private credit and private equity; owner of retirement services provider Athene.",
+      "foundedYear": 1990,
+      "listedSince": null,
+      "aliases": [
+        "Apollo",
+        "Athene"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "BAC",
+      "mic": "XNYS",
+      "name": "Bank of America Corporation",
+      "sector": "Financials",
+      "industry": "Banks",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Provides consumer and commercial banking, wealth management through Merrill, and global markets services.",
+      "foundedYear": 1904,
+      "listedSince": null,
+      "aliases": [
+        "BofA",
+        "Bank of America",
+        "Merrill Lynch"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "BRK.B",
+      "mic": "XNYS",
+      "name": "Berkshire Hathaway Inc.",
+      "sector": "Financials",
+      "industry": "Multi-Sector Holdings",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Holding company with insurance operations including GEICO, BNSF Railway, energy utilities and a large equity portfolio.",
+      "foundedYear": 1839,
+      "listedSince": null,
+      "aliases": [
+        "Berkshire",
+        "BRK.A",
+        "BRK-B",
+        "BRKB"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "BLK",
+      "mic": "XNYS",
+      "name": "BlackRock, Inc.",
+      "sector": "Financials",
+      "industry": "Asset Management",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Asset manager offering index and active funds, iShares ETFs, private markets and the Aladdin technology platform.",
+      "foundedYear": 1988,
+      "listedSince": null,
+      "aliases": [
+        "BlackRock",
+        "iShares"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "BX",
+      "mic": "XNYS",
+      "name": "Blackstone Inc.",
+      "sector": "Financials",
+      "industry": "Asset Management",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Alternative asset manager investing in private equity, real estate, credit and infrastructure.",
+      "foundedYear": 1985,
+      "listedSince": null,
+      "aliases": [
+        "Blackstone",
+        "Blackstone Group"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "XYZ",
+      "mic": "XNYS",
+      "name": "Block, Inc.",
+      "sector": "Financials",
+      "industry": "Fintech",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates Square merchant payments, Cash App consumer finance, Afterpay and bitcoin-related products.",
+      "foundedYear": 2009,
+      "listedSince": null,
+      "aliases": [
+        "Block",
+        "Square",
+        "SQ",
+        "Cash App",
+        "Afterpay"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "COF",
+      "mic": "XNYS",
+      "name": "Capital One Financial Corporation",
+      "sector": "Financials",
+      "industry": "Banks",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Bank holding company focused on credit cards, auto loans and consumer banking; owner of the Discover card network.",
+      "foundedYear": 1994,
+      "listedSince": null,
+      "aliases": [
+        "Capital One",
+        "Discover",
+        "Discover Financial",
+        "DFS"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "SCHW",
+      "mic": "XNYS",
+      "name": "Charles Schwab Corporation",
+      "sector": "Financials",
+      "industry": "Brokerage",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides brokerage, banking, custody and wealth management services to retail investors and independent advisers.",
+      "foundedYear": 1971,
+      "listedSince": null,
+      "aliases": [
+        "Schwab",
+        "The Charles Schwab Corporation",
+        "TD Ameritrade"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CHYM",
+      "mic": "XNAS",
+      "name": "Chime Financial, Inc.",
+      "sector": "Financials",
+      "industry": "Fintech",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mid",
+      "description": "Provides fee-free mobile banking, debit and credit-builder cards and early wage access through partner banks.",
+      "foundedYear": 2012,
+      "listedSince": "2025-06-12",
+      "aliases": [
+        "Chime"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CB",
+      "mic": "XNYS",
+      "name": "Chubb Limited",
+      "sector": "Financials",
+      "industry": "Insurance",
+      "country": "CH",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Global property and casualty insurer providing commercial and personal lines, accident and health, and reinsurance.",
+      "foundedYear": 1985,
+      "listedSince": null,
+      "aliases": [
+        "Chubb",
+        "ACE Limited"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CRCL",
+      "mic": "XNYS",
+      "name": "Circle Internet Group, Inc.",
+      "sector": "Financials",
+      "industry": "Digital Assets",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Issues the USDC dollar-backed stablecoin and provides stablecoin payment and treasury infrastructure.",
+      "foundedYear": 2013,
+      "listedSince": "2025-06-05",
+      "aliases": [
+        "Circle",
+        "USDC"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "C",
+      "mic": "XNYS",
+      "name": "Citigroup Inc.",
+      "sector": "Financials",
+      "industry": "Banks",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Global bank providing treasury and trade services, markets, investment banking, wealth management and U.S. consumer cards.",
+      "foundedYear": 1812,
+      "listedSince": null,
+      "aliases": [
+        "Citi",
+        "Citibank"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CME",
+      "mic": "XNAS",
+      "name": "CME Group Inc.",
+      "sector": "Financials",
+      "industry": "Exchanges",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates derivatives exchanges for futures and options on interest rates, equity indexes, energy, agriculture and metals.",
+      "foundedYear": 1898,
+      "listedSince": null,
+      "aliases": [
+        "Chicago Mercantile Exchange",
+        "CBOT",
+        "NYMEX"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "COIN",
+      "mic": "XNAS",
+      "name": "Coinbase Global, Inc.",
+      "sector": "Financials",
+      "industry": "Digital Assets",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates a cryptocurrency exchange and custody platform for retail and institutional customers.",
+      "foundedYear": 2012,
+      "listedSince": "2021-04-14",
+      "aliases": [
+        "Coinbase"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "GS",
+      "mic": "XNYS",
+      "name": "Goldman Sachs Group, Inc.",
+      "sector": "Financials",
+      "industry": "Investment Banking",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Provides investment banking, securities trading, and asset and wealth management services worldwide.",
+      "foundedYear": 1869,
+      "listedSince": null,
+      "aliases": [
+        "Goldman",
+        "Goldman Sachs",
+        "The Goldman Sachs Group"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ICE",
+      "mic": "XNYS",
+      "name": "Intercontinental Exchange, Inc.",
+      "sector": "Financials",
+      "industry": "Exchanges",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates the New York Stock Exchange, global futures exchanges and clearing houses, and mortgage technology services.",
+      "foundedYear": 2000,
+      "listedSince": null,
+      "aliases": [
+        "NYSE",
+        "New York Stock Exchange"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "JPM",
+      "mic": "XNYS",
+      "name": "JPMorgan Chase & Co.",
+      "sector": "Financials",
+      "industry": "Banks",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Largest U.S. bank by assets, offering consumer banking, investment banking, payments and asset management.",
+      "foundedYear": 1799,
+      "listedSince": null,
+      "aliases": [
+        "JPMorgan",
+        "JP Morgan",
+        "J.P. Morgan",
+        "Chase"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "KKR",
+      "mic": "XNYS",
+      "name": "KKR & Co. Inc.",
+      "sector": "Financials",
+      "industry": "Asset Management",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Investment firm managing private equity, credit, infrastructure and real estate; owner of insurer Global Atlantic.",
+      "foundedYear": 1976,
+      "listedSince": null,
+      "aliases": [
+        "Kohlberg Kravis Roberts"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "LMND",
+      "mic": "XNYS",
+      "name": "Lemonade, Inc.",
+      "sector": "Financials",
+      "industry": "Insurance",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mid",
+      "description": "Sells renters, homeowners, pet, car and life insurance through an app using AI-driven underwriting and claims.",
+      "foundedYear": 2015,
+      "listedSince": "2020-07-02",
+      "aliases": [
+        "Lemonade"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MARA",
+      "mic": "XNAS",
+      "name": "MARA Holdings, Inc.",
+      "sector": "Financials",
+      "industry": "Digital Assets",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mid",
+      "description": "Mines bitcoin at large-scale data centers and holds bitcoin on its balance sheet.",
+      "foundedYear": 2010,
+      "listedSince": null,
+      "aliases": [
+        "Marathon Digital",
+        "Marathon Digital Holdings"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MRSH",
+      "mic": "XNYS",
+      "name": "Marsh & McLennan Companies, Inc.",
+      "sector": "Financials",
+      "industry": "Insurance Brokerage",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides insurance broking, risk advisory, reinsurance broking and consulting services under the Marsh brand.",
+      "foundedYear": 1905,
+      "listedSince": null,
+      "aliases": [
+        "Marsh",
+        "Marsh McLennan",
+        "MMC",
+        "Mercer",
+        "Oliver Wyman"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MA",
+      "mic": "XNYS",
+      "name": "Mastercard Incorporated",
+      "sector": "Financials",
+      "industry": "Payments",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Operates a global card payment network that processes transactions between banks, merchants and cardholders.",
+      "foundedYear": 1966,
+      "listedSince": null,
+      "aliases": [
+        "Mastercard",
+        "MasterCard"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MET",
+      "mic": "XNYS",
+      "name": "MetLife, Inc.",
+      "sector": "Financials",
+      "industry": "Insurance",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides life insurance, annuities, employee benefits and asset management in the U.S. and international markets.",
+      "foundedYear": 1868,
+      "listedSince": null,
+      "aliases": [
+        "MetLife",
+        "Metropolitan Life"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MS",
+      "mic": "XNYS",
+      "name": "Morgan Stanley",
+      "sector": "Financials",
+      "industry": "Investment Banking",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Provides investment banking, institutional securities, wealth management and investment management services.",
+      "foundedYear": 1935,
+      "listedSince": null,
+      "aliases": [
+        "E*TRADE"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "NDAQ",
+      "mic": "XNAS",
+      "name": "Nasdaq, Inc.",
+      "sector": "Financials",
+      "industry": "Exchanges",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates the Nasdaq stock exchange and Nordic markets and sells market data, index and financial technology services.",
+      "foundedYear": 1971,
+      "listedSince": null,
+      "aliases": [
+        "Nasdaq"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "PYPL",
+      "mic": "XNAS",
+      "name": "PayPal Holdings, Inc.",
+      "sector": "Financials",
+      "industry": "Payments",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates digital payment platforms including PayPal, Venmo and Braintree for consumers and merchants.",
+      "foundedYear": 1998,
+      "listedSince": null,
+      "aliases": [
+        "PayPal",
+        "Venmo"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "PGR",
+      "mic": "XNYS",
+      "name": "Progressive Corporation",
+      "sector": "Financials",
+      "industry": "Insurance",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Underwrites personal and commercial auto insurance and other property-casualty coverage in the United States.",
+      "foundedYear": 1937,
+      "listedSince": null,
+      "aliases": [
+        "Progressive",
+        "The Progressive Corporation"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "HOOD",
+      "mic": "XNAS",
+      "name": "Robinhood Markets, Inc.",
+      "sector": "Financials",
+      "industry": "Brokerage",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates a commission-free trading app for stocks, options, crypto and prediction markets, plus retirement accounts.",
+      "foundedYear": 2013,
+      "listedSince": "2021-07-29",
+      "aliases": [
+        "Robinhood"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "SPGI",
+      "mic": "XNYS",
+      "name": "S&P Global Inc.",
+      "sector": "Financials",
+      "industry": "Financial Data & Analytics",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides credit ratings, market indices such as the S&P 500, commodity benchmarks and financial data.",
+      "foundedYear": 1917,
+      "listedSince": null,
+      "aliases": [
+        "S&P",
+        "Standard & Poor's",
+        "McGraw Hill Financial"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "SOFI",
+      "mic": "XNAS",
+      "name": "SoFi Technologies, Inc.",
+      "sector": "Financials",
+      "industry": "Fintech",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Digital bank offering student, personal and home loans, deposits, investing and a banking technology platform.",
+      "foundedYear": 2011,
+      "listedSince": "2021-06-01",
+      "aliases": [
+        "SoFi",
+        "Social Finance",
+        "IPOE"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MSTR",
+      "mic": "XNAS",
+      "name": "Strategy Inc",
+      "sector": "Financials",
+      "industry": "Digital Assets",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Holds the largest corporate bitcoin treasury and sells enterprise analytics software.",
+      "foundedYear": 1989,
+      "listedSince": null,
+      "aliases": [
+        "Strategy",
+        "MicroStrategy"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "V",
+      "mic": "XNYS",
+      "name": "Visa Inc.",
+      "sector": "Financials",
+      "industry": "Payments",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Operates a global electronic payments network connecting consumers, merchants and financial institutions.",
+      "foundedYear": 1958,
+      "listedSince": null,
+      "aliases": [
+        "Visa"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "WFC",
+      "mic": "XNYS",
+      "name": "Wells Fargo & Company",
+      "sector": "Financials",
+      "industry": "Banks",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Provides consumer and commercial banking, mortgages, wealth management and corporate banking in the United States.",
+      "foundedYear": 1852,
+      "listedSince": null,
+      "aliases": [
+        "Wells Fargo"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ABT",
+      "mic": "XNYS",
+      "name": "Abbott Laboratories",
+      "sector": "Healthcare",
+      "industry": "Medical Devices",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Makes medical devices, diagnostics, nutrition products and branded generic drugs, including FreeStyle Libre sensors.",
+      "foundedYear": 1888,
+      "listedSince": null,
+      "aliases": [
+        "Abbott",
+        "FreeStyle Libre",
+        "Exact Sciences"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ABBV",
+      "mic": "XNYS",
+      "name": "AbbVie Inc.",
+      "sector": "Healthcare",
+      "industry": "Pharmaceuticals",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Develops and sells medicines in immunology, oncology, neuroscience and aesthetics, including Skyrizi, Rinvoq and Botox.",
+      "foundedYear": 2013,
+      "listedSince": null,
+      "aliases": [
+        "AbbVie",
+        "Allergan"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ALNY",
+      "mic": "XNAS",
+      "name": "Alnylam Pharmaceuticals, Inc.",
+      "sector": "Healthcare",
+      "industry": "Biotechnology",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Develops and sells RNA interference (RNAi) therapeutics for rare and cardiometabolic diseases, including Amvuttra.",
+      "foundedYear": 2002,
+      "listedSince": null,
+      "aliases": [
+        "Alnylam"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "AMGN",
+      "mic": "XNAS",
+      "name": "Amgen Inc.",
+      "sector": "Healthcare",
+      "industry": "Biotechnology",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Develops and manufactures biologic medicines for oncology, inflammation, bone health, rare and cardiometabolic diseases.",
+      "foundedYear": 1980,
+      "listedSince": null,
+      "aliases": [
+        "Amgen"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "BEAM",
+      "mic": "XNAS",
+      "name": "Beam Therapeutics Inc.",
+      "sector": "Healthcare",
+      "industry": "Biotechnology",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mid",
+      "description": "Clinical-stage company developing base editing gene therapies for sickle cell disease and other genetic disorders.",
+      "foundedYear": 2017,
+      "listedSince": "2020-02-06",
+      "aliases": [
+        "Beam"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "BSX",
+      "mic": "XNYS",
+      "name": "Boston Scientific Corporation",
+      "sector": "Healthcare",
+      "industry": "Medical Devices",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Makes minimally invasive medical devices for cardiology, electrophysiology, endoscopy, urology and neuromodulation.",
+      "foundedYear": 1979,
+      "listedSince": null,
+      "aliases": [
+        "Boston Scientific"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "BMY",
+      "mic": "XNYS",
+      "name": "Bristol-Myers Squibb Company",
+      "sector": "Healthcare",
+      "industry": "Pharmaceuticals",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Develops and sells medicines in oncology, hematology, immunology, cardiovascular disease and neuroscience.",
+      "foundedYear": 1887,
+      "listedSince": null,
+      "aliases": [
+        "Bristol Myers Squibb",
+        "BMS",
+        "Celgene"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CRSP",
+      "mic": "XNAS",
+      "name": "CRISPR Therapeutics AG",
+      "sector": "Healthcare",
+      "industry": "Biotechnology",
+      "country": "CH",
+      "currency": "USD",
+      "sizeTier": "mid",
+      "description": "Develops CRISPR/Cas9 gene-editing therapies; co-developed Casgevy for sickle cell disease with Vertex.",
+      "foundedYear": 2013,
+      "listedSince": null,
+      "aliases": [
+        "CRISPR",
+        "Casgevy"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CVS",
+      "mic": "XNYS",
+      "name": "CVS Health Corporation",
+      "sector": "Healthcare",
+      "industry": "Healthcare Services",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operates retail pharmacies, the Caremark pharmacy benefit manager and the Aetna health insurance business.",
+      "foundedYear": 1963,
+      "listedSince": null,
+      "aliases": [
+        "Aetna",
+        "Caremark",
+        "CVS Pharmacy"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "DHR",
+      "mic": "XNYS",
+      "name": "Danaher Corporation",
+      "sector": "Healthcare",
+      "industry": "Life Science Tools",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Supplies bioprocessing equipment, life science instruments and diagnostics through brands such as Cytiva and Beckman Coulter.",
+      "foundedYear": 1969,
+      "listedSince": null,
+      "aliases": [
+        "Danaher",
+        "Cytiva",
+        "Beckman Coulter",
+        "Masimo"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "DXCM",
+      "mic": "XNAS",
+      "name": "DexCom, Inc.",
+      "sector": "Healthcare",
+      "industry": "Medical Devices",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Makes continuous glucose monitoring systems for people with diabetes, including the G7 and Stelo sensors.",
+      "foundedYear": 1999,
+      "listedSince": null,
+      "aliases": [
+        "Dexcom"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "DOCS",
+      "mic": "XNYS",
+      "name": "Doximity, Inc.",
+      "sector": "Healthcare",
+      "industry": "Digital Health",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mid",
+      "description": "Operates a professional network with telehealth, scheduling and AI workflow tools for U.S. physicians.",
+      "foundedYear": 2010,
+      "listedSince": "2021-06-24",
+      "aliases": [
+        "Doximity"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ELV",
+      "mic": "XNYS",
+      "name": "Elevance Health, Inc.",
+      "sector": "Healthcare",
+      "industry": "Managed Care",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Health insurer serving commercial, Medicare and Medicaid members under the Anthem Blue Cross Blue Shield and Carelon brands.",
+      "foundedYear": 2004,
+      "listedSince": null,
+      "aliases": [
+        "Elevance",
+        "Anthem",
+        "ANTM",
+        "WellPoint"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "LLY",
+      "mic": "XNYS",
+      "name": "Eli Lilly and Company",
+      "sector": "Healthcare",
+      "industry": "Pharmaceuticals",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Develops and sells medicines for diabetes, obesity, oncology and immunology, including Mounjaro and Zepbound.",
+      "foundedYear": 1876,
+      "listedSince": null,
+      "aliases": [
+        "Lilly",
+        "Eli Lilly"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "GEHC",
+      "mic": "XNAS",
+      "name": "GE HealthCare Technologies Inc.",
+      "sector": "Healthcare",
+      "industry": "Medical Devices",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Makes medical imaging, ultrasound and patient monitoring equipment and pharmaceutical diagnostic agents.",
+      "foundedYear": null,
+      "listedSince": "2023-01-04",
+      "aliases": [
+        "GE HealthCare",
+        "GE Healthcare"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "GILD",
+      "mic": "XNAS",
+      "name": "Gilead Sciences, Inc.",
+      "sector": "Healthcare",
+      "industry": "Biotechnology",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Develops and sells antiviral medicines for HIV and hepatitis, and oncology therapies including cell therapy.",
+      "foundedYear": 1987,
+      "listedSince": null,
+      "aliases": [
+        "Gilead",
+        "Kite Pharma"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "HIMS",
+      "mic": "XNYS",
+      "name": "Hims & Hers Health, Inc.",
+      "sector": "Healthcare",
+      "industry": "Digital Health",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mid",
+      "description": "Telehealth platform selling prescription and wellness treatments for weight loss, hair, skin, sexual and mental health.",
+      "foundedYear": 2017,
+      "listedSince": "2021-01-21",
+      "aliases": [
+        "Hims",
+        "Hers",
+        "Hims and Hers"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "HUM",
+      "mic": "XNYS",
+      "name": "Humana Inc.",
+      "sector": "Healthcare",
+      "industry": "Managed Care",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Health insurer focused on Medicare Advantage plans, with CenterWell primary care, pharmacy and home health services.",
+      "foundedYear": 1961,
+      "listedSince": null,
+      "aliases": [
+        "Humana",
+        "CenterWell"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ILMN",
+      "mic": "XNAS",
+      "name": "Illumina, Inc.",
+      "sector": "Healthcare",
+      "industry": "Life Science Tools",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Makes DNA sequencing instruments, consumables and software used in genomic research and clinical testing.",
+      "foundedYear": 1998,
+      "listedSince": null,
+      "aliases": [
+        "Illumina"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "NTLA",
+      "mic": "XNAS",
+      "name": "Intellia Therapeutics, Inc.",
+      "sector": "Healthcare",
+      "industry": "Biotechnology",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "small",
+      "description": "Clinical-stage company developing in vivo CRISPR gene-editing therapies for hereditary angioedema and other diseases.",
+      "foundedYear": 2014,
+      "listedSince": null,
+      "aliases": [
+        "Intellia"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ISRG",
+      "mic": "XNAS",
+      "name": "Intuitive Surgical, Inc.",
+      "sector": "Healthcare",
+      "industry": "Medical Devices",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Makes the da Vinci robotic surgical systems and Ion endoluminal system, with related instruments and services.",
+      "foundedYear": 1995,
+      "listedSince": null,
+      "aliases": [
+        "Intuitive",
+        "da Vinci"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "IRTC",
+      "mic": "XNAS",
+      "name": "iRhythm Holdings, Inc.",
+      "sector": "Healthcare",
+      "industry": "Medical Devices",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mid",
+      "description": "Provides Zio wearable cardiac monitors and AI-based analysis services for detecting heart arrhythmias.",
+      "foundedYear": 2006,
+      "listedSince": null,
+      "aliases": [
+        "iRhythm",
+        "iRhythm Technologies",
+        "Zio"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "JNJ",
+      "mic": "XNYS",
+      "name": "Johnson & Johnson",
+      "sector": "Healthcare",
+      "industry": "Pharmaceuticals",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Develops pharmaceuticals and medical technology across oncology, immunology, neuroscience, surgery and orthopaedics.",
+      "foundedYear": 1886,
+      "listedSince": null,
+      "aliases": [
+        "J&J",
+        "Janssen"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MDLN",
+      "mic": "XNAS",
+      "name": "Medline Inc.",
+      "sector": "Healthcare",
+      "industry": "Medical Supplies",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Manufactures and distributes medical-surgical supplies to hospitals, surgery centers and other care providers.",
+      "foundedYear": 1966,
+      "listedSince": "2025-12-17",
+      "aliases": [
+        "Medline",
+        "Medline Industries"
+      ],
+      "confidence": "check"
+    },
+    {
+      "ticker": "MDT",
+      "mic": "XNYS",
+      "name": "Medtronic plc",
+      "sector": "Healthcare",
+      "industry": "Medical Devices",
+      "country": "IE",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Makes medical devices including pacemakers, heart valves, spinal implants, surgical robots and neuromodulation systems.",
+      "foundedYear": 1949,
+      "listedSince": null,
+      "aliases": [
+        "Medtronic"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MRK",
+      "mic": "XNYS",
+      "name": "Merck & Co., Inc.",
+      "sector": "Healthcare",
+      "industry": "Pharmaceuticals",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Develops and sells prescription medicines, vaccines and animal health products, including Keytruda and Gardasil.",
+      "foundedYear": 1891,
+      "listedSince": null,
+      "aliases": [
+        "Merck",
+        "MSD"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MRNA",
+      "mic": "XNAS",
+      "name": "Moderna, Inc.",
+      "sector": "Healthcare",
+      "industry": "Biotechnology",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Develops messenger RNA (mRNA) vaccines and therapeutics, including COVID-19, RSV and personalized cancer vaccines.",
+      "foundedYear": 2010,
+      "listedSince": "2018-12-07",
+      "aliases": [
+        "Moderna"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "NTRA",
+      "mic": "XNAS",
+      "name": "Natera, Inc.",
+      "sector": "Healthcare",
+      "industry": "Diagnostics",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides cell-free DNA tests for prenatal screening, cancer recurrence monitoring and organ transplant health.",
+      "foundedYear": 2004,
+      "listedSince": null,
+      "aliases": [
+        "Natera",
+        "Signatera"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "OSCR",
+      "mic": "XNYS",
+      "name": "Oscar Health, Inc.",
+      "sector": "Healthcare",
+      "industry": "Managed Care",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mid",
+      "description": "Technology-focused health insurer selling individual and family plans on Affordable Care Act marketplaces.",
+      "foundedYear": 2012,
+      "listedSince": "2021-03-03",
+      "aliases": [
+        "Oscar"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "PFE",
+      "mic": "XNYS",
+      "name": "Pfizer Inc.",
+      "sector": "Healthcare",
+      "industry": "Pharmaceuticals",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Develops and sells medicines and vaccines in oncology, cardiometabolic, infectious and inflammatory diseases.",
+      "foundedYear": 1849,
+      "listedSince": null,
+      "aliases": [
+        "Pfizer",
+        "Seagen",
+        "Metsera"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "PRCT",
+      "mic": "XNAS",
+      "name": "PROCEPT BioRobotics Corporation",
+      "sector": "Healthcare",
+      "industry": "Medical Devices",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "small",
+      "description": "Makes robotic systems for Aquablation therapy, a waterjet procedure to treat enlarged prostate (BPH).",
+      "foundedYear": null,
+      "listedSince": "2021-09-15",
+      "aliases": [
+        "PROCEPT",
+        "Aquablation",
+        "HYDROS"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "RXRX",
+      "mic": "XNAS",
+      "name": "Recursion Pharmaceuticals, Inc.",
+      "sector": "Healthcare",
+      "industry": "Biotechnology",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mid",
+      "description": "Clinical-stage company using AI and automated lab experiments to discover and develop new drugs.",
+      "foundedYear": 2013,
+      "listedSince": "2021-04-16",
+      "aliases": [
+        "Recursion",
+        "Exscientia"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "REGN",
+      "mic": "XNAS",
+      "name": "Regeneron Pharmaceuticals, Inc.",
+      "sector": "Healthcare",
+      "industry": "Biotechnology",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Develops antibody medicines including Dupixent, Eylea and Libtayo for immunology, eye diseases and cancer.",
+      "foundedYear": 1988,
+      "listedSince": null,
+      "aliases": [
+        "Regeneron"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "SYK",
+      "mic": "XNYS",
+      "name": "Stryker Corporation",
+      "sector": "Healthcare",
+      "industry": "Medical Devices",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Makes orthopaedic implants, Mako surgical robots, surgical equipment and neurotechnology devices.",
+      "foundedYear": 1941,
+      "listedSince": null,
+      "aliases": [
+        "Stryker",
+        "Mako"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "TEM",
+      "mic": "XNAS",
+      "name": "Tempus AI, Inc.",
+      "sector": "Healthcare",
+      "industry": "Diagnostics",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides genomic sequencing tests and AI-driven clinical data services for oncology and other diseases.",
+      "foundedYear": 2015,
+      "listedSince": "2024-06-14",
+      "aliases": [
+        "Tempus"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CI",
+      "mic": "XNYS",
+      "name": "The Cigna Group",
+      "sector": "Healthcare",
+      "industry": "Managed Care",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides health insurance through Cigna Healthcare and pharmacy benefit services through Evernorth and Express Scripts.",
+      "foundedYear": 1982,
+      "listedSince": null,
+      "aliases": [
+        "Cigna",
+        "Evernorth",
+        "Express Scripts"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "TMO",
+      "mic": "XNYS",
+      "name": "Thermo Fisher Scientific Inc.",
+      "sector": "Healthcare",
+      "industry": "Life Science Tools",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Supplies scientific instruments, reagents, lab consumables and contract drug development and manufacturing services.",
+      "foundedYear": 1956,
+      "listedSince": null,
+      "aliases": [
+        "Thermo Fisher",
+        "Thermo"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "UNH",
+      "mic": "XNYS",
+      "name": "UnitedHealth Group Incorporated",
+      "sector": "Healthcare",
+      "industry": "Managed Care",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mega",
+      "description": "Provides health insurance through UnitedHealthcare and care delivery, pharmacy and data services through Optum.",
+      "foundedYear": 1977,
+      "listedSince": null,
+      "aliases": [
+        "UnitedHealth",
+        "UnitedHealthcare",
+        "Optum"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "VEEV",
+      "mic": "XNYS",
+      "name": "Veeva Systems Inc.",
+      "sector": "Healthcare",
+      "industry": "Healthcare Software",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Provides cloud software and data for life sciences companies' clinical, regulatory, quality and commercial operations.",
+      "foundedYear": 2007,
+      "listedSince": null,
+      "aliases": [
+        "Veeva"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "VRTX",
+      "mic": "XNAS",
+      "name": "Vertex Pharmaceuticals Incorporated",
+      "sector": "Healthcare",
+      "industry": "Biotechnology",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Develops and sells medicines for cystic fibrosis, sickle cell disease and acute pain, including Trikafta and Casgevy.",
+      "foundedYear": 1989,
+      "listedSince": null,
+      "aliases": [
+        "Vertex"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "VKTX",
+      "mic": "XNAS",
+      "name": "Viking Therapeutics, Inc.",
+      "sector": "Healthcare",
+      "industry": "Biotechnology",
+      "country": "US",
+      "currency": "USD",
+      "sizeTier": "mid",
+      "description": "Clinical-stage company developing VK2735, a dual GLP-1/GIP agonist for obesity in injectable and oral forms.",
+      "foundedYear": 2012,
+      "listedSince": null,
+      "aliases": [
+        "Viking"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

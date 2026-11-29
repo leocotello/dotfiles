@@ -1,0 +1,236 @@
+{
+  "exchanges": [
+    {
+      "mic": "XNYS",
+      "code": "NYSE",
+      "name": "New York Stock Exchange",
+      "country": "US",
+      "currency": "USD",
+      "timezone": "America/New_York"
+    },
+    {
+      "mic": "XNAS",
+      "code": "NASDAQ",
+      "name": "Nasdaq",
+      "country": "US",
+      "currency": "USD",
+      "timezone": "America/New_York"
+    },
+    {
+      "mic": "ARCX",
+      "code": "ARCA",
+      "name": "NYSE Arca",
+      "country": "US",
+      "currency": "USD",
+      "timezone": "America/New_York"
+    },
+    {
+      "mic": "XLON",
+      "code": "LSE",
+      "name": "London Stock Exchange",
+      "country": "GB",
+      "currency": "GBP",
+      "timezone": "Europe/London"
+    },
+    {
+      "mic": "XPAR",
+      "code": "PAR",
+      "name": "Euronext Paris",
+      "country": "FR",
+      "currency": "EUR",
+      "timezone": "Europe/Paris"
+    },
+    {
+      "mic": "XAMS",
+      "code": "AMS",
+      "name": "Euronext Amsterdam",
+      "country": "NL",
+      "currency": "EUR",
+      "timezone": "Europe/Amsterdam"
+    },
+    {
+      "mic": "XBRU",
+      "code": "BRU",
+      "name": "Euronext Brussels",
+      "country": "BE",
+      "currency": "EUR",
+      "timezone": "Europe/Brussels"
+    },
+    {
+      "mic": "XLIS",
+      "code": "LIS",
+      "name": "Euronext Lisbon",
+      "country": "PT",
+      "currency": "EUR",
+      "timezone": "Europe/Lisbon"
+    },
+    {
+      "mic": "XMIL",
+      "code": "MIL",
+      "name": "Euronext Milan",
+      "country": "IT",
+      "currency": "EUR",
+      "timezone": "Europe/Rome"
+    },
+    {
+      "mic": "XDUB",
+      "code": "DUB",
+      "name": "Euronext Dublin",
+      "country": "IE",
+      "currency": "EUR",
+      "timezone": "Europe/Dublin"
+    },
+    {
+      "mic": "XOSL",
+      "code": "OSL",
+      "name": "Euronext Oslo",
+      "country": "NO",
+      "currency": "NOK",
+      "timezone": "Europe/Oslo"
+    },
+    {
+      "mic": "XETR",
+      "code": "XETRA",
+      "name": "Xetra",
+      "country": "DE",
+      "currency": "EUR",
+      "timezone": "Europe/Berlin"
+    },
+    {
+      "mic": "XSWX",
+      "code": "SIX",
+      "name": "SIX Swiss Exchange",
+      "country": "CH",
+      "currency": "CHF",
+      "timezone": "Europe/Zurich"
+    },
+    {
+      "mic": "XMAD",
+      "code": "BME",
+      "name": "BME Madrid",
+      "country": "ES",
+      "currency": "EUR",
+      "timezone": "Europe/Madrid"
+    },
+    {
+      "mic": "XSTO",
+      "code": "STO",
+      "name": "Nasdaq Stockholm",
+      "country": "SE",
+      "currency": "SEK",
+      "timezone": "Europe/Stockholm"
+    },
+    {
+      "mic": "XCSE",
+      "code": "CPH",
+      "name": "Nasdaq Copenhagen",
+      "country": "DK",
+      "currency": "DKK",
+      "timezone": "Europe/Copenhagen"
+    },
+    {
+      "mic": "XHEL",
+      "code": "HEL",
+      "name": "Nasdaq Helsinki",
+      "country": "FI",
+      "currency": "EUR",
+      "timezone": "Europe/Helsinki"
+    },
+    {
+      "mic": "BVMF",
+      "code": "B3",
+      "name": "B3 – Brasil, Bolsa, Balcão",
+      "country": "BR",
+      "currency": "BRL",
+      "timezone": "America/Sao_Paulo"
+    },
+    {
+      "mic": "XTSE",
+      "code": "TSX",
+      "name": "Toronto Stock Exchange",
+      "country": "CA",
+      "currency": "CAD",
+      "timezone": "America/Toronto"
+    },
+    {
+      "mic": "XMEX",
+      "code": "BMV",
+      "name": "Bolsa Mexicana de Valores",
+      "country": "MX",
+      "currency": "MXN",
+      "timezone": "America/Mexico_City"
+    },
+    {
+      "mic": "XTKS",
+      "code": "TSE",
+      "name": "Tokyo Stock Exchange",
+      "country": "JP",
+      "currency": "JPY",
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "mic": "XHKG",
+      "code": "HKEX",
+      "name": "Hong Kong Stock Exchange",
+      "country": "HK",
+      "currency": "HKD",
+      "timezone": "Asia/Hong_Kong"
+    },
+    {
+      "mic": "XKRX",
+      "code": "KRX",
+      "name": "Korea Exchange",
+      "country": "KR",
+      "currency": "KRW",
+      "timezone": "Asia/Seoul"
+    },
+    {
+      "mic": "XTAI",
+      "code": "TWSE",
+      "name": "Taiwan Stock Exchange",
+      "country": "TW",
+      "currency": "TWD",
+      "timezone": "Asia/Taipei"
+    },
+    {
+      "mic": "XASX",
+      "code": "ASX",
+      "name": "Australian Securities Exchange",
+      "country": "AU",
+      "currency": "AUD",
+      "timezone": "Australia/Sydney"
+    },
+    {
+      "mic": "XNSE",
+      "code": "NSE",
+      "name": "National Stock Exchange of India",
+      "country": "IN",
+      "currency": "INR",
+      "timezone": "Asia/Kolkata"
+    },
+    {
+      "mic": "XSES",
+      "code": "SGX",
+      "name": "Singapore Exchange",
+      "country": "SG",
+      "currency": "SGD",
+      "timezone": "Asia/Singapore"
+    },
+    {
+      "mic": "XJSE",
+      "code": "JSE",
+      "name": "Johannesburg Stock Exchange",
+      "country": "ZA",
+      "currency": "ZAR",
+      "timezone": "Africa/Johannesburg"
+    },
+    {
+      "mic": "XSAU",
+      "code": "TADAWUL",
+      "name": "Saudi Exchange (Tadawul)",
+      "country": "SA",
+      "currency": "SAR",
+      "timezone": "Asia/Riyadh"
+    }
+  ]
+}

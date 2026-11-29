@@ -1,0 +1,7 @@
+.next
+.next-*
+.data
+drizzle
+node_modules
+package-lock.json
+src/data/seed/**/*.json
