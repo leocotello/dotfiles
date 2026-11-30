@@ -97,7 +97,7 @@ function ShelfGrid({ items, tab }: { items: readonly IndexCardData[]; tab: Shelf
   return (
     <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
       {items.map((index) => (
-        <li key={index.id} className="flex min-w-0 flex-col gap-2">
+        <li key={index.id} className="flex min-w-0 flex-col gap-2" data-testid="library-item">
           <IndexCard index={index} signedIn className="flex-1" />
           {kind ? <CardActions kind={kind} index={index} /> : null}
         </li>
@@ -167,7 +167,7 @@ function CollectionsGrid({ collections }: { collections: readonly CollectionSumm
   return (
     <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
       {collections.map((collection) => (
-        <li key={collection.id} className="min-w-0">
+        <li key={collection.id} className="min-w-0" data-testid="collection-card">
           <CollectionCard collection={collection} />
         </li>
       ))}

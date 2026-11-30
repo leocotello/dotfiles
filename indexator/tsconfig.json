@@ -34,15 +34,7 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts",
-    ".next-review/types/**/*.ts",
-    ".next-review/dev/types/**/*.ts",
-    ".next-gate-frontend/types/**/*.ts",
-    ".next-gate-frontend/dev/types/**/*.ts",
-    ".next-people/types/**/*.ts",
-    ".next-people/dev/types/**/*.ts",
-    ".next-library/types/**/*.ts",
-    ".next-library/dev/types/**/*.ts"
+    "**/*.mts"
   ],
   "exclude": [
     "node_modules"

@@ -127,7 +127,10 @@ export async function CollectionView({ params }: { params: Promise<{ id: string 
           )
         ) : collection.isOwner ? (
           <CollectionItemsEditor
-            key={collection.items.map((item) => item.id).join(",")}
+            key={collection.items
+              .map((item) => item.id)
+              .sort()
+              .join(",")}
             collectionId={collection.id}
             items={collection.items}
           />
