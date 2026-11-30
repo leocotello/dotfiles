@@ -191,12 +191,7 @@ export interface ProfileUserPage {
 /* ----------------------------------- discovery --------------------------------- */
 
 export type RecommendationReasonKind =
-  | "followed_creator"
-  | "overlap"
-  | "followed_category"
-  | "interest"
-  | "editor_pick"
-  | "popular";
+  "followed_creator" | "overlap" | "followed_category" | "interest" | "editor_pick" | "popular";
 
 export interface Recommendation {
   index: IndexCardData;

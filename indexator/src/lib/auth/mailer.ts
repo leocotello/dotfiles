@@ -12,6 +12,7 @@ import { desc } from "drizzle-orm";
 
 import { absoluteUrl, env, type Env } from "@/lib/config/env";
 import { db, outboxEmails, type OutboxEmail } from "@/lib/db";
+import { withWriteLock } from "@/lib/db/write-lock";
 
 export interface MailMessage {
   to: string;
@@ -28,12 +29,14 @@ export interface MailTransport {
 export const devTransport: MailTransport = {
   name: "dev",
   async send(message) {
-    await db.insert(outboxEmails).values({
-      toEmail: message.to,
-      subject: message.subject,
-      bodyText: message.text,
-      bodyHtml: message.html ?? null,
-    });
+    await withWriteLock(() =>
+      db.insert(outboxEmails).values({
+        toEmail: message.to,
+        subject: message.subject,
+        bodyText: message.text,
+        bodyHtml: message.html ?? null,
+      }),
+    );
     console.info(`[mail:dev] "${message.subject}" to ${message.to} stored in the dev outbox.`);
   },
 };

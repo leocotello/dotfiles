@@ -14,6 +14,7 @@ import {
   LIMITS,
   newUsernameSchema,
   passwordSchema,
+  usernameSchema,
 } from "../domain/validators";
 
 /** Checkbox / switch values as submitted by HTML forms ("on", "true") or by code (boolean). */
@@ -78,7 +79,11 @@ export const changePasswordSchema = z
 
 export const profileUpdateSchema = z.object({
   displayName: displayNameSchema,
-  username: newUsernameSchema,
+  /**
+   * Format only: whether a *new* name is reserved or taken is decided by the server, because an
+   * account may keep a reserved name it already has (the seeded `demo` and `indexator` accounts).
+   */
+  username: usernameSchema,
   bio: bioSchema.default(""),
   avatarColor: indexColorSchema,
   isPrivate: formBoolean,

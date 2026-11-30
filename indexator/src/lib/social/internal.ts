@@ -8,17 +8,20 @@ import { and, eq } from "drizzle-orm";
 import type { z } from "zod";
 
 import { indices, users, type DbExecutor, type Index } from "@/lib/db";
-import { rateLimit, rateLimitMessage, type RateLimitOptions } from "@/lib/auth";
+import { rateLimit, rateLimitMessage, type RateLimitOptions } from "@/lib/auth/rate-limit";
 import { visibleToViewer } from "@/lib/indices";
 import { fieldErrorsFrom } from "@/lib/indices/schemas";
-import { withWriteLock } from "@/lib/indices/write-lock";
 
 import { DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE } from "./schemas";
 import type { MutationResult, UserSummary, Viewer } from "./types";
 
 export type Failure = Extract<MutationResult, { ok: false }>;
 
-export function failure(code: Failure["code"], error: string, fieldErrors?: Failure["fieldErrors"]): Failure {
+export function failure(
+  code: Failure["code"],
+  error: string,
+  fieldErrors?: Failure["fieldErrors"],
+): Failure {
   return fieldErrors ? { ok: false, code, error, fieldErrors } : { ok: false, code, error };
 }
 
@@ -65,15 +68,12 @@ export async function visibleIndex(
   return row ?? null;
 }
 
-/**
- * A rate-limit hit, serialised with the module's other writes (the local driver cannot overlap a
- * write with an open transaction of the same process). `null` when within the limit.
- */
+/** A rate-limit hit as a mutation result: the failure to return, or `null` when within the limit. */
 export async function limitOrFailure(
   key: string,
   options: RateLimitOptions,
 ): Promise<Failure | null> {
-  const check = await withWriteLock(() => rateLimit(key, options));
+  const check = await rateLimit(key, options);
   return check.ok ? null : failure("rate_limited", rateLimitMessage(check));
 }
 
@@ -87,7 +87,9 @@ export function encodeCursor(time: number, id: string): string {
   return Buffer.from(`${time}:${id}`, "utf8").toString("base64url");
 }
 
-export function decodeCursor(cursor: string | null | undefined): { time: number; id: string } | null {
+export function decodeCursor(
+  cursor: string | null | undefined,
+): { time: number; id: string } | null {
   if (!cursor) return null;
   const decoded = Buffer.from(cursor, "base64url").toString("utf8");
   const separator = decoded.indexOf(":");

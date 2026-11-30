@@ -1,0 +1,284 @@
+import { desc, eq } from "drizzle-orm";
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { db, outboxEmails, rateLimits, sessions, users } from "@/lib/db";
+import { prepareDefaultTestDb } from "@/lib/db/testing";
+
+import { rateLimit } from "./rate-limit";
+import { sha256Hex } from "./tokens";
+import { createUser } from "./users";
+
+class Redirected extends Error {
+  constructor(readonly path: string) {
+    super(`redirect to ${path}`);
+  }
+}
+
+const request = vi.hoisted(() => ({
+  ip: "198.51.100.1",
+  cookie: null as string | null,
+  afterTasks: [] as (() => unknown)[],
+}));
+
+vi.mock("./cookies", () => ({
+  getClientIp: async () => request.ip,
+  getUserAgent: async () => "vitest",
+  readSessionToken: async () => request.cookie,
+  setSessionCookie: async (token: string) => {
+    request.cookie = token;
+  },
+  deleteSessionCookie: async () => {
+    request.cookie = null;
+  },
+  tryCookieWrite: async (write: () => Promise<void>) => write(),
+}));
+vi.mock("next/navigation", () => ({
+  redirect: (path: string) => {
+    throw new Redirected(path);
+  },
+}));
+vi.mock("next/server", () => ({
+  after: (task: () => unknown) => void request.afterTasks.push(task),
+  connection: async () => {},
+}));
+vi.mock("next/cache", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/cache")>()),
+  revalidatePath: vi.fn(),
+}));
+
+import * as actions from "./actions";
+
+const PASSWORD = "correct horse 42";
+
+function form(fields: Record<string, string>): FormData {
+  const data = new FormData();
+  for (const [key, value] of Object.entries(fields)) data.set(key, value);
+  return data;
+}
+
+/** The path an action redirected to, or its result when it returned. */
+async function outcome<T>(run: Promise<T>): Promise<T | { redirectedTo: string }> {
+  try {
+    return await run;
+  } catch (error) {
+    if (error instanceof Redirected) return { redirectedTo: error.path };
+    throw error;
+  }
+}
+
+async function flushAfter(): Promise<void> {
+  for (const task of request.afterTasks.splice(0)) await task();
+}
+
+let userId: string;
+
+beforeAll(async () => {
+  await prepareDefaultTestDb();
+  const created = await createUser({
+    email: "member@test.example",
+    displayName: "Member",
+    password: PASSWORD,
+  });
+  if (!created.ok) throw new Error(created.error);
+  userId = created.user.id;
+});
+
+beforeEach(async () => {
+  request.ip = "198.51.100.1";
+  request.cookie = null;
+  request.afterTasks.length = 0;
+  await db.delete(rateLimits);
+  await db.delete(sessions);
+});
+
+describe("signInAction", () => {
+  it("answers a wrong password and an unknown address in exactly the same way", async () => {
+    const wrong = await actions.signInAction(
+      null,
+      form({ email: "member@test.example", password: "not the password" }),
+    );
+    const unknown = await actions.signInAction(
+      null,
+      form({ email: "nobody@test.example", password: "not the password" }),
+    );
+    expect(wrong).toEqual({ ok: false, error: "Incorrect email or password." });
+    expect(unknown).toEqual(wrong);
+    expect(request.cookie).toBeNull();
+    expect(await db.select().from(sessions)).toEqual([]);
+  });
+
+  it("stores only the digest of the session token and never redirects off-site", async () => {
+    for (const [next, expected] of [
+      ["https://evil.example/phish", "/"],
+      ["//evil.example", "/"],
+      ["/\\evil.example", "/"],
+      ["/library?tab=saved", "/library?tab=saved"],
+    ]) {
+      request.cookie = null;
+      const result = await outcome(
+        actions.signInAction(
+          null,
+          form({ email: "MEMBER@test.example", password: PASSWORD, next }),
+        ),
+      );
+      expect(result, next).toEqual({ redirectedTo: expected });
+      const token = request.cookie as string | null;
+      expect(token).toMatch(/^[A-Za-z0-9_-]{43}$/);
+      const [row] = await db
+        .select()
+        .from(sessions)
+        .where(eq(sessions.id, sha256Hex(token ?? "")));
+      expect(row.userId).toBe(userId);
+    }
+    const stored = await db.select({ id: sessions.id }).from(sessions);
+    expect(stored.some((row) => row.id === request.cookie)).toBe(false);
+  });
+
+  it("locks an address after 8 failed attempts, even for the right password", async () => {
+    const attempt = (password: string, email = "member@test.example") =>
+      outcome(actions.signInAction(null, form({ email, password })));
+    for (let n = 0; n < 8; n += 1) {
+      expect(await attempt("guess number one")).toMatchObject({
+        error: "Incorrect email or password.",
+      });
+    }
+    const locked = await attempt(PASSWORD);
+    expect(locked).toMatchObject({ ok: false });
+    expect((locked as { error: string }).error).toMatch(/Too many attempts/);
+    expect(request.cookie).toBeNull();
+
+    // The lock is per address (other accounts still work from the same network)…
+    const other = await createUser({
+      email: "other@test.example",
+      displayName: "Other",
+      password: PASSWORD,
+    });
+    expect(other.ok).toBe(true);
+    expect(await attempt(PASSWORD, "other@test.example")).toEqual({ redirectedTo: "/" });
+
+    // …and a network that keeps guessing across addresses is stopped as a whole (30 per 15 min).
+    request.ip = "198.51.100.77";
+    for (let n = 0; n < 30; n += 1) {
+      await rateLimit("sign-in:ip:198.51.100.77", { limit: 30, windowSeconds: 15 * 60 });
+    }
+    expect(((await attempt(PASSWORD, "other@test.example")) as { error: string }).error).toMatch(
+      /Too many attempts/,
+    );
+  }, 30_000);
+});
+
+describe("password recovery", () => {
+  it("gives the same answer for known and unknown addresses and a link that works once", async () => {
+    const known = await actions.requestPasswordResetAction(
+      null,
+      form({ email: "member@test.example" }),
+    );
+    const unknown = await actions.requestPasswordResetAction(
+      null,
+      form({ email: "nobody@test.example" }),
+    );
+    expect(known.ok).toBe(true);
+    expect(unknown).toEqual(known);
+    await flushAfter();
+
+    const mails = await db.select().from(outboxEmails).orderBy(desc(outboxEmails.createdAt));
+    expect(mails.map((mail) => mail.toEmail)).toEqual(["member@test.example"]);
+    const token = mails[0].bodyText.match(/\/reset-password\/([A-Za-z0-9_-]+)/)?.[1] ?? "";
+
+    // A session that exists before the reset must not survive it.
+    await outcome(
+      actions.signInAction(null, form({ email: "member@test.example", password: PASSWORD })),
+    );
+    const before = request.cookie;
+    const fields = { token, password: "brand new secret 7", confirmPassword: "brand new secret 7" };
+    expect(await outcome(actions.resetPasswordAction(null, form(fields)))).toEqual({
+      redirectedTo: "/",
+    });
+    expect(request.cookie).not.toBe(before);
+    const live = await db.select({ id: sessions.id }).from(sessions);
+    expect(live.map((row) => row.id)).toEqual([sha256Hex(request.cookie ?? "")]);
+
+    const again = await outcome(actions.resetPasswordAction(null, form(fields)));
+    expect(again).toMatchObject({ ok: false });
+    expect((again as { error: string }).error).toMatch(/invalid or has expired/);
+
+    const [row] = await db.select().from(users).where(eq(users.id, userId));
+    expect(row.emailVerifiedAt).not.toBeNull();
+    // Restore the password the other tests use.
+    request.cookie = null;
+    await db.delete(rateLimits);
+    await db.delete(outboxEmails);
+    await actions.requestPasswordResetAction(null, form({ email: "member@test.example" }));
+    await flushAfter();
+    const [mail] = await db.select().from(outboxEmails);
+    const fresh = mail.bodyText.match(/\/reset-password\/([A-Za-z0-9_-]+)/)?.[1] ?? "";
+    await outcome(
+      actions.resetPasswordAction(
+        null,
+        form({ token: fresh, password: PASSWORD, confirmPassword: PASSWORD }),
+      ),
+    );
+  });
+
+  it("sends at most 3 links an hour to one address without changing its answer", async () => {
+    await db.delete(outboxEmails);
+    const answers = [];
+    for (let n = 0; n < 5; n += 1) {
+      answers.push(
+        await actions.requestPasswordResetAction(null, form({ email: "member@test.example" })),
+      );
+    }
+    await flushAfter();
+    expect(new Set(answers.map((answer) => JSON.stringify(answer))).size).toBe(1);
+    expect(await db.select().from(outboxEmails)).toHaveLength(3);
+  });
+});
+
+describe("account actions", () => {
+  it("need a session and act on the session's user only", async () => {
+    const signedOut = { ok: false, error: "Please sign in to continue." };
+    expect(await actions.updatePreferencesAction({ theme: "dark" })).toEqual(signedOut);
+    expect(
+      await actions.changePasswordAction(
+        null,
+        form({ newPassword: "another secret 9", confirmPassword: "another secret 9" }),
+      ),
+    ).toEqual(signedOut);
+    expect(await actions.deleteAccountAction(null, form({ password: PASSWORD }))).toEqual(
+      signedOut,
+    );
+    expect(
+      await actions.updateProfileAction(
+        null,
+        form({ displayName: "X", username: "member_x", avatarColor: "sand" }),
+      ),
+    ).toEqual(signedOut);
+    expect(await actions.completeOnboardingAction({ interests: [] })).toEqual(signedOut);
+
+    await outcome(
+      actions.signInAction(null, form({ email: "member@test.example", password: PASSWORD })),
+    );
+    expect(
+      await actions.updatePreferencesAction({ theme: "dark", userId: "someone-else" }),
+    ).toMatchObject({ ok: false });
+    const saved = await actions.updatePreferencesAction({ theme: "dark" });
+    expect(saved.ok).toBe(true);
+    const [row] = await db.select().from(users).where(eq(users.id, userId));
+    expect(row.preferences?.theme).toBe("dark");
+    expect(
+      await outcome(actions.completeOnboardingAction({ interests: [], next: "//evil.example" })),
+    ).toEqual({
+      redirectedTo: "/",
+    });
+  });
+
+  it("sign-out ends the session in the database, not only the cookie", async () => {
+    await outcome(
+      actions.signInAction(null, form({ email: "member@test.example", password: PASSWORD })),
+    );
+    expect(await db.select().from(sessions)).toHaveLength(1);
+    expect(await outcome(actions.signOutAction())).toEqual({ redirectedTo: "/" });
+    expect(request.cookie).toBeNull();
+    expect(await db.select().from(sessions)).toEqual([]);
+  });
+});

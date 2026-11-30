@@ -25,6 +25,7 @@ import {
   securityFundamentals,
   type DbExecutor,
 } from "@/lib/db";
+import { withWriteLock } from "@/lib/db/write-lock";
 import { addDays, diffInDays, maxISODate, minISODate, toISODate } from "@/lib/utils/dates";
 
 import {
@@ -79,18 +80,20 @@ export async function upsertDailyBars(
       volume: bar.volume,
       source,
     }));
-    await db
-      .insert(dailyBars)
-      .values(rows)
-      .onConflictDoUpdate({
-        target: [dailyBars.securityId, dailyBars.date],
-        set: {
-          close: sql`excluded.close`,
-          adjClose: sql`excluded.adj_close`,
-          volume: sql`excluded.volume`,
-          source: sql`excluded.source`,
-        },
-      });
+    await withWriteLock(() =>
+      db
+        .insert(dailyBars)
+        .values(rows)
+        .onConflictDoUpdate({
+          target: [dailyBars.securityId, dailyBars.date],
+          set: {
+            close: sql`excluded.close`,
+            adjClose: sql`excluded.adj_close`,
+            volume: sql`excluded.volume`,
+            source: sql`excluded.source`,
+          },
+        }),
+    );
   }
 }
 
@@ -105,13 +108,15 @@ export async function upsertFxRates(
     const rows = points
       .slice(i, i + UPSERT_BATCH_SIZE)
       .map((point) => ({ base, quote, date: point.date, rate: point.rate, source }));
-    await db
-      .insert(fxRates)
-      .values(rows)
-      .onConflictDoUpdate({
-        target: [fxRates.base, fxRates.quote, fxRates.date],
-        set: { rate: sql`excluded.rate`, source: sql`excluded.source` },
-      });
+    await withWriteLock(() =>
+      db
+        .insert(fxRates)
+        .values(rows)
+        .onConflictDoUpdate({
+          target: [fxRates.base, fxRates.quote, fxRates.date],
+          set: { rate: sql`excluded.rate`, source: sql`excluded.source` },
+        }),
+    );
   }
 }
 
@@ -274,10 +279,12 @@ export function createCachedProvider(
           asOf: today,
           source,
         };
-        await db
-          .insert(securityFundamentals)
-          .values(values)
-          .onConflictDoUpdate({ target: securityFundamentals.securityId, set: values });
+        await withWriteLock(() =>
+          db
+            .insert(securityFundamentals)
+            .values(values)
+            .onConflictDoUpdate({ target: securityFundamentals.securityId, set: values }),
+        );
         return shares;
       } catch (error) {
         if (!row || (isMarketDataError(error) && error.code === "UNAUTHORIZED")) throw error;

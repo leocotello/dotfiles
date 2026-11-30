@@ -361,6 +361,70 @@ describe("computeIndex", () => {
     }
   });
 
+  it("values a constituent whose market is closed on the start date at its previous close", async () => {
+    vi.setSystemTime(T0);
+    const market = getMarketData();
+    const asml = f.sec("ASML.XAMS");
+    const original = market.getConstituentSeries.bind(market);
+    // Amsterdam is closed on the start date (2024-01-02) and the day after; New York is open.
+    const closed = new Set(["2024-01-02", "2024-01-03"]);
+    const ranges: string[] = [];
+    const spy = vi.spyOn(market, "getConstituentSeries").mockImplementation(async (...args) => {
+      ranges.push(args[1].from);
+      return (await original(...args)).map((entry) =>
+        entry.id === asml
+          ? { ...entry, prices: entry.prices.filter((bar) => !closed.has(bar.date)) }
+          : entry,
+      );
+    });
+    try {
+      const { id } = await createPublished(f, f.alice, {
+        name: "Holiday Start",
+        rebalanceFrequency: "annual",
+        constituents: members(f, ["AAPL.XNAS", "ASML.XAMS"]),
+      });
+      // Prices are requested from before the start date, so there is a close to carry forward.
+      expect(ranges.every((from) => from <= "2023-12-23")).toBe(true);
+      const stats = await statsOf(id);
+      expect(stats.effectiveStart).toBe("2024-01-02");
+      expect(stats.warnings.filter((warning) => warning.code === "LATE_ENTRY")).toEqual([]);
+      expect(stats.events[0]).toMatchObject({ type: "inception", date: "2024-01-02" });
+      expect(stats.events[0].note).toContain("2 constituents");
+      expect(stats.currentWeights[asml]).toBeGreaterThan(0);
+
+      // Its holding is in place from the first day: the index moves with ASML on 2024-01-04, the
+      // first day Amsterdam trades again, by half of ASML's move since its last close of 2023.
+      const values = await valuesOf(id);
+      expect(values[0]).toMatchObject({ date: "2024-01-02", pr: 1000, tr: 1000 });
+      const [series] = await original(
+        (await getSecuritiesByIds([asml])).map(toSecurityRef),
+        { from: "2023-12-20", to: "2024-01-04" },
+        "USD",
+      );
+      const priceOn = (date: string) => {
+        const bar = series.prices.findLast((point) => point.date <= date);
+        const rate = series.fx?.findLast((point) => point.date <= date)?.rate ?? 1;
+        if (!bar) throw new Error(`no ASML price on or before ${date}`);
+        return bar.close * rate;
+      };
+      const [apple] = await original(
+        (await getSecuritiesByIds([f.sec("AAPL.XNAS")])).map(toSecurityRef),
+        { from: "2024-01-02", to: "2024-01-04" },
+        "USD",
+      );
+      const appleMove = apple.prices[2].close / apple.prices[0].close;
+      // ASML enters at its 2023-12-29 close in euros converted at the start date's rate.
+      const asmlStart =
+        series.prices.findLast((point) => point.date <= "2023-12-29")!.close *
+        (series.fx?.findLast((point) => point.date <= "2024-01-02")?.rate ?? 1);
+      const asmlMove = priceOn("2024-01-04") / asmlStart;
+      expect(values[2].date).toBe("2024-01-04");
+      expect(values[2].pr).toBeCloseTo(1000 * (0.5 * appleMove + 0.5 * asmlMove), 8);
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
   it("computes drafts on demand and clears the cache of an emptied draft", async () => {
     vi.setSystemTime(T0);
     const draft = await createDraft(f, f.alice, { name: "Draft Cache" });

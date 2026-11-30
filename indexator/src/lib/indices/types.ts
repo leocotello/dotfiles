@@ -374,6 +374,7 @@ export interface IndexDetail {
   publishedAt: Date | null;
   createdAt: Date;
   updatedAt: Date;
+  /** `bio` is empty when the creator has none, or keeps a private profile and is not the viewer. */
   creator: IndexCreator & { bio: string };
   badges: IndexBadge[];
   benchmark: IndexBenchmarkInfo | null;

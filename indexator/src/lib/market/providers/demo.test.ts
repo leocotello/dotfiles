@@ -139,13 +139,16 @@ describe("demo daily bars", () => {
     expect(vol).toBeLessThan(0.26);
   });
 
-  it("generates 60 securities × 9 years well under 100 ms", async () => {
+  it("generates 60 securities × 9 years in well under a second", async () => {
+    // About 60 ms alone. The bound only has to catch a complexity regression (the series are
+    // built once per security, not once per request), so it leaves room for a machine that is
+    // busy running the other test files in parallel.
     const secs = Array.from({ length: 60 }, (_, i) =>
       ref({ symbol: `PERF${i}.XLON`, currency: "GBP", sector: SECTORS[i % SECTORS.length] }),
     );
     const started = performance.now();
     await Promise.all(secs.map((sec) => provider.getDailyBars(sec, FULL)));
-    expect(performance.now() - started).toBeLessThan(100);
+    expect(performance.now() - started).toBeLessThan(750);
   });
 });
 

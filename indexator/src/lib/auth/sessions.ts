@@ -11,6 +11,7 @@ import "server-only";
 import { and, eq, lte, ne } from "drizzle-orm";
 
 import { db, sessions, users, type DbExecutor, type User } from "@/lib/db";
+import { withWriteLock } from "@/lib/db/write-lock";
 
 import { generateSecretToken, isWellFormedToken, sha256Hex } from "./tokens";
 
@@ -46,11 +47,13 @@ export async function createSession(
     userId,
     expiresAt: new Date(now.getTime() + SESSION_DURATION_MS),
   };
-  await (options.executor ?? db).insert(sessions).values({
-    ...session,
-    createdAt: now,
-    userAgent: options.userAgent ? options.userAgent.slice(0, 512) : null,
-  });
+  await withWriteLock(() =>
+    (options.executor ?? db).insert(sessions).values({
+      ...session,
+      createdAt: now,
+      userAgent: options.userAgent ? options.userAgent.slice(0, 512) : null,
+    }),
+  );
   return { token, session };
 }
 
@@ -86,14 +89,15 @@ export async function validateSessionToken(
     expiresAt: row.session.expiresAt,
   };
   if (session.expiresAt.getTime() <= now.getTime()) {
-    await db.delete(sessions).where(eq(sessions.id, id));
+    await withWriteLock(() => db.delete(sessions).where(eq(sessions.id, id)));
     return null;
   }
 
   let refreshed = false;
   if (session.expiresAt.getTime() - now.getTime() < SESSION_REFRESH_THRESHOLD_MS) {
     session.expiresAt = new Date(now.getTime() + SESSION_DURATION_MS);
-    await db.update(sessions).set({ expiresAt: session.expiresAt }).where(eq(sessions.id, id));
+    const { expiresAt } = session;
+    await withWriteLock(() => db.update(sessions).set({ expiresAt }).where(eq(sessions.id, id)));
     refreshed = true;
   }
   return { session, user: row.user, refreshed };
@@ -101,7 +105,7 @@ export async function validateSessionToken(
 
 /** Ends one session (sign-out). */
 export async function invalidateSession(sessionId: string): Promise<void> {
-  await db.delete(sessions).where(eq(sessions.id, sessionId));
+  await withWriteLock(() => db.delete(sessions).where(eq(sessions.id, sessionId)));
 }
 
 /** The session id behind a cookie token. */
@@ -120,12 +124,12 @@ export async function invalidateUserSessions(
   const where = options.exceptSessionId
     ? and(eq(sessions.userId, userId), ne(sessions.id, options.exceptSessionId))
     : eq(sessions.userId, userId);
-  const result = await (options.executor ?? db).delete(sessions).where(where);
+  const result = await withWriteLock(() => (options.executor ?? db).delete(sessions).where(where));
   return result.rowsAffected;
 }
 
 /** Housekeeping: removes sessions that have expired. Returns the number removed. */
 export async function deleteExpiredSessions(now: Date = new Date()): Promise<number> {
-  const result = await db.delete(sessions).where(lte(sessions.expiresAt, now));
+  const result = await withWriteLock(() => db.delete(sessions).where(lte(sessions.expiresAt, now)));
   return result.rowsAffected;
 }

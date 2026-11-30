@@ -58,7 +58,8 @@ function toItem(
     createdAt: row.createdAt,
     author: deleted ? null : author,
     isByIndexOwner: !deleted && row.userId === context.ownerId,
-    canDelete: !deleted && viewerId !== null && (viewerId === row.userId || viewerId === context.ownerId),
+    canDelete:
+      !deleted && viewerId !== null && (viewerId === row.userId || viewerId === context.ownerId),
   };
 }
 
@@ -191,7 +192,7 @@ export async function listComments(
   const context = { ownerId: index.ownerId, viewer };
 
   const reply = alias(comments, "reply");
-  const hasVisibleReply = sql`exists (select 1 from ${reply} where ${reply.parentId} = ${comments.id} and ${reply.deletedAt} is null)`;
+  const hasVisibleReply = sql`exists (select 1 from ${comments} as ${sql.identifier("reply")} where ${reply.parentId} = ${comments.id} and ${reply.deletedAt} is null)`;
   const afterCursor = after
     ? or(
         gt(comments.createdAt, new Date(after.time)),

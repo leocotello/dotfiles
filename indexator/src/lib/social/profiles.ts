@@ -21,7 +21,13 @@ import {
 import { requestTime } from "@/lib/indices/request-time";
 
 import { getUserFollowCounts, isFollowingUser } from "./engagement";
-import { decodeCursor, encodeCursor, pageSize, toUserSummary, userSummaryColumns } from "./internal";
+import {
+  decodeCursor,
+  encodeCursor,
+  pageSize,
+  toUserSummary,
+  userSummaryColumns,
+} from "./internal";
 import type { Profile, ProfileListUser, ProfileUserPage, Viewer } from "./types";
 
 async function findProfileUser(username: string) {
@@ -125,19 +131,18 @@ async function followList(
     .limit(limit + 1);
 
   const page = rows.slice(0, limit);
-  const items = page.map(
-    (row): ProfileListUser => ({
-      ...toUserSummary(row),
-      bio: row.isPrivate || !row.bio ? null : row.bio,
-      isPrivate: row.isPrivate,
-      isSelf: viewer?.id === row.id,
-      isFollowing: Number(row.viewerFollows) === 1,
-    }),
-  );
+  const items = page.map((row): ProfileListUser => ({
+    ...toUserSummary(row),
+    bio: row.isPrivate || !row.bio ? null : row.bio,
+    isPrivate: row.isPrivate,
+    isSelf: viewer?.id === row.id,
+    isFollowing: Number(row.viewerFollows) === 1,
+  }));
   const last = page[page.length - 1];
   return {
     items,
-    nextCursor: rows.length > limit && last ? encodeCursor(last.followedAt.getTime(), last.id) : null,
+    nextCursor:
+      rows.length > limit && last ? encodeCursor(last.followedAt.getTime(), last.id) : null,
   };
 }
 

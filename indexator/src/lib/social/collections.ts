@@ -280,10 +280,7 @@ async function appendItem(executor: DbExecutor, collectionId: string, indexId: s
   return inserted.length > 0;
 }
 
-const FULL = failure(
-  "conflict",
-  `A collection can hold at most ${MAX_COLLECTION_ITEMS} indices.`,
-);
+const FULL = failure("conflict", `A collection can hold at most ${MAX_COLLECTION_ITEMS} indices.`);
 
 /**
  * Creates a collection (private unless `isPublic`), optionally with a first index the user can

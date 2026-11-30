@@ -10,6 +10,7 @@ import "server-only";
 import { and, eq, gt, isNull } from "drizzle-orm";
 
 import { db, passwordResetTokens, sessions, users } from "@/lib/db";
+import { withWriteLock, writeTransaction } from "@/lib/db/write-lock";
 import { passwordSchema } from "@/lib/domain/validators";
 
 import { passwordResetEmail, sendMail, type MailTransport } from "./mailer";
@@ -25,17 +26,20 @@ export async function createPasswordResetToken(
   now: Date = new Date(),
 ): Promise<string> {
   const token = generateSecretToken();
-  await db.insert(passwordResetTokens).values({
-    tokenHash: sha256Hex(token),
-    userId,
-    createdAt: now,
-    expiresAt: new Date(now.getTime() + RESET_TOKEN_TTL_MS),
-  });
+  await withWriteLock(() =>
+    db.insert(passwordResetTokens).values({
+      tokenHash: sha256Hex(token),
+      userId,
+      createdAt: now,
+      expiresAt: new Date(now.getTime() + RESET_TOKEN_TTL_MS),
+    }),
+  );
   return token;
 }
 
 /**
- * Sends a reset link when an account with this address exists, and does nothing otherwise. The
+ * Sends a reset link when an account with this address exists (and is not a seeded sample
+ * account), and does nothing otherwise. The
  * caller must answer the same way in both cases (and should run this after responding, so timing
  * does not tell them apart either). Rate limiting is the caller's job.
  */
@@ -44,7 +48,9 @@ export async function requestPasswordReset(
   options: { now?: Date; transport?: MailTransport } = {},
 ): Promise<void> {
   const user = await findUserByEmail(email);
-  if (!user) return;
+  // Seeded sample accounts (the editorial and shared demo accounts among them) have no password
+  // by design; a reset link would let whoever reads the dev outbox take them over.
+  if (!user || user.isSample) return;
   const token = await createPasswordResetToken(user.id, options.now);
   await sendMail(
     passwordResetEmail({
@@ -99,7 +105,7 @@ export async function resetPassword(
   const passwordHash = await hashPassword(password.data);
   const tokenHash = sha256Hex(token);
 
-  return db.transaction(async (tx): Promise<ResetPasswordResult> => {
+  return writeTransaction(async (tx): Promise<ResetPasswordResult> => {
     const [claimed] = await tx
       .update(passwordResetTokens)
       .set({ usedAt: now })

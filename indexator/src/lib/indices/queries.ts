@@ -110,13 +110,21 @@ function hasFigures<T extends Pick<IndexStats, "effectiveStart">>(
   return cache != null && cache.effectiveStart !== null;
 }
 
+/**
+ * Where the figures of a DTO come from. The cached series says so itself (`index_stats.isDemo`
+ * is written with the provider that computed it). `withLivePrices` marks a DTO that also carries
+ * prices read from the current provider (quotes, a benchmark line, an intraday path): it is demo
+ * data as soon as either source is, so simulated prices can never ride on a cache row that was
+ * computed from real data.
+ */
 function provenanceOf(
   cache: Pick<IndexStats, "dataSource" | "isDemo" | "asOf" | "effectiveStart"> | null | undefined,
   market: MarketDataService,
+  withLivePrices = false,
 ) {
   return {
     source: cache?.dataSource ?? market.info.name,
-    isDemo: cache?.isDemo ?? market.info.isDemo,
+    isDemo: (cache?.isDemo ?? market.info.isDemo) || (withLivePrices && market.info.isDemo),
     asOf: cache && hasFigures(cache) ? cache.asOf : null,
     delayMinutes: market.info.delayMinutes,
   };
@@ -269,6 +277,7 @@ export async function getIndexDetail(slug: string, viewer: Viewer): Promise<Inde
         isEditorial: users.isEditorial,
         isSample: users.isSample,
       },
+      ownerIsPrivate: users.isPrivate,
       cache: indexStats,
       followers: countOf(indexFollows),
       likes: countOf(indexLikes),
@@ -292,7 +301,11 @@ export async function getIndexDetail(slug: string, viewer: Viewer): Promise<Inde
     .where(and(eq(indices.id, visible.id), visibleToViewer(viewer)))
     .limit(1);
   if (!head) return null;
-  const { index, owner } = head;
+  const { index } = head;
+  const isOwner = viewer !== null && viewer.id === index.ownerId;
+  // A private profile shows its biography to nobody else (see `getProfile`), so neither does the
+  // page of one of its public indices.
+  const owner = head.ownerIsPrivate && !isOwner ? { ...head.owner, bio: "" } : head.owner;
   const cache = head.cache && hasFigures(head.cache) ? head.cache : null;
 
   const market = getMarketData();
@@ -365,7 +378,7 @@ export async function getIndexDetail(slug: string, viewer: Viewer): Promise<Inde
     };
   }
   const hasTrackRecord = points.length >= 2;
-  const provenance = provenanceOf(head.cache, market);
+  const provenance = provenanceOf(head.cache, market, quotes.size > 0);
   const warnings = head.cache?.warnings ?? [];
 
   const badges: IndexBadge[] = [];
@@ -445,7 +458,7 @@ export async function getIndexDetail(slug: string, viewer: Viewer): Promise<Inde
     },
     viewer: {
       isSignedIn: viewer !== null,
-      isOwner: viewer !== null && viewer.id === index.ownerId,
+      isOwner,
       following: head.following,
       saved: head.saved,
       liked: head.liked,
@@ -671,7 +684,7 @@ export async function getIndexSeries(
     firstLiveDate: points.find((point) => !point.isBacktest)?.date ?? null,
     benchmark,
     intraday,
-    provenance: provenanceOf(cache, market),
+    provenance: provenanceOf(cache, market, benchmark !== null || intraday !== null),
   };
 }
 

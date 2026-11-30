@@ -54,11 +54,17 @@ function describe(
     case "new_follower":
       return who ? { message: `${name} started following you`, href: `/u/${who.username}` } : null;
     case "index_followed":
-      return index && indexHref ? { message: `${name} followed your index ${index.name}`, href: indexHref } : null;
+      return index && indexHref
+        ? { message: `${name} followed your index ${index.name}`, href: indexHref }
+        : null;
     case "index_liked":
-      return index && indexHref ? { message: `${name} liked your index ${index.name}`, href: indexHref } : null;
+      return index && indexHref
+        ? { message: `${name} liked your index ${index.name}`, href: indexHref }
+        : null;
     case "index_commented":
-      return index && commentHref ? { message: `${name} commented on ${index.name}`, href: commentHref } : null;
+      return index && commentHref
+        ? { message: `${name} commented on ${index.name}`, href: commentHref }
+        : null;
     case "comment_replied":
       return index && commentHref
         ? { message: `${name} replied to your comment on ${index.name}`, href: commentHref }

@@ -17,8 +17,12 @@ export interface ScryptParams {
   p: number;
 }
 
-/** 2^15 × 8 × 128 bytes = 32 MiB per hash; ~50–100 ms on a server core. */
-export const CURRENT_SCRYPT_PARAMS: ScryptParams = { N: 2 ** 15, r: 8, p: 1 };
+/**
+ * 2^15 × 8 × 128 bytes = 32 MiB per hash, three passes (~200 ms on a server core). This is one of
+ * the configurations OWASP's password storage guidance lists as its minimum for scrypt
+ * (N=2^15, r=8, p=3); it keeps the memory of a concurrent sign-in burst bounded.
+ */
+export const CURRENT_SCRYPT_PARAMS: ScryptParams = { N: 2 ** 15, r: 8, p: 3 };
 
 const SALT_BYTES = 16;
 const KEY_BYTES = 32;

@@ -13,6 +13,7 @@ import { and, eq } from "drizzle-orm";
 
 import { absoluteUrl, oauthCredentials } from "@/lib/config/env";
 import { db, oauthAccounts, sessions, users, type User } from "@/lib/db";
+import { writeTransaction } from "@/lib/db/write-lock";
 import { LIMITS } from "@/lib/domain/validators";
 
 import type { OAuthProviderId, OAuthProviderInfo } from "./types";
@@ -207,7 +208,7 @@ export async function signInWithOAuthProfile(profile: OAuthProfile): Promise<OAu
   const existing = await findUserByEmail(profile.email);
   if (existing) {
     const now = new Date();
-    const user = await db.transaction(async (tx) => {
+    const user = await writeTransaction(async (tx) => {
       await tx
         .insert(oauthAccounts)
         .values({
@@ -230,7 +231,7 @@ export async function signInWithOAuthProfile(profile: OAuthProfile): Promise<OAu
 
   const email = profile.email;
   const displayName = (profile.name?.trim() || email.split("@")[0]).slice(0, LIMITS.displayNameMax);
-  const created = await db.transaction(async (tx) => {
+  const created = await writeTransaction(async (tx) => {
     const result = await createUser(
       {
         email,

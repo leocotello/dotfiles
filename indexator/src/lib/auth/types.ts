@@ -18,6 +18,11 @@ export interface SessionUser {
   avatarUrl: string | null;
   plan: PlanId;
   isEditorial: boolean;
+  /**
+   * A seeded sample account (the shared demo account among them): its password and username
+   * cannot be changed and it cannot be deleted, so do not offer those controls.
+   */
+  isSample: boolean;
   isPrivate: boolean;
   interests: CategorySlug[];
   preferences: UserPreferences;

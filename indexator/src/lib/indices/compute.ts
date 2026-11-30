@@ -83,6 +83,14 @@ const VALUE_ROWS_PER_INSERT = 500;
 const PREVIEW_MAX_POINTS = 520;
 /** Calendar days of prices fetched to read the latest market capitalisations. */
 const MARKET_CAP_LOOKBACK_DAYS = 14;
+/**
+ * Calendar days of prices fetched before the start date. Exchanges close on different days: a
+ * constituent whose market is shut on the start date is valued at its previous close (the engine
+ * forward-fills), which needs that close. Without it the constituent would count as not listed
+ * yet and stay out of the index until the next rebalance. Ten days cover the longest ordinary
+ * closure (the engine's `ORDINARY_CLOSURE_DAYS`).
+ */
+const PRICE_LEAD_DAYS = 10;
 
 export type VersionWithConstituents = IndexVersion & { constituents: IndexConstituent[] };
 
@@ -235,7 +243,7 @@ async function runEngine(
   }
   const series = await market.getConstituentSeries(
     items.map(toSecurityRef),
-    { from: spec.startDate, to: latest },
+    { from: addDays(spec.startDate, -PRICE_LEAD_DAYS), to: latest },
     spec.currency,
   );
   // The engine quotes this label in its warnings and events; without it they would show raw ids.

@@ -828,6 +828,50 @@ describe("getIndexCsv", () => {
   });
 });
 
+describe("provenance of mixed data", () => {
+  it("labels a DTO demo as soon as any of its prices comes from the demo provider", async () => {
+    const id = ids["us-tech"];
+    const [original] = await db.select().from(indexStats).where(eq(indexStats.indexId, id));
+    // A cache row left behind by a licensed provider, read while the demo provider is active
+    // (the provider was switched and the recomputation has not happened or failed).
+    await db
+      .update(indexStats)
+      .set({ isDemo: false, dataSource: "Licensed Feed" })
+      .where(eq(indexStats.indexId, id));
+    try {
+      // Figures that come from the cache row alone keep its label.
+      const card = (await listIndexCards({ ids: [id] }, null)).items[0];
+      expect(card.provenance).toMatchObject({ isDemo: false, source: "Licensed Feed" });
+      const cached = await getIndexSeries("us-tech", null, { period: "1Y" });
+      expect(cached?.provenance.isDemo).toBe(false);
+      const values = await getIndexCsv("us-tech", null, "values");
+      expect(values?.content.trimEnd().split("\r\n")[1]).toMatch(/,Licensed Feed,no$/);
+
+      // Anything that adds prices of the current (demo) provider is demo data.
+      const detail = await getIndexDetail("us-tech", null);
+      expect(detail?.constituents[0].price).toBeGreaterThan(0);
+      expect(detail?.provenance.isDemo).toBe(true);
+      expect(detail?.badges).toContain("demo_data");
+      const withBenchmark = await getIndexSeries("us-tech", null, {
+        period: "1Y",
+        withBenchmark: true,
+      });
+      expect(withBenchmark?.benchmark).not.toBeNull();
+      expect(withBenchmark?.provenance.isDemo).toBe(true);
+      const intraday = await getIndexSeries("us-tech", null, { period: "1D" });
+      expect(intraday?.intraday).not.toBeNull();
+      expect(intraday?.provenance.isDemo).toBe(true);
+      const constituents = await getIndexCsv("us-tech", null, "constituents");
+      expect(constituents?.content.trimEnd().split("\r\n")[1]).toMatch(/,yes$/);
+    } finally {
+      await db
+        .update(indexStats)
+        .set({ isDemo: original.isDemo, dataSource: original.dataSource })
+        .where(eq(indexStats.indexId, id));
+    }
+  });
+});
+
 describe("compareIndices", () => {
   it("rebases series to a common start and measures weight overlap", async () => {
     const result = await compareIndices(["us-tech", "broad-five", "brazil-duo", "us-tech"], null, {

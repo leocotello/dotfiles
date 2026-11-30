@@ -116,4 +116,25 @@ describe("password reset", () => {
     ]);
     expect(results.filter((r) => r.ok)).toHaveLength(1);
   });
+
+  it("never issues a reset link for a seeded sample account", async () => {
+    await db.insert(users).values({
+      email: "sample@samples.indexator.example",
+      username: "sample_reset",
+      displayName: "Sample Account",
+      isSample: true,
+    });
+    const { sent, transport } = captureTransport();
+    await requestPasswordReset("sample@samples.indexator.example", { transport });
+    expect(sent).toHaveLength(0);
+    const [sample] = await db
+      .select({ id: users.id })
+      .from(users)
+      .where(eq(users.username, "sample_reset"));
+    const tokens = await db
+      .select()
+      .from(passwordResetTokens)
+      .where(eq(passwordResetTokens.userId, sample.id));
+    expect(tokens).toHaveLength(0);
+  });
 });

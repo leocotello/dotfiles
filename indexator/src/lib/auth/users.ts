@@ -9,6 +9,7 @@ import "server-only";
 import { eq, inArray } from "drizzle-orm";
 
 import { db, users, type DbExecutor, type User } from "@/lib/db";
+import { withWriteLock, writeTransaction } from "@/lib/db/write-lock";
 import type { CategorySlug } from "@/lib/domain/categories";
 import { colorFromSeed } from "@/lib/domain/colors";
 import {
@@ -25,6 +26,7 @@ import {
   newUsernameSchema,
   passwordSchema,
   USERNAME_PATTERN,
+  usernameSchema,
 } from "@/lib/domain/validators";
 
 import { burnPasswordCheck, hashPassword, needsRehash, verifyPassword } from "./password";
@@ -44,6 +46,7 @@ export function toSessionUser(user: User): SessionUser {
     avatarUrl: user.avatarUrl,
     plan: user.plan,
     isEditorial: user.isEditorial,
+    isSample: user.isSample,
     isPrivate: user.isPrivate,
     interests: user.interests,
     preferences: resolvePreferences(user.preferences),
@@ -141,17 +144,33 @@ async function isUsernameTaken(
 export type UsernameAvailability =
   { available: true; username: string } | { available: false; username: string; reason: string };
 
-/** Whether someone (optionally: other than `exceptUserId`) could claim this username. */
+const USERNAME_NOT_AVAILABLE = "This username is not available.";
+
+/**
+ * Whether someone could claim this username. The current username of `exceptUserId` always counts
+ * as available to them, even a reserved one (the seeded `demo` and `indexator` accounts).
+ */
 export async function checkUsernameAvailability(
   input: string,
   options: { exceptUserId?: string } = {},
 ): Promise<UsernameAvailability> {
-  const parsed = newUsernameSchema.safeParse(input);
+  const parsed = usernameSchema.safeParse(input);
   const username = typeof input === "string" ? input.trim().toLowerCase() : "";
   if (!parsed.success) {
     return { available: false, username, reason: parsed.error.issues[0]?.message ?? "Invalid." };
   }
-  if (await isUsernameTaken(parsed.data, db, options.exceptUserId)) {
+  const [holder] = await db
+    .select({ id: users.id })
+    .from(users)
+    .where(eq(users.username, parsed.data))
+    .limit(1);
+  if (holder && holder.id === options.exceptUserId) {
+    return { available: true, username: parsed.data };
+  }
+  if (isReservedUsername(parsed.data)) {
+    return { available: false, username: parsed.data, reason: USERNAME_NOT_AVAILABLE };
+  }
+  if (holder) {
     return { available: false, username: parsed.data, reason: "This username is already taken." };
   }
   return { available: true, username: parsed.data };
@@ -228,18 +247,20 @@ export async function createUser(
   }
 
   try {
-    const [user] = await executor
-      .insert(users)
-      .values({
-        email: email.data,
-        username,
-        displayName: displayName.data,
-        passwordHash,
-        emailVerifiedAt: input.emailVerified ? new Date() : null,
-        avatarUrl: input.avatarUrl ?? null,
-        avatarColor: colorFromSeed(username),
-      })
-      .returning();
+    const [user] = await withWriteLock(() =>
+      executor
+        .insert(users)
+        .values({
+          email: email.data,
+          username,
+          displayName: displayName.data,
+          passwordHash,
+          emailVerifiedAt: input.emailVerified ? new Date() : null,
+          avatarUrl: input.avatarUrl ?? null,
+          avatarColor: colorFromSeed(username),
+        })
+        .returning(),
+    );
     return { ok: true, user };
   } catch (error) {
     const field = uniqueViolation(error);
@@ -272,7 +293,7 @@ export async function authenticateWithPassword(
   if (!(await verifyPassword(password, user.passwordHash))) return null;
   if (needsRehash(user.passwordHash)) {
     const passwordHash = await hashPassword(password);
-    await db.update(users).set({ passwordHash }).where(eq(users.id, user.id));
+    await withWriteLock(() => db.update(users).set({ passwordHash }).where(eq(users.id, user.id)));
     return { ...user, passwordHash };
   }
   return user;
@@ -280,6 +301,15 @@ export async function authenticateWithPassword(
 
 export type ServiceResult<T extends object = object> =
   ({ ok: true } & T) | { ok: false; error: string; field?: string };
+
+/**
+ * Seeded sample accounts — the shared demo account above all, which every visitor can sign in to —
+ * keep their sign-in identity: no password can be set (it would sign every other visitor out and
+ * hand the account to one of them), the username stays (the demo sign-in looks it up) and the
+ * account cannot be deleted.
+ */
+const SAMPLE_ACCOUNT_LOCKED =
+  "This is a shared sample account, so its password, username and existence cannot be changed.";
 
 /**
  * Sets a new password. When the account already has one, `currentPassword` must match. Every
@@ -291,6 +321,7 @@ export async function changePassword(
 ): Promise<ServiceResult> {
   const user = await findUserById(userId);
   if (!user) return { ok: false, error: "Your account could not be found." };
+  if (user.isSample) return { ok: false, error: SAMPLE_ACCOUNT_LOCKED };
   if (user.passwordHash) {
     if (
       !input.currentPassword ||
@@ -304,7 +335,7 @@ export async function changePassword(
     return { ok: false, field: "newPassword", error: parsed.error.issues[0].message };
   }
   const passwordHash = await hashPassword(parsed.data);
-  await db.transaction(async (tx) => {
+  await writeTransaction(async (tx) => {
     await tx.update(users).set({ passwordHash }).where(eq(users.id, userId));
     await invalidateUserSessions(userId, { exceptSessionId: input.keepSessionId, executor: tx });
   });
@@ -313,26 +344,39 @@ export async function changePassword(
 
 /* ----------------------------------- profile ----------------------------------- */
 
-/** Updates the public profile. The username must be free (the user's own current one is fine). */
+/**
+ * Updates the public profile. A new username must be free and not reserved; keeping the current
+ * one is always fine. Sample accounts cannot be renamed.
+ */
 export async function updateProfile(
   userId: string,
   input: ProfileUpdate,
 ): Promise<ServiceResult<{ user: User }>> {
-  if (await isUsernameTaken(input.username, db, userId)) {
-    return { ok: false, field: "username", error: "This username is already taken." };
+  const current = await findUserById(userId);
+  if (!current) return { ok: false, error: "Your account could not be found." };
+  if (input.username !== current.username) {
+    if (current.isSample) return { ok: false, field: "username", error: SAMPLE_ACCOUNT_LOCKED };
+    if (isReservedUsername(input.username)) {
+      return { ok: false, field: "username", error: USERNAME_NOT_AVAILABLE };
+    }
+    if (await isUsernameTaken(input.username, db, userId)) {
+      return { ok: false, field: "username", error: "This username is already taken." };
+    }
   }
   try {
-    const [user] = await db
-      .update(users)
-      .set({
-        displayName: input.displayName,
-        username: input.username,
-        bio: input.bio,
-        avatarColor: input.avatarColor,
-        isPrivate: input.isPrivate,
-      })
-      .where(eq(users.id, userId))
-      .returning();
+    const [user] = await withWriteLock(() =>
+      db
+        .update(users)
+        .set({
+          displayName: input.displayName,
+          username: input.username,
+          bio: input.bio,
+          avatarColor: input.avatarColor,
+          isPrivate: input.isPrivate,
+        })
+        .where(eq(users.id, userId))
+        .returning(),
+    );
     if (!user) return { ok: false, error: "Your account could not be found." };
     return { ok: true, user };
   } catch (error) {
@@ -351,16 +395,18 @@ export async function updatePreferences(
   const user = await findUserById(userId);
   if (!user) return null;
   const preferences = mergePreferences(user.preferences, patch);
-  await db.update(users).set({ preferences }).where(eq(users.id, userId));
+  await withWriteLock(() => db.update(users).set({ preferences }).where(eq(users.id, userId)));
   return preferences;
 }
 
 /** Replaces the user's interests (category slugs). */
 export async function setInterests(userId: string, interests: CategorySlug[]): Promise<void> {
-  await db
-    .update(users)
-    .set({ interests: [...new Set(interests)] })
-    .where(eq(users.id, userId));
+  await withWriteLock(() =>
+    db
+      .update(users)
+      .set({ interests: [...new Set(interests)] })
+      .where(eq(users.id, userId)),
+  );
 }
 
 /** Saves the onboarding choices and marks onboarding done (skipping counts as done). */
@@ -371,10 +417,12 @@ export async function completeOnboarding(
 ): Promise<void> {
   const user = await findUserById(userId);
   if (!user) return;
-  await db
-    .update(users)
-    .set({ interests: [...new Set(interests)], onboardedAt: user.onboardedAt ?? now })
-    .where(eq(users.id, userId));
+  await withWriteLock(() =>
+    db
+      .update(users)
+      .set({ interests: [...new Set(interests)], onboardedAt: user.onboardedAt ?? now })
+      .where(eq(users.id, userId)),
+  );
 }
 
 /* ----------------------------------- delete ------------------------------------ */
@@ -391,6 +439,7 @@ export async function deleteAccount(
 ): Promise<ServiceResult> {
   const user = await findUserById(userId);
   if (!user) return { ok: false, error: "Your account could not be found." };
+  if (user.isSample) return { ok: false, error: SAMPLE_ACCOUNT_LOCKED };
   if (user.passwordHash) {
     if (!confirm.password || !(await verifyPassword(confirm.password, user.passwordHash))) {
       return { ok: false, field: "password", error: "Your password is incorrect." };
@@ -402,6 +451,6 @@ export async function deleteAccount(
       error: `Type your username (${user.username}) to confirm.`,
     };
   }
-  await db.delete(users).where(eq(users.id, userId));
+  await withWriteLock(() => db.delete(users).where(eq(users.id, userId)));
   return { ok: true };
 }

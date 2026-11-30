@@ -247,6 +247,70 @@ describe("deleteAccount", () => {
   });
 });
 
+describe("shared sample accounts and reserved usernames", () => {
+  const base = { displayName: "Demo", bio: "", avatarColor: "sand" as const, isPrivate: false };
+
+  async function makeSample(username: string) {
+    const [row] = await db
+      .insert(users)
+      .values({
+        email: `${username}@samples.test.example`,
+        username,
+        displayName: "Demo",
+        isSample: true,
+      })
+      .returning();
+    return row;
+  }
+
+  it("keeps the demo account's password, username and existence fixed", async () => {
+    const demo = await makeSample("demo");
+    const session = await createSession(demo.id);
+    expect(toSessionUser(demo).isSample).toBe(true);
+
+    expect(await changePassword(demo.id, { newPassword: "visitor password 1" })).toMatchObject({
+      ok: false,
+    });
+    expect(await deleteAccount(demo.id, { confirmation: "demo" })).toMatchObject({ ok: false });
+    expect(await updateProfile(demo.id, { ...base, username: "hijacked" })).toMatchObject({
+      ok: false,
+      field: "username",
+    });
+
+    const [row] = await db.select().from(users).where(eq(users.id, demo.id));
+    expect(row).toMatchObject({ username: "demo", passwordHash: null });
+    expect(await validateSessionToken(session.token)).not.toBeNull();
+  });
+
+  it("lets an account keep a reserved username it already has, but nobody claim one", async () => {
+    const demo = await makeSample("indexator");
+    // Saving the profile with the unchanged (reserved) username works, also for sample accounts.
+    const saved = await updateProfile(demo.id, {
+      ...base,
+      displayName: "Renamed",
+      username: "indexator",
+    });
+    expect(saved.ok && saved.user.displayName).toBe("Renamed");
+    expect(await checkUsernameAvailability("indexator", { exceptUserId: demo.id })).toMatchObject({
+      available: true,
+    });
+
+    const user = await makeUser("climber@test.example", { username: "climber" });
+    for (const reserved of ["admin", "support", "indexator"]) {
+      expect(await updateProfile(user.id, { ...base, username: reserved })).toMatchObject({
+        ok: false,
+        field: "username",
+      });
+      expect(await checkUsernameAvailability(reserved, { exceptUserId: user.id })).toMatchObject({
+        available: false,
+      });
+    }
+    expect(toSessionUser(user).isSample).toBe(false);
+    const [row] = await db.select().from(users).where(eq(users.id, user.id));
+    expect(row.username).toBe("climber");
+  });
+});
+
 describe("OAuth account linking", () => {
   const profile = (overrides: Partial<Parameters<typeof signInWithOAuthProfile>[0]> = {}) => ({
     provider: "github" as const,
