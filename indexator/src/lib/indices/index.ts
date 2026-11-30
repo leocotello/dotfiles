@@ -125,7 +125,6 @@ export {
   /** A free, valid address suggested from an index name. */
   suggestIndexSlug,
 } from "./mutations";
-export type { SlugAvailability, UpdatePublishedResult } from "./mutations";
 
 /* ------------------------------ schemas and cache tags ------------------------- */
 
@@ -190,6 +189,8 @@ export type {
   MutationResult,
   RefreshReport,
   SecurityIndexMembership,
+  SlugAvailability,
+  UpdatePublishedResult,
   UserIndicesKind,
   Viewer,
 } from "./types";

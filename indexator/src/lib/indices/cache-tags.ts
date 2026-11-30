@@ -4,7 +4,16 @@
  * (`updateTag`), so cached lists and pages never outlive a mutation.
  *
  * Only viewer-independent data may be cached at all: anything that depends on who is looking
- * (private indices, drafts, follow / save / like state) is read at request time.
+ * (private indices, drafts, follow / save / like state) is read at request time. In practice a
+ * cached function calls the reads with `viewer = null` and nothing else: the guest view contains
+ * public, published indices only, so a shared cache entry can never hold private data.
+ *
+ *   async function publicTrending() {
+ *     "use cache";
+ *     cacheLife("minutes");
+ *     cacheTag(INDICES_CACHE_TAG);
+ *     return listIndexCards({ sort: "trending" }, null);
+ *   }
  */
 
 /** Every list or ranking of public indices. */

@@ -51,6 +51,27 @@ export type MutationResult<T extends object = object> =
   | ({ ok: true } & T)
   | { ok: false; error: string; code: MutationErrorCode; fieldErrors?: FieldErrors };
 
+/** The answer of `checkSlugAvailability`. */
+export interface SlugAvailability {
+  /** The normalised slug that was checked. */
+  slug: string;
+  available: boolean;
+  /** Why it cannot be used, for the form field. */
+  reason?: string;
+}
+
+/** What `updatePublishedIndex` reports back. */
+export interface UpdatePublishedResult {
+  id: string;
+  slug: string;
+  /** `true` when the edit changed the composition or methodology. */
+  compositionChanged: boolean;
+  /** The version that now holds the composition. */
+  version: number;
+  /** The date the composition applies from; values before it are untouched. */
+  effectiveFrom: ISODate;
+}
+
 /* ------------------------------------ cards ----------------------------------- */
 
 export interface IndexCreator {

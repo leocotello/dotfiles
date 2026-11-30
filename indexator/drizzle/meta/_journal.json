@@ -15,6 +15,13 @@
       "when": 1795981683546,
       "tag": "0001_index_stats_audit",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795999633527,
+      "tag": "0002_social_notification_dedupe",
+      "breakpoints": true
     }
   ]
 }

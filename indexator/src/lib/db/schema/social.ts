@@ -14,6 +14,7 @@ import {
   primaryKey,
   sqliteTable,
   text,
+  uniqueIndex,
   type AnySQLiteColumn,
 } from "drizzle-orm/sqlite-core";
 
@@ -198,6 +199,12 @@ export const notifications = sqliteTable(
     indexId: text("index_id").references(() => indices.id, { onDelete: "cascade" }),
     commentId: text("comment_id").references(() => comments.id, { onDelete: "cascade" }),
     data: json("data").$type<NotificationData>(),
+    /**
+     * Identifies the event a notification is about (e.g. `index_liked:<actor>:<index>`), so
+     * repeating it — like, unlike, like again — never creates a second notification. Unique per
+     * recipient; `null` means "never de-duplicated".
+     */
+    dedupeKey: text("dedupe_key"),
     readAt: timestamp("read_at"),
     createdAt: createdAt(),
   },
@@ -207,6 +214,7 @@ export const notifications = sqliteTable(
     index("notifications_actor_idx").on(table.actorId),
     index("notifications_index_idx").on(table.indexId),
     index("notifications_comment_idx").on(table.commentId),
+    uniqueIndex("notifications_dedupe_unique").on(table.userId, table.dedupeKey),
   ],
 );
 

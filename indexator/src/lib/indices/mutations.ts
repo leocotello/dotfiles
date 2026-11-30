@@ -21,11 +21,13 @@ import {
   type Index,
   type NewIndex,
   type NewIndexConstituent,
+  type Transaction,
 } from "@/lib/db";
 import { BASE_INDEX_VALUE } from "@/lib/domain/methodology";
 import { LIMITS } from "@/lib/domain/validators";
 import { equalWeights, normalizeWeights, type ISODate, type WeightMap } from "@/lib/engine";
 import { getMarketData, getSecuritiesByIds, type SecurityListItem } from "@/lib/market";
+import { onIndexForked, onIndexPublished } from "@/lib/social/hooks";
 import { nextBusinessDay } from "@/lib/utils/dates";
 import { newId } from "@/lib/utils/ids";
 import { checkSlug, suggestSlug, withSlugSuffix } from "@/lib/utils/slug";
@@ -57,7 +59,7 @@ import {
   type IndexUpdate,
 } from "./schemas";
 import { requestTime } from "./request-time";
-import type { FieldErrors, MutationResult } from "./types";
+import type { FieldErrors, MutationResult, SlugAvailability, UpdatePublishedResult } from "./types";
 import {
   isForeignKeyViolation,
   isUniqueViolation,
@@ -192,14 +194,6 @@ async function availableSlug(name: string): Promise<string> {
   return withSlugSuffix(base, randomSlugSuffix());
 }
 
-export interface SlugAvailability {
-  /** The normalised slug that was checked. */
-  slug: string;
-  available: boolean;
-  /** Why it cannot be used, for the form field. */
-  reason?: string;
-}
-
 /**
  * Whether `/i/<slug>` can be claimed: valid format, not reserved, not used by another index.
  * Pass `indexId` when checking for an existing index, so its own address counts as available.
@@ -244,6 +238,8 @@ interface NewIndexPlan {
   index: Omit<NewIndex, "id" | "slug" | "currentVersionId">;
   version: { effectiveFrom: ISODate } & Pick<IndexDraft, "weightingMethod" | "rebalanceFrequency">;
   rows: ConstituentRow[];
+  /** Runs inside the inserting transaction (notifications of the same event). */
+  afterInsert?: (tx: Transaction, id: string) => Promise<void>;
 }
 
 /** Inserts an index with its first version, retrying with another address when the slug is taken. */
@@ -267,6 +263,7 @@ async function insertIndex(plan: NewIndexPlan): Promise<{ id: string; slug: stri
             .values(plan.rows.map((row) => ({ ...row, versionId })));
         }
         await tx.update(indices).set({ currentVersionId: versionId }).where(eq(indices.id, id));
+        await plan.afterInsert?.(tx, id);
       });
       return { id, slug };
     } catch (error) {
@@ -477,6 +474,7 @@ export async function publishIndex(
         .update(indices)
         .set({ status: "published", visibility, slug, publishedAt: now })
         .where(eq(indices.id, id));
+      await onIndexPublished(tx, { indexId: id, ownerId: userId, visibility });
       return "published";
     });
   } catch (error) {
@@ -514,17 +512,6 @@ function compositionChanged(
       Math.abs(before.targetWeight - row.targetWeight) > WEIGHT_EPSILON
     );
   });
-}
-
-export interface UpdatePublishedResult {
-  id: string;
-  slug: string;
-  /** `true` when the edit changed the composition or methodology. */
-  compositionChanged: boolean;
-  /** The version that now holds the composition. */
-  version: number;
-  /** The date the composition applies from; values before it are untouched. */
-  effectiveFrom: ISODate;
 }
 
 /**
@@ -674,12 +661,14 @@ export async function setVisibility(
   if (existing.status !== "published") {
     return conflict("A draft is only visible to you. Publish it to choose who can see it.");
   }
-  await writeBatch([
-    db
+  await writeTransaction(async (tx) => {
+    await tx
       .update(indices)
       .set({ visibility })
-      .where(and(eq(indices.id, id), eq(indices.ownerId, userId))),
-  ]);
+      .where(and(eq(indices.id, id), eq(indices.ownerId, userId)));
+    // Going public is when the creator's followers first get to see it (notified once per index).
+    await onIndexPublished(tx, { indexId: id, ownerId: userId, visibility });
+  });
   return { ok: true, id, slug: existing.slug, visibility };
 }
 
@@ -766,6 +755,8 @@ export async function duplicateIndex(
         rebalanceFrequency: version?.rebalanceFrequency ?? "quarterly",
       },
       rows,
+      afterInsert: (tx, forkId) =>
+        onIndexForked(tx, { sourceId: source.id, forkId, actorId: userId }),
     });
     return { ok: true, ...created, sourceId: source.id };
   } catch (error) {

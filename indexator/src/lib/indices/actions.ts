@@ -24,8 +24,6 @@ import {
   saveDraft,
   setVisibility,
   updatePublishedIndex,
-  type SlugAvailability,
-  type UpdatePublishedResult,
 } from "./mutations";
 import type {
   IndexDraftInput,
@@ -34,7 +32,12 @@ import type {
   PublishIndexInput,
   SetVisibilityInput,
 } from "./schemas";
-import type { IndexPreview, MutationResult } from "./types";
+import type {
+  IndexPreview,
+  MutationResult,
+  SlugAvailability,
+  UpdatePublishedResult,
+} from "./types";
 
 type Failure = Extract<MutationResult, { ok: false }>;
 
