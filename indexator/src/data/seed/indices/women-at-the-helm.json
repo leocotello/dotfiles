@@ -2,7 +2,7 @@
   "slug": "women-at-the-helm",
   "name": "Women at the Helm Index",
   "tagline": "Large listed companies around the world whose chief executive is a woman. A leadership screen, not a performance call.",
-  "thesis": "Women lead only a small minority of the world's large listed companies. This index gathers some of the biggest companies that have a woman as chief executive so that they can be followed as one group across countries and sectors. It tracks a leadership characteristic and nothing else: it makes no claim that these companies will perform better or worse than any others, and it is not a judgement on any individual.\n\nA company qualifies when the person holding the top executive role (chief executive officer, or the local equivalent such as managing director or group president) is a woman on the as-of date, and its ordinary shares have their primary listing on a supported exchange. Every entry is meant to carry a cited source that names the chief executive and the year she took office. The current list spans North America, Europe, Asia-Pacific and Latin America and covers all eleven sectors. Constituents are equally weighted and the list is reviewed twice a year. Entries whose source has not yet been attached are provisional (see the eligibility note).\n\nDeliberately excluded: companies where a woman is chair or executive chair but someone else is chief executive, interim or acting chief executives, shared co-chief-executive roles, and women who run a division or subsidiary of a larger listed group. Membership follows the role, not the person. When a chief executive leaves and her successor is not a woman, the company leaves the index at the next review; a company joins once a woman is confirmed in the permanent role.",
+  "thesis": "Women lead only a small minority of the world's large listed companies. This index gathers large listed companies whose chief executive is a woman so that they can be followed as one group across countries and sectors. It tracks a factual leadership characteristic and nothing else: it makes no claim that these companies will perform better or worse than any others, and it is not a judgement on any individual.\n\nThe rule: a company qualifies when the person holding the top executive role (chief executive officer, or the local equivalent such as managing director) is a woman on the as-of date, and its ordinary shares have their primary listing on a supported exchange. Every entry cites a company page, filing, press release or major news outlet naming the chief executive and the year she took office, checked on 2026-11-30. The current 17 constituents span North America, Europe, Asia and Latin America and cover all eleven sectors. They are equally weighted and the list is reviewed twice a year.\n\nDeliberately excluded: companies where a woman is chair or executive chair but someone else is chief executive, interim or acting chief executives, shared co-chief-executive roles, and women who run a division or subsidiary of a larger listed group. Membership follows the role, not the person, so it changes when leadership changes: when a chief executive leaves and her successor is not a woman, the company leaves the index at the next review; a company joins once a woman is confirmed in the permanent role.",
   "category": "leadership-founders",
   "tags": [
     "women-ceos",
@@ -23,8 +23,8 @@
   "eligibility": {
     "criteria": "Common stock of a company whose sole chief executive officer (or local equivalent top executive, such as managing director or group president) is a woman on the as-of date, with its primary listing on a supported exchange. Interim or acting chief executives, co-chief executives and executive chairs do not qualify. Each constituent must cite a company leadership page, filing or press release, or a major news outlet (Reuters, Bloomberg, FT, WSJ, AP), naming the chief executive and the year she took office.",
     "evidenceRequired": true,
-    "asOf": "2025-12-31",
-    "caveat": "Provisional list. It was assembled on 2026-11-29 without access to live sources, so no entry carries a citation yet and none was re-checked on that date. It reflects the chief executives in office at the end of 2025 to the best of the editors' knowledge; appointments, retirements and resignations since then are not captured. Chief executives change often, so each entry must be confirmed against a company or major-news source before it is relied on. Backtested history applies the current list to past dates, although several of these chief executives took office after the 2021 start date, so it does not show how the rule would have selected companies over time."
+    "asOf": "2026-11-30",
+    "caveat": "All 17 entries were checked against the cited sources on 2026-11-30. Chief executives change often; an announced succession is noted in the entry's evidence, and a company is removed once a successor who does not meet the rule takes office. Backtested history applies the current list to past dates, although several of these chief executives took office after the 2021 start date, so it does not show how the rule would have selected companies over time."
   },
   "constituents": [
     {
@@ -32,7 +32,12 @@
       "mic": "XNYS",
       "weight": null,
       "rationale": "Designs, builds and sells cars, trucks and SUVs under the Chevrolet, GMC, Buick and Cadillac brands, with its own financing arm.",
-      "evidence": null,
+      "evidence": {
+        "claim": "CEO: Mary Barra (CEO since 2014). Still chair and CEO on 2026-11-30; November 2026 reports citing the WSJ say GM has started a successor search, but no departure or successor has been announced.",
+        "sourceUrl": "https://fortune.com/ranking/most-powerful-women/2026/mary-barra/",
+        "sourceTitle": "Mary Barra - Fortune Most Powerful Women 2026",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "GM",
         "mic": "XNYS",
@@ -59,7 +64,12 @@
       "mic": "XNYS",
       "weight": null,
       "rationale": "Global bank serving companies, governments and consumers through treasury services, markets, investment banking, wealth management and US cards.",
-      "evidence": null,
+      "evidence": {
+        "claim": "CEO: Jane Fraser (CEO since 2021)",
+        "sourceUrl": "https://fortune.com/2026/10/14/citi-ceo-jane-fraser-on-the-next-phase-of-her-turnaround-to-be-the-best-citi-has-to-beat-the-best/",
+        "sourceTitle": "Citi CEO Jane Fraser on the next phase of her turnaround (Fortune, 14 October 2026)",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "C",
         "mic": "XNYS",
@@ -84,7 +94,12 @@
       "mic": "XNAS",
       "weight": null,
       "rationale": "Designs processors, graphics chips and AI accelerators for PCs, data centers and game consoles.",
-      "evidence": null,
+      "evidence": {
+        "claim": "CEO: Lisa Su (CEO since 2014)",
+        "sourceUrl": "https://ir.amd.com/board-member/lisa-su",
+        "sourceTitle": "Dr. Lisa T. Su - AMD Investor Relations",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "AMD",
         "mic": "XNAS",
@@ -110,7 +125,12 @@
       "mic": "XNYS",
       "weight": null,
       "rationale": "Provides consulting, technology and outsourcing services to large organizations worldwide.",
-      "evidence": null,
+      "evidence": {
+        "claim": "CEO: Julie Sweet (CEO since 2019)",
+        "sourceUrl": "https://newsroom.accenture.com/news/2026/accenture-appoints-emma-chalwin-as-chief-marketing-officer",
+        "sourceTitle": "Accenture appoints Emma Chalwin as Chief Marketing Officer (Accenture newsroom, 8 September 2026)",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "ACN",
         "mic": "XNYS",
@@ -135,7 +155,12 @@
       "mic": "XNYS",
       "weight": null,
       "rationale": "Sells networking switches, routers and software used in cloud and AI data centers.",
-      "evidence": null,
+      "evidence": {
+        "claim": "CEO: Jayshree Ullal (CEO since 2008)",
+        "sourceUrl": "https://www.arista.com/en/company/management-team",
+        "sourceTitle": "Arista Networks - Management Team",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "ANET",
         "mic": "XNYS",
@@ -159,7 +184,12 @@
       "mic": "XNYS",
       "weight": null,
       "rationale": "US health insurer serving commercial, Medicare and Medicaid members, mainly under Anthem Blue Cross Blue Shield brands.",
-      "evidence": null,
+      "evidence": {
+        "claim": "CEO: Gail Boudreaux (CEO since 2017)",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000031/elv-20260326.htm",
+        "sourceTitle": "Elevance Health, Inc. - Form DEF 14A proxy statement (2026)",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "ELV",
         "mic": "XNYS",
@@ -186,7 +216,12 @@
       "mic": "XNAS",
       "weight": null,
       "rationale": "Develops medicines for cystic fibrosis and other serious diseases, including a gene-editing therapy for sickle cell disease.",
-      "evidence": null,
+      "evidence": {
+        "claim": "CEO: Reshma Kewalramani (CEO since 2020)",
+        "sourceUrl": "https://vrtx.com/leadership/reshma-kewalramani-md",
+        "sourceTitle": "Reshma Kewalramani, M.D. - Chief Executive Officer and President, Vertex leadership",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "VRTX",
         "mic": "XNAS",
@@ -210,7 +245,12 @@
       "mic": "XNYS",
       "weight": null,
       "rationale": "Defense contractor building military aircraft, space systems, missiles and mission electronics.",
-      "evidence": null,
+      "evidence": {
+        "claim": "CEO: Kathy Warden (CEO since 2019)",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1133421/000113342126000007/noc-20260401.htm",
+        "sourceTitle": "Northrop Grumman Corp - Form DEF 14A proxy statement (2026)",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "NOC",
         "mic": "XNYS",
@@ -231,35 +271,16 @@
       }
     },
     {
-      "ticker": "UPS",
-      "mic": "XNYS",
-      "weight": null,
-      "rationale": "Delivers packages worldwide and provides freight and supply-chain services.",
-      "evidence": null,
-      "security": {
-        "ticker": "UPS",
-        "mic": "XNYS",
-        "name": "United Parcel Service, Inc.",
-        "sector": "Industrials",
-        "industry": "Air Freight & Logistics",
-        "country": "US",
-        "currency": "USD",
-        "sizeTier": "large",
-        "description": "Delivers packages worldwide and provides supply chain, freight forwarding and logistics services.",
-        "foundedYear": 1907,
-        "listedSince": null,
-        "aliases": [
-          "UPS"
-        ],
-        "confidence": "high"
-      }
-    },
-    {
       "ticker": "PGR",
       "mic": "XNYS",
       "weight": null,
       "rationale": "Sells personal and commercial auto insurance and other property-casualty coverage in the United States.",
-      "evidence": null,
+      "evidence": {
+        "claim": "CEO: Tricia Griffith (CEO since 2016)",
+        "sourceUrl": "https://www.progressive.com/progressive-insurance/leadership/",
+        "sourceTitle": "Progressive - Leadership",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "PGR",
         "mic": "XNYS",
@@ -284,7 +305,12 @@
       "mic": "XNYS",
       "weight": null,
       "rationale": "Mines copper, gold and molybdenum in the Americas and Indonesia.",
-      "evidence": null,
+      "evidence": {
+        "claim": "CEO: Kathleen Quirk (CEO since 2024)",
+        "sourceUrl": "https://fcx.com/about/officers",
+        "sourceTitle": "Freeport-McMoRan - Officers",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "FCX",
         "mic": "XNYS",
@@ -309,7 +335,12 @@
       "mic": "XNYS",
       "weight": null,
       "rationale": "Real estate investment trust that owns senior housing communities, medical office buildings and research properties.",
-      "evidence": null,
+      "evidence": {
+        "claim": "CEO: Debra Cafaro (CEO since 1999)",
+        "sourceUrl": "https://www.businesswire.com/news/home/20260603284026/en",
+        "sourceTitle": "Ventas Chairman and CEO Debra A. Cafaro to Receive Cyrus McCormick Making History Award (Business Wire, June 2026)",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "VTR",
         "mic": "XNYS",
@@ -329,63 +360,16 @@
       }
     },
     {
-      "ticker": "MQG",
-      "mic": "XASX",
-      "weight": null,
-      "rationale": "Australian financial group active in asset management, banking, commodities and infrastructure investment.",
-      "evidence": null,
-      "security": {
-        "ticker": "MQG",
-        "mic": "XASX",
-        "name": "Macquarie Group Limited",
-        "sector": "Financials",
-        "industry": "Investment Banking & Asset Management",
-        "country": "AU",
-        "currency": "AUD",
-        "sizeTier": "large",
-        "description": "Australian financial group spanning asset management, banking, commodities trading and infrastructure investment.",
-        "foundedYear": 1969,
-        "listedSince": null,
-        "aliases": [
-          "Macquarie",
-          "Macquarie Bank",
-          "MQBKY"
-        ],
-        "confidence": "check"
-      }
-    },
-    {
-      "ticker": "AV",
-      "mic": "XLON",
-      "weight": null,
-      "rationale": "UK insurer providing general, life and health insurance, pensions and investments in the UK, Ireland and Canada.",
-      "evidence": null,
-      "security": {
-        "ticker": "AV",
-        "mic": "XLON",
-        "name": "Aviva plc",
-        "sector": "Financials",
-        "industry": "Insurance",
-        "country": "GB",
-        "currency": "GBP",
-        "sizeTier": "large",
-        "description": "UK insurer providing general, life and health insurance, pensions and investments in the UK, Ireland and Canada.",
-        "foundedYear": 2000,
-        "listedSince": null,
-        "aliases": [
-          "Aviva",
-          "AV.",
-          "Norwich Union"
-        ],
-        "confidence": "check"
-      }
-    },
-    {
       "ticker": "VOD",
       "mic": "XLON",
       "weight": null,
       "rationale": "Provides mobile and fixed-line telecom services in Europe and Africa.",
-      "evidence": null,
+      "evidence": {
+        "claim": "CEO: Margherita Della Valle (CEO since 2023)",
+        "sourceUrl": "https://www.vodafone.com/our-company/leadership/executive-committees/margherita-della-valle",
+        "sourceTitle": "Margherita Della Valle - Vodafone leadership",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "VOD",
         "mic": "XLON",
@@ -410,7 +394,12 @@
       "mic": "XPAR",
       "weight": null,
       "rationale": "French utility that generates power, including renewables, and operates gas networks and energy services.",
-      "evidence": null,
+      "evidence": {
+        "claim": "CEO: Catherine MacGregor (CEO since 2021)",
+        "sourceUrl": "https://newsroom.engie.com/experts/catherine-macgregor.html",
+        "sourceTitle": "Catherine MacGregor - ENGIE newsroom",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "ENGI",
         "mic": "XPAR",
@@ -431,62 +420,16 @@
       }
     },
     {
-      "ticker": "ORA",
-      "mic": "XPAR",
-      "weight": null,
-      "rationale": "French telecom operator providing mobile, broadband and business services in Europe, Africa and the Middle East.",
-      "evidence": null,
-      "security": {
-        "ticker": "ORA",
-        "mic": "XPAR",
-        "name": "Orange S.A.",
-        "sector": "Communication & Media",
-        "industry": "Telecommunications",
-        "country": "FR",
-        "currency": "EUR",
-        "sizeTier": "large",
-        "description": "French telecom operator providing mobile, broadband and business services in Europe, Africa and the Middle East.",
-        "foundedYear": 1988,
-        "listedSince": null,
-        "aliases": [
-          "Orange",
-          "France Telecom"
-        ],
-        "confidence": "check"
-      }
-    },
-    {
-      "ticker": "D05",
-      "mic": "XSES",
-      "weight": null,
-      "rationale": "Singapore-based bank offering consumer, corporate and wealth banking across Asia.",
-      "evidence": null,
-      "security": {
-        "ticker": "D05",
-        "mic": "XSES",
-        "name": "DBS Group Holdings Ltd",
-        "sector": "Financials",
-        "industry": "Banks",
-        "country": "SG",
-        "currency": "SGD",
-        "sizeTier": "large",
-        "description": "Singapore-based bank offering consumer, corporate and wealth banking across Asia.",
-        "foundedYear": 1968,
-        "listedSince": null,
-        "aliases": [
-          "DBS",
-          "DBS Bank",
-          "DBSDY"
-        ],
-        "confidence": "check"
-      }
-    },
-    {
       "ticker": "388",
       "mic": "XHKG",
       "weight": null,
       "rationale": "Operates Hong Kong's stock and derivatives markets and their clearing houses, and owns the London Metal Exchange.",
-      "evidence": null,
+      "evidence": {
+        "claim": "CEO: Bonnie Chan (CEO since 2024). Board approved a second three-year term from 1 March 2027.",
+        "sourceUrl": "https://www.scmp.com/business/markets/article/3364333/hong-kong-exchange-extends-ceo-bonnie-chans-term-3-more-years",
+        "sourceTitle": "Hong Kong exchange extends CEO Bonnie Chan's term 3 more years (South China Morning Post)",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "388",
         "mic": "XHKG",
@@ -512,7 +455,12 @@
       "mic": "XKRX",
       "weight": null,
       "rationale": "Runs South Korea's largest search portal along with e-commerce, payments, webtoon and cloud services.",
-      "evidence": null,
+      "evidence": {
+        "claim": "CEO: Choi Soo-yeon (CEO since 2022)",
+        "sourceUrl": "https://fortune.com/ranking/most-powerful-women/2026/choi-soo-yeon/",
+        "sourceTitle": "Choi Soo-yeon - Fortune Most Powerful Women 2026",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "035420",
         "mic": "XKRX",
@@ -537,7 +485,12 @@
       "mic": "XNSE",
       "weight": null,
       "rationale": "Sells soaps, detergents, skin care, tea and packaged foods in India.",
-      "evidence": null,
+      "evidence": {
+        "claim": "CEO: Priya Nair (CEO since 2025)",
+        "sourceUrl": "https://www.hul.co.in/our-company/our-leadership/priya-nair/",
+        "sourceTitle": "Priya Nair - Hindustan Unilever leadership",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "HINDUNILVR",
         "mic": "XNSE",
@@ -562,7 +515,12 @@
       "mic": "BVMF",
       "weight": null,
       "rationale": "Brazil's state-controlled oil company, producing oil and gas mainly from offshore fields and refining fuels.",
-      "evidence": null,
+      "evidence": {
+        "claim": "CEO: Magda Chambriard (CEO since 2024)",
+        "sourceUrl": "https://fortune.com/ranking/most-powerful-women/2026/magda-chambriard/",
+        "sourceTitle": "Magda Chambriard - Fortune Most Powerful Women 2026",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "PETR3",
         "mic": "BVMF",

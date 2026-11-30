@@ -2,7 +2,7 @@
   "slug": "next-generation",
   "name": "The Next Generation Index",
   "tagline": "Listed companies with at least one founder who was under 25 on the day the company was founded.",
-  "thesis": "Some of the world's best-known companies were started by people barely out of their teens, often in a dormitory, a spare room or a first small shop. This index groups listed companies that share that origin so they can be followed side by side. It records a historical fact about how each company began. It does not describe who runs or owns the company today, and it says nothing about how its shares will perform.\n\nThe rule: at least one recognised founder was under 25 years old on the date the company was founded. Age is worked out from the founder's date of birth and the founding date the company itself uses, and every entry is meant to cite a source for both. The company must still be publicly listed. The 18 constituents run from Kroger (1883), UPS (1907) and Disney (1923) through Microsoft, Apple and Dell to recent listings such as Reddit, Figma and Klarna. They are equally weighted and the list is reviewed once a year. Entries whose source has not yet been attached are provisional (see the eligibility note).\n\nDeliberately excluded: companies whose founders had already turned 25 by the founding date, even narrowly. That is why Alphabet is absent: Larry Page and Sergey Brin were both 25 when Google was incorporated in September 1998. Also excluded are companies where the founder's birth date or the founding date is unclear or disputed, businesses that a young person later took over rather than founded, and companies that are private or have been acquired.",
+  "thesis": "Some of the world's best-known companies were started by people barely out of their teens, often in a dormitory, a spare room or a first small shop. This index groups listed companies that share that origin so they can be followed side by side. It records a historical, factual characteristic of how each company began. It does not describe who runs or owns the company today, and it makes no claim about how its shares will perform.\n\nThe rule: at least one generally recognised founder was strictly under 25 years old on the day the company was founded. Age is worked out from the founder's date of birth and the founding date the company itself uses, and every entry cites a source for both, checked on 2026-11-30. The company must still be publicly listed. The 12 constituents run from Kroger (1883), UPS (1907) and Disney (1923) through Microsoft, Apple and Dell to recent listings such as Figma and Klarna. They are equally weighted and the list is reviewed once a year.\n\nDeliberately excluded: companies whose founders had already turned 25 by the founding date, even narrowly. That is why Alphabet is absent: Larry Page and Sergey Brin were both 25 when Google was incorporated in September 1998. Also excluded are companies where the founder's birth date or the founding date is unclear or disputed, businesses that a young person later took over rather than founded, and companies that are private or have been acquired.",
   "category": "leadership-founders",
   "tags": [
     "founders",
@@ -21,10 +21,10 @@
   "benchmark": "sp500",
   "startDate": "2021-01-04",
   "eligibility": {
-    "criteria": "Common stock of a currently listed company, with its primary listing on a supported exchange, that has at least one recognised founder who was under 25 years old on the date the company was founded. Age is computed from the founder's date of birth and the founding date the company itself uses in its filings or official history; where only the founding year is known, the founder must have been under 25 on every day of that year. A company is excluded if every founder was 25 or older, or if either date is unclear or disputed. Each constituent must cite a company history page, regulatory filing, encyclopaedia entry or major-outlet profile that supports both dates.",
+    "criteria": "Common stock of a currently listed company, with its primary listing on a supported exchange, that has at least one generally recognised founder who was strictly under 25 years old on the date the company was founded. Age is computed from the founder's date of birth and the founding date the company itself uses in its filings or official history; where only the founding year is known, the founder must have been under 25 on every day of that year. A company is excluded if every founder was 25 or older, or if either date is unclear or disputed. Each constituent must cite a company history page, regulatory filing, encyclopaedia entry or major-outlet profile that supports both dates.",
     "evidenceRequired": true,
-    "asOf": "2025-12-31",
-    "caveat": "Provisional list. It was assembled on 2026-11-29 without access to live sources, so no entry carries a citation yet and listings were not re-checked on that date; it reflects widely documented founding histories and listings as known at the end of 2025. A founding date can be defined in more than one way (first product launch, incorporation, a predecessor business); the company's own stated date is used. The rule describes founders at the start, many of whom no longer run or own the company. Reddit (2024), Figma (2025) and Klarna (2025) listed after the index start date, so earlier backtest periods contain fewer constituents."
+    "asOf": "2026-11-30",
+    "caveat": "All 12 entries were checked against the cited sources on 2026-11-30. A founding date can be defined in more than one way (first product launch, incorporation, a predecessor business); the company's own stated date is used, and where sources differ the entry notes it. The rule describes founders at the start, many of whom no longer run or own the company. Figma (2025) and Klarna (2025) listed after the index start date, so earlier backtest periods contain fewer constituents."
   },
   "constituents": [
     {
@@ -32,7 +32,12 @@
       "mic": "XNAS",
       "weight": null,
       "rationale": "Develops Windows, Office and the Azure cloud platform; Bill Gates and Paul Allen founded it in April 1975.",
-      "evidence": null,
+      "evidence": {
+        "claim": "Co-founder Bill Gates (born October 1955) was 19 when the company was founded in April 1975",
+        "sourceUrl": "https://www.britannica.com/money/Bill-Gates",
+        "sourceTitle": "Bill Gates - Britannica Money",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "MSFT",
         "mic": "XNAS",
@@ -60,7 +65,12 @@
       "mic": "XNAS",
       "weight": null,
       "rationale": "Designs the iPhone, Mac and iPad and sells related services; Steve Jobs, Steve Wozniak and Ronald Wayne founded it in April 1976.",
-      "evidence": null,
+      "evidence": {
+        "claim": "Co-founder Steve Jobs (born February 1955) was 21 when the company was founded in April 1976",
+        "sourceUrl": "https://www.computinghistory.org.uk/det/6140/Steve-Jobs-co-founder-of-Apple-is-born/",
+        "sourceTitle": "Steve Jobs, co-founder of Apple, is born - Centre for Computing History",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "AAPL",
         "mic": "XNAS",
@@ -85,7 +95,12 @@
       "mic": "XNAS",
       "weight": null,
       "rationale": "Runs Facebook, Instagram and WhatsApp; it grew out of a website Mark Zuckerberg launched from a Harvard dormitory in February 2004.",
-      "evidence": null,
+      "evidence": {
+        "claim": "Co-founder Mark Zuckerberg (born May 1984) was 19 when the company was founded in February 2004",
+        "sourceUrl": "https://www.britannica.com/facts/Mark-Zuckerberg",
+        "sourceTitle": "Mark Zuckerberg facts - Britannica",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "META",
         "mic": "XNAS",
@@ -112,7 +127,12 @@
       "mic": "XNYS",
       "weight": null,
       "rationale": "Sells PCs, servers and storage; Michael Dell started the business in 1984 from his room at the University of Texas at Austin.",
-      "evidence": null,
+      "evidence": {
+        "claim": "Founder Michael Dell (born February 1965) was 18 or 19 when the company was founded in 1984 (registered as PC's Limited in January 1984; Dell's own history says he founded it at 19)",
+        "sourceUrl": "https://www.dell.com/Learn/gt/en/gtcorp1/birth-of-company",
+        "sourceTitle": "Birth of a company - Dell",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "DELL",
         "mic": "XNYS",
@@ -134,35 +154,16 @@
       }
     },
     {
-      "ticker": "PLTR",
-      "mic": "XNAS",
-      "weight": null,
-      "rationale": "Builds data analytics and AI software for governments and companies; its 2003 founding team included Joe Lonsdale and Stephen Cohen alongside Peter Thiel and Alex Karp.",
-      "evidence": null,
-      "security": {
-        "ticker": "PLTR",
-        "mic": "XNAS",
-        "name": "Palantir Technologies Inc.",
-        "sector": "Technology",
-        "industry": "Enterprise Software",
-        "country": "US",
-        "currency": "USD",
-        "sizeTier": "mega",
-        "description": "Builds data analytics and AI software platforms (Gotham, Foundry, AIP) for governments and enterprises.",
-        "foundedYear": 2003,
-        "listedSince": "2020-09-30",
-        "aliases": [
-          "Palantir"
-        ],
-        "confidence": "high"
-      }
-    },
-    {
       "ticker": "SNAP",
       "mic": "XNYS",
       "weight": null,
       "rationale": "Operates the Snapchat camera and messaging app, which Evan Spiegel and Bobby Murphy built in 2011 while at Stanford University.",
-      "evidence": null,
+      "evidence": {
+        "claim": "Co-founder Evan Spiegel (born June 1990) was 21 when the company was founded in July 2011 (launched as Picaboo, renamed Snapchat that September)",
+        "sourceUrl": "https://www.biography.com/business-leaders/evan-spiegel",
+        "sourceTitle": "Evan Spiegel - Biography.com",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "SNAP",
         "mic": "XNYS",
@@ -186,7 +187,12 @@
       "mic": "XNYS",
       "weight": null,
       "rationale": "Runs an audio streaming service for music, podcasts and audiobooks, founded in Stockholm in 2006 by Daniel Ek and Martin Lorentzon.",
-      "evidence": null,
+      "evidence": {
+        "claim": "Co-founder Daniel Ek (born February 1983) was 23 when the company was founded in April 2006",
+        "sourceUrl": "https://www.wikipedia.com/wiki/Daniel_Ek",
+        "sourceTitle": "Daniel Ek - Wikipedia",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "SPOT",
         "mic": "XNYS",
@@ -206,112 +212,16 @@
       }
     },
     {
-      "ticker": "RDDT",
-      "mic": "XNYS",
-      "weight": null,
-      "rationale": "Operates a network of online discussion communities, started in 2005 by Steve Huffman and Alexis Ohanian after they left the University of Virginia.",
-      "evidence": null,
-      "security": {
-        "ticker": "RDDT",
-        "mic": "XNYS",
-        "name": "Reddit, Inc.",
-        "sector": "Communication & Media",
-        "industry": "Interactive Media",
-        "country": "US",
-        "currency": "USD",
-        "sizeTier": "large",
-        "description": "Operates an online network of user-moderated communities, earning revenue from advertising and data licensing.",
-        "foundedYear": 2005,
-        "listedSince": "2024-03-21",
-        "aliases": [
-          "Reddit"
-        ],
-        "confidence": "high"
-      }
-    },
-    {
-      "ticker": "DASH",
-      "mic": "XNAS",
-      "weight": null,
-      "rationale": "Runs restaurant and grocery delivery marketplaces; Tony Xu, Stanley Tang, Andy Fang and Evan Moore started it at Stanford University in 2013.",
-      "evidence": null,
-      "security": {
-        "ticker": "DASH",
-        "mic": "XNAS",
-        "name": "DoorDash, Inc.",
-        "sector": "Consumer Discretionary",
-        "industry": "Food Delivery",
-        "country": "US",
-        "currency": "USD",
-        "sizeTier": "large",
-        "description": "Operates local commerce platforms for restaurant and grocery delivery, including DoorDash, Wolt and Deliveroo.",
-        "foundedYear": 2013,
-        "listedSince": "2020-12-09",
-        "aliases": [
-          "DoorDash",
-          "Wolt",
-          "Deliveroo"
-        ],
-        "confidence": "high"
-      }
-    },
-    {
-      "ticker": "DBX",
-      "mic": "XNAS",
-      "weight": null,
-      "rationale": "Provides cloud file storage and sharing tools, founded in 2007 by Drew Houston and Arash Ferdowsi, who met at MIT.",
-      "evidence": null,
-      "security": {
-        "ticker": "DBX",
-        "mic": "XNAS",
-        "name": "Dropbox, Inc.",
-        "sector": "Technology",
-        "industry": "Cloud Storage & Collaboration",
-        "country": "US",
-        "currency": "USD",
-        "sizeTier": "mid",
-        "description": "Provides cloud file storage, sync and document-sharing tools for individuals and teams.",
-        "foundedYear": 2007,
-        "listedSince": "2018-03-23",
-        "aliases": [
-          "Dropbox"
-        ],
-        "confidence": "check"
-      }
-    },
-    {
-      "ticker": "TEAM",
-      "mic": "XNAS",
-      "weight": null,
-      "rationale": "Makes Jira, Confluence and other team software; Mike Cannon-Brookes and Scott Farquhar founded it in Sydney in 2002.",
-      "evidence": null,
-      "security": {
-        "ticker": "TEAM",
-        "mic": "XNAS",
-        "name": "Atlassian Corporation",
-        "sector": "Technology",
-        "industry": "Enterprise Software",
-        "country": "AU",
-        "currency": "USD",
-        "sizeTier": "large",
-        "description": "Makes team collaboration and software development tools including Jira, Confluence and Trello.",
-        "foundedYear": 2002,
-        "listedSince": null,
-        "aliases": [
-          "Atlassian",
-          "Jira",
-          "Confluence",
-          "Trello"
-        ],
-        "confidence": "check"
-      }
-    },
-    {
       "ticker": "FIG",
       "mic": "XNYS",
       "weight": null,
       "rationale": "Provides browser-based collaborative design software; Dylan Field and Evan Wallace founded it in 2012 after meeting at Brown University.",
-      "evidence": null,
+      "evidence": {
+        "claim": "Co-founder Dylan Field (born 1992) was 19 or 20 when the company was founded in 2012",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Dylan_Field",
+        "sourceTitle": "Dylan Field - Wikipedia",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "FIG",
         "mic": "XNYS",
@@ -335,7 +245,12 @@
       "mic": "XNYS",
       "weight": null,
       "rationale": "Offers buy now, pay later and other payment services; Sebastian Siemiatkowski, Niklas Adalberth and Victor Jacobsson founded it in Stockholm in 2005.",
-      "evidence": null,
+      "evidence": {
+        "claim": "Co-founder Sebastian Siemiatkowski (born October 1981) was 23 when the company was founded in 2005",
+        "sourceUrl": "https://wikipedia.com/wiki/Sebastian_Siemiatkowski",
+        "sourceTitle": "Sebastian Siemiatkowski - Wikipedia",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "KLAR",
         "mic": "XNYS",
@@ -359,7 +274,12 @@
       "mic": "XNAS",
       "weight": null,
       "rationale": "Operates the PayPal and Venmo payment networks; it traces its origin to Confinity, founded in December 1998 by Max Levchin, Peter Thiel and Luke Nosek.",
-      "evidence": null,
+      "evidence": {
+        "claim": "Co-founder Max Levchin (born July 1975) was 23 when the company was founded (as Confinity) in December 1998",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Max_Levchin",
+        "sourceTitle": "Max Levchin - Wikipedia",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "PYPL",
         "mic": "XNAS",
@@ -380,37 +300,16 @@
       }
     },
     {
-      "ticker": "9984",
-      "mic": "XTKS",
-      "weight": null,
-      "rationale": "Technology investment holding company that Masayoshi Son founded in Tokyo in September 1981 as a software distributor.",
-      "evidence": null,
-      "security": {
-        "ticker": "9984",
-        "mic": "XTKS",
-        "name": "SoftBank Group Corp.",
-        "sector": "Communication & Media",
-        "industry": "Technology Investment Holding",
-        "country": "JP",
-        "currency": "JPY",
-        "sizeTier": "large",
-        "description": "Japanese holding company owning most of Arm, a stake in telecom operator SoftBank Corp. and the Vision Funds.",
-        "foundedYear": 1981,
-        "listedSince": null,
-        "aliases": [
-          "SoftBank",
-          "SFTBY",
-          "Vision Fund"
-        ],
-        "confidence": "check"
-      }
-    },
-    {
       "ticker": "DIS",
       "mic": "XNYS",
       "weight": null,
       "rationale": "Runs film and TV studios, streaming services and theme parks; Walt and Roy Disney founded it in October 1923 as the Disney Brothers Cartoon Studio.",
-      "evidence": null,
+      "evidence": {
+        "claim": "Co-founder Walt Disney (born December 1901) was 21 when the company was founded in October 1923",
+        "sourceUrl": "https://britannica.com/biography/Walt-Disney/Introduction",
+        "sourceTitle": "Walt Disney - Britannica",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "DIS",
         "mic": "XNYS",
@@ -438,7 +337,12 @@
       "mic": "XNYS",
       "weight": null,
       "rationale": "Delivers packages and runs logistics networks worldwide; Jim Casey and Claude Ryan started it in Seattle in August 1907 as the American Messenger Company.",
-      "evidence": null,
+      "evidence": {
+        "claim": "Co-founder Jim Casey (born March 1888) was 19 when the company was founded in August 1907",
+        "sourceUrl": "https://www.britannica.com/print/article/683594",
+        "sourceTitle": "United Parcel Service - Britannica",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "UPS",
         "mic": "XNYS",
@@ -462,7 +366,12 @@
       "mic": "XNYS",
       "weight": null,
       "rationale": "Operates supermarkets across the United States; Bernard Kroger opened its first grocery store in Cincinnati in 1883.",
-      "evidence": null,
+      "evidence": {
+        "claim": "Founder Bernard Kroger (born January 1860) was 23 when the company was founded in July 1883",
+        "sourceUrl": "https://www.supermarketnews.com/retail-amp-financial/kroger-founded-hard-work",
+        "sourceTitle": "Kroger Founded on Hard Work - Supermarket News",
+        "checkedOn": "2026-11-30"
+      },
       "security": {
         "ticker": "KR",
         "mic": "XNYS",
