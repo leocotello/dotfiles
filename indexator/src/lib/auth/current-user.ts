@@ -1,6 +1,7 @@
 import "server-only";
 
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { cache } from "react";
 
 import { deleteSessionCookie, readSessionToken, setSessionCookie, tryCookieWrite } from "./cookies";
@@ -21,6 +22,8 @@ interface CurrentSession {
 export const getCurrentSession = cache(async (): Promise<CurrentSession | null> => {
   const token = await readSessionToken();
   if (!token) return null;
+  // Session validation compares against the current time, which is only allowed at request time.
+  await connection();
   const result = await validateSessionToken(token);
   if (!result) {
     await tryCookieWrite(deleteSessionCookie);

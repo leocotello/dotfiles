@@ -194,7 +194,7 @@ export const BASE_INDEX_VALUE = 1000;
 
 /** A basket needs at least two companies to be published; a draft may hold fewer. */
 export const MIN_CONSTITUENTS = 2;
-export const MAX_CONSTITUENTS = 100;
+export const MAX_CONSTITUENTS = 50;
 
 /** Stored target weights are fractions; their sum may differ from 1 by at most this much. */
 export const WEIGHT_SUM_TOLERANCE = 1e-6;
