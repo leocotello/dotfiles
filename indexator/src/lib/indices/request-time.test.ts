@@ -57,6 +57,8 @@ const requestTimeReads: Record<string, () => Promise<unknown>> = {
   getIndexForEdit: () => api.getIndexForEdit(slug, id),
   listIndexCards: () => api.listIndexCards({ sort: "trending", createdWithinDays: 7 }, null),
   getIndexCard: () => api.getIndexCard(slug, null),
+  countIndexCards: () => api.countIndexCards({ country: "US", minConstituents: 2 }, null),
+  getIndexListFacets: () => api.getIndexListFacets(),
   getUserIndices: () => api.getUserIndices(id, null, "published"),
   getFollowedIndices: () => api.getFollowedIndices(id),
   getProfileFollowedIndices: () => api.getProfileFollowedIndices(id, null),

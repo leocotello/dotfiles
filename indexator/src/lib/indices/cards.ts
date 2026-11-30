@@ -47,6 +47,7 @@ import type {
   FollowedIndicesSummary,
   IndexCardData,
   IndexCardPage,
+  IndexListFacets,
   IndexListQuery,
   IndexListSort,
   SecurityIndexMembership,
@@ -433,6 +434,48 @@ export async function listIndexCards(
     },
     { period, limit: query.limit, cursor: query.cursor },
   );
+}
+
+/**
+ * How many indices `listIndexCards(query, viewer)` would list across all its pages (the same
+ * filters and visibility rule; `sort`, `period`, `limit` and `cursor` do not matter). For result
+ * counts next to a filtered list.
+ */
+export async function countIndexCards(query: IndexListQuery, viewer: Viewer): Promise<number> {
+  await requestTime();
+  const [row] = await db
+    .select({ value: sql<number>`count(*)`.mapWith(Number) })
+    .from(indices)
+    .innerJoin(users, eq(users.id, indices.ownerId))
+    .where(and(...listFilters(query, viewer, new Date())));
+  return row?.value ?? 0;
+}
+
+/**
+ * The constituent attributes that occur in public, published indices (current version), each
+ * with the number of indices holding at least one such company: the options of the country,
+ * market, sector and industry filters of `listIndexCards`. Most common first. Viewer-independent.
+ */
+export async function getIndexListFacets(): Promise<IndexListFacets> {
+  await requestTime();
+  const held = sql<number>`count(distinct ${indices.id})`.mapWith(Number);
+  const facet = <T extends Record<string, AnyColumn>>(columns: T) =>
+    db
+      .select({ ...columns, count: held })
+      .from(indices)
+      .innerJoin(indexConstituents, eq(indexConstituents.versionId, indices.currentVersionId))
+      .innerJoin(securities, eq(securities.id, indexConstituents.securityId))
+      .innerJoin(companies, eq(companies.id, securities.companyId))
+      .where(publiclyVisible())
+      .groupBy(...Object.values(columns))
+      .orderBy(desc(held), ...Object.values(columns).map((column) => asc(column)));
+  const [countries, markets, sectors, industries] = await Promise.all([
+    facet({ value: companies.country }),
+    facet({ value: securities.mic }),
+    facet({ value: companies.sector }),
+    facet({ value: companies.industry }),
+  ]);
+  return { countries, markets, sectors, industries };
 }
 
 /**

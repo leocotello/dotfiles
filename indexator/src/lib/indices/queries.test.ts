@@ -16,7 +16,9 @@ import {
 } from "@/lib/db";
 
 import {
+  countIndexCards,
   getFollowedIndices,
+  getIndexListFacets,
   getFollowedIndicesSummary,
   getProfileFollowedIndices,
   getSavedIndices,
@@ -413,6 +415,48 @@ describe("listIndexCards filters", () => {
       cursor: "abc",
     });
     expect(parseIndexListParams({ sort: "random", period: "2W", min: "-1" })).toEqual({});
+  });
+});
+
+describe("countIndexCards and getIndexListFacets", () => {
+  const all = async (query: IndexListQuery, viewer: Viewer = null) =>
+    (await listIndexCards({ ...query, limit: 60 }, viewer)).items.length;
+
+  it("counts what the list would show across pages", async () => {
+    const queries: IndexListQuery[] = [
+      {},
+      { category: "geography" },
+      { country: "BR", maxConstituents: 3 },
+      { sector: "Energy", country: "BR" },
+      { createdWithinDays: 15 },
+      { q: "oil" },
+      { category: "defense" },
+    ];
+    for (const query of queries) {
+      expect(await countIndexCards(query, null), JSON.stringify(query)).toBe(await all(query));
+    }
+    expect(await countIndexCards({}, null)).toBe(5);
+    expect(await countIndexCards({ limit: 1, cursor: "x", sort: "recent" }, null)).toBe(5);
+    // Private indices and drafts only for their owner, and only with scope "visible".
+    expect(await countIndexCards({ scope: "visible" }, { id: f.alice })).toBe(7);
+    expect(await countIndexCards({ scope: "visible" }, { id: f.bob })).toBe(5);
+    expect(await countIndexCards({ scope: "visible" }, null)).toBe(5);
+  });
+
+  it("lists the constituent attributes of public indices with index counts", async () => {
+    const facets = await getIndexListFacets();
+    expect(facets.countries.find((c) => c.value === "BR")?.count).toBe(3);
+    expect(facets.countries.find((c) => c.value === "NL")?.count).toBe(1);
+    expect(facets.markets.find((m) => m.value === "XLON")?.count).toBe(2);
+    expect(facets.industries).toContainEqual({ value: "Semiconductors", count: 2 });
+    for (const { value, count } of facets.countries) expect(count).toBe(await all({ country: value }));
+    for (const { value, count } of facets.markets) expect(count).toBe(await all({ market: value }));
+    for (const { value, count } of facets.sectors) expect(count).toBe(await all({ sector: value }));
+    for (const { value, count } of facets.industries) {
+      expect(count).toBe(await all({ industry: value }));
+    }
+    const counts = facets.countries.map((c) => c.count);
+    expect(counts).toEqual([...counts].sort((a, b) => b - a));
   });
 });
 

@@ -6,7 +6,12 @@ import type { CategorySlug } from "@/lib/domain/categories";
 import { duplicateIndex, publishIndex } from "@/lib/indices/mutations";
 import { createPublished, members, unwrap } from "@/lib/indices/testing";
 
-import { getActivityFeed, getRecommendedIndices, recordIndexView } from "./discovery";
+import {
+  getActivityFeed,
+  getIndexViewStats,
+  getRecommendedIndices,
+  recordIndexView,
+} from "./discovery";
 import { setIndexFollow, setIndexLike, setUserFollow } from "./engagement";
 import { seedSocialFixtures, type SocialFixtures } from "./testing";
 
@@ -163,5 +168,31 @@ describe("index views", () => {
     expect(await viewsOn(ids.techBob, "2026-11-19")).toBe(2);
     expect(await viewsOn(ids.techBob, "2026-11-20")).toBe(1);
     expect(await viewsOn(ids.privateCarol, "2026-11-19")).toBe(0);
+  });
+
+  it("totals the last 7 and 30 days for the owner only", async () => {
+    await db.delete(indexViews).where(eq(indexViews.indexId, ids.techAlice));
+    await db.insert(indexViews).values([
+      { indexId: ids.techAlice, day: "2026-11-20", count: 3 },
+      { indexId: ids.techAlice, day: "2026-11-14", count: 4 },
+      { indexId: ids.techAlice, day: "2026-11-13", count: 5 },
+      { indexId: ids.techAlice, day: "2026-10-22", count: 6 },
+      { indexId: ids.techAlice, day: "2026-10-21", count: 7 },
+      { indexId: ids.techAlice, day: "2026-11-21", count: 8 },
+    ]);
+    const owner = { id: f.alice };
+    expect(await getIndexViewStats(ids.techAlice, owner, { day: "2026-11-20" })).toEqual({
+      last7Days: 7,
+      last30Days: 18,
+    });
+    // Without a day the clock decides: it is frozen on 2026-11-20 in this file.
+    expect(await getIndexViewStats(ids.techAlice, owner)).toEqual({ last7Days: 7, last30Days: 18 });
+    expect(await getIndexViewStats(ids.techAlice, { id: f.bob })).toBeNull();
+    expect(await getIndexViewStats(ids.techAlice, null)).toBeNull();
+    expect(await getIndexViewStats("missing", owner)).toBeNull();
+    expect(await getIndexViewStats(ids.privateCarol, { id: f.carol })).toEqual({
+      last7Days: 0,
+      last30Days: 0,
+    });
   });
 });

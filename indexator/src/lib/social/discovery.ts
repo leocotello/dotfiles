@@ -5,7 +5,20 @@
 
 import "server-only";
 
-import { and, asc, desc, eq, gte, inArray, isNotNull, lt, notInArray, or, sql } from "drizzle-orm";
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  gte,
+  inArray,
+  isNotNull,
+  lt,
+  lte,
+  notInArray,
+  or,
+  sql,
+} from "drizzle-orm";
 import { alias } from "drizzle-orm/sqlite-core";
 
 import {
@@ -44,6 +57,7 @@ import type {
   ActivityPage,
   IndexCardData,
   IndexOfTheDay,
+  IndexViewStats,
   Recommendation,
   RecommendationReasonKind,
   Viewer,
@@ -81,6 +95,42 @@ export async function recordIndexView(
       }),
   );
   return true;
+}
+
+/**
+ * How often an index was viewed in the 7 and 30 days ending on `day` (UTC, default today), for its
+ * owner's statistics. `null` for anyone but the owner: view counts are not public.
+ */
+export async function getIndexViewStats(
+  indexId: string,
+  viewer: Viewer,
+  options: { day?: ISODate } = {},
+): Promise<IndexViewStats | null> {
+  await requestTime();
+  if (!viewer) return null;
+  const [index] = await db
+    .select({ ownerId: indices.ownerId })
+    .from(indices)
+    .where(eq(indices.id, indexId))
+    .limit(1);
+  if (!index || index.ownerId !== viewer.id) return null;
+  const day = options.day ?? toISODate(new Date());
+  if (!isISODate(day)) return null;
+  const weekStart = addDays(day, -6);
+  const [row] = await db
+    .select({
+      last7Days: sql<number>`coalesce(sum(case when ${indexViews.day} >= ${weekStart} then ${indexViews.count} else 0 end), 0)`,
+      last30Days: sql<number>`coalesce(sum(${indexViews.count}), 0)`,
+    })
+    .from(indexViews)
+    .where(
+      and(
+        eq(indexViews.indexId, indexId),
+        gte(indexViews.day, addDays(day, -29)),
+        lte(indexViews.day, day),
+      ),
+    );
+  return { last7Days: Number(row?.last7Days ?? 0), last30Days: Number(row?.last30Days ?? 0) };
 }
 
 /* ------------------------------- recommendations ------------------------------- */

@@ -148,6 +148,23 @@ export interface IndexCardPage {
   nextCursor: string | null;
 }
 
+/** One filter option of the browse page: a value and how many public indices hold it. */
+export interface IndexListFacet {
+  value: string;
+  count: number;
+}
+
+/**
+ * Filter options of `listIndexCards` (`getIndexListFacets()`): ISO-2 countries, MICs, sectors and
+ * industries of companies held by public, published indices.
+ */
+export interface IndexListFacets {
+  countries: IndexListFacet[];
+  markets: IndexListFacet[];
+  sectors: IndexListFacet[];
+  industries: IndexListFacet[];
+}
+
 export type IndexListSort = "trending" | "mostFollowed" | "recent" | "performance" | "relevance";
 
 type OneOrMany<T> = T | readonly T[];

@@ -68,6 +68,10 @@ export {
 export {
   /** `listIndexCards(query, viewer)` → `{ items, nextCursor }` with filters and sorts in SQL. */
   listIndexCards,
+  /** `countIndexCards(query, viewer)` → how many indices that list holds across all pages. */
+  countIndexCards,
+  /** `getIndexListFacets()` → countries, markets, sectors, industries held by public indices. */
+  getIndexListFacets,
   /** `getIndexCard(slug, viewer)` → one index as a card (metadata, share image, pickers), or `null`. */
   getIndexCard,
   /** `getUserIndices(ownerId, viewer, "published" | "private" | "drafts")` → a creator's shelf. */
@@ -175,6 +179,8 @@ export type {
   IndexEventRecord,
   IndexExposures,
   IndexIntraday,
+  IndexListFacet,
+  IndexListFacets,
   IndexListQuery,
   IndexListSort,
   IndexPerformance,

@@ -83,6 +83,16 @@ export interface CommentPage {
   total: number;
 }
 
+/* ------------------------------------ views ------------------------------------ */
+
+/** View counts of an index, shown to its owner only. Days are UTC. */
+export interface IndexViewStats {
+  /** Views in the 7 days up to and including today. */
+  last7Days: number;
+  /** Views in the 30 days up to and including today. */
+  last30Days: number;
+}
+
 /* ---------------------------------- collections -------------------------------- */
 
 export interface CollectionCover {

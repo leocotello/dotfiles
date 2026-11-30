@@ -126,6 +126,8 @@ export {
   INDEX_OF_THE_DAY_COOLDOWN_DAYS,
   /** `listRecentIndicesOfTheDay(date, viewer?, limit?)` → past picks, newest first. */
   listRecentIndicesOfTheDay,
+  /** `getIndexViewStats(indexId, viewer, { day? })` → views of the last 7 / 30 days; owner only. */
+  getIndexViewStats,
   /** `recordIndexView(indexId, viewer, { day? })` → counted? (owner views are not). */
   recordIndexView,
   /** `setEditorialIndexOfTheDay({ date, indexId, blurb? })` — seeds / admin only. */
@@ -166,6 +168,7 @@ export type {
   IndexOfTheDay,
   IndexReactionKind,
   IndexReactionState,
+  IndexViewStats,
   NotificationIndexSummary,
   NotificationItem,
   NotificationPage,

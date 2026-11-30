@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 
 import { AppShell } from "@/components/layout/app-shell";
+import { CommandPalette } from "@/components/search/command-palette";
 import { NotificationsBadge } from "@/components/social/notifications-badge";
 
 /**
@@ -10,6 +11,7 @@ import { NotificationsBadge } from "@/components/social/notifications-badge";
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <AppShell
+      search={<CommandPalette />}
       notificationsBadge={
         <Suspense fallback={null}>
           <NotificationsBadge />

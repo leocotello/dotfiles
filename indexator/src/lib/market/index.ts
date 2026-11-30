@@ -16,6 +16,8 @@
  *                          constituent).
  * - scripts              — `refreshMarketData` (cron / refresh script), `listActiveSecurityRefs`,
  *                          `createMarketDataService` and `createProvider` for explicit wiring.
+ * - `getMarketOverview()` — the home page's benchmark snapshot (1D change + 3-month sparkline per
+ *                          ETF proxy). Reads the clock: call it at request time.
  *
  * Provider selection (`MARKET_DATA_PROVIDER`, default `demo`) fails loudly for an unknown id or a
  * missing API key; it never falls back to demo data silently.
@@ -24,8 +26,10 @@
 import "server-only";
 
 import { env } from "@/lib/config/env";
+import { MARKET_OVERVIEW_BENCHMARK_IDS } from "@/lib/domain/benchmarks";
 
 import { createProvider, getProviderRegistration } from "./providers";
+import { buildMarketOverview, type MarketOverview } from "./overview";
 import { createMarketDataService } from "./service";
 import type { MarketDataService, ProviderInfo } from "./types";
 
@@ -71,6 +75,13 @@ export {
   type SecurityListResult,
 } from "./securities";
 export { getBenchmarkById, listBenchmarks, type BenchmarkListItem } from "./benchmarks";
+export {
+  buildMarketOverview,
+  MARKET_OVERVIEW_HISTORY_DAYS,
+  type MarketOverview,
+  type MarketOverviewItem,
+  type MarketOverviewOptions,
+} from "./overview";
 
 /** The active provider's description. Synchronous and IO-free. Throws for an unknown provider id. */
 export function getProviderInfo(): ProviderInfo {
@@ -92,4 +103,15 @@ export function getMarketData(): MarketDataService {
   const service = createMarketDataService({ provider: createProvider(id) });
   store[SERVICE_KEY] = { id, service };
   return service;
+}
+
+/**
+ * The latest move of `benchmarkIds` (default: the home page's `MARKET_OVERVIEW_BENCHMARK_IDS`)
+ * through their ETF proxies, from the active provider. Viewer-independent, but it reads the clock
+ * and carries no request-time marker: call it after a request-time read (`await connection()`).
+ */
+export function getMarketOverview(
+  benchmarkIds: readonly string[] = MARKET_OVERVIEW_BENCHMARK_IDS,
+): Promise<MarketOverview> {
+  return buildMarketOverview(getMarketData(), benchmarkIds);
 }
