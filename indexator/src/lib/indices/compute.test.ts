@@ -332,13 +332,15 @@ describe("computeIndex", () => {
     const jpm = f.sec("JPM.XNYS");
     const original = market.getConstituentSeries.bind(market);
     // JPM stops trading five weeks before the latest date; the engine carries its last price.
-    const spy = vi.spyOn(market, "getConstituentSeries").mockImplementation(async (...args) =>
-      (await original(...args)).map((entry) =>
-        entry.id === jpm
-          ? { ...entry, prices: entry.prices.filter((bar) => bar.date <= "2026-10-15") }
-          : entry,
-      ),
-    );
+    const spy = vi
+      .spyOn(market, "getConstituentSeries")
+      .mockImplementation(async (...args) =>
+        (await original(...args)).map((entry) =>
+          entry.id === jpm
+            ? { ...entry, prices: entry.prices.filter((bar) => bar.date <= "2026-10-15") }
+            : entry,
+        ),
+      );
     try {
       const { id, slug } = await createPublished(f, f.alice, { name: "Stale Member" });
       const stats = await statsOf(id);
@@ -351,9 +353,9 @@ describe("computeIndex", () => {
       const detail = await getIndexDetail(slug, null);
       expect(detail?.hasTrackRecord).toBe(true);
       expect(detail?.warnings).toEqual(stats.warnings);
-      expect(detail?.constituents.find((row) => row.securityId === jpm)?.currentWeight).toBeGreaterThan(
-        0,
-      );
+      expect(
+        detail?.constituents.find((row) => row.securityId === jpm)?.currentWeight,
+      ).toBeGreaterThan(0);
     } finally {
       spy.mockRestore();
     }
