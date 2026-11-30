@@ -12,6 +12,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 
+import type { CategorySlug } from "@/lib/domain/categories";
 import { userPreferencesPatchSchema, type UserPreferences } from "@/lib/domain/preferences";
 
 import {
@@ -36,6 +37,7 @@ import {
   resetPasswordSchema,
   signInSchema,
   signUpSchema,
+  updateInterestsSchema,
 } from "./schemas";
 import { createSession, invalidateSession, sessionIdFromToken } from "./sessions";
 import type { ActionResult, SessionUser } from "./types";
@@ -46,6 +48,7 @@ import {
   completeOnboarding,
   createUser,
   deleteAccount,
+  setInterests,
   toSessionUser,
   updatePreferences,
   updateProfile,
@@ -281,6 +284,21 @@ export async function updatePreferencesAction(
   const preferences = await updatePreferences(current.user.id, parsed.data);
   if (!preferences) return { ok: false, error: "Your account could not be found." };
   return { ok: true, preferences };
+}
+
+/**
+ * Replaces the interests (category slugs) from Settings, without the onboarding redirect:
+ * `updateInterestsAction({ interests: ["technology", "energy"] })`.
+ */
+export async function updateInterestsAction(
+  input: unknown,
+): Promise<ActionResult<{ interests: CategorySlug[] }>> {
+  const current = await getCurrentSession();
+  if (!current) return NOT_SIGNED_IN;
+  const parsed = updateInterestsSchema.safeParse(input);
+  if (!parsed.success) return invalid(fieldErrorsFrom(parsed.error));
+  await setInterests(current.user.id, parsed.data.interests);
+  return { ok: true, interests: parsed.data.interests };
 }
 
 /**

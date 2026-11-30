@@ -2,7 +2,16 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Copy, Eye, EyeOff, GitCompareArrows, MoreHorizontal, Pencil, Share2, Trash2 } from "lucide-react";
+import {
+  Copy,
+  Eye,
+  EyeOff,
+  GitCompareArrows,
+  MoreHorizontal,
+  Pencil,
+  Share2,
+  Trash2,
+} from "lucide-react";
 import { useState } from "react";
 
 import { ShareDialog } from "@/components/index";
@@ -257,11 +266,7 @@ export function IndexActions({ index, counts, viewer, layout, className }: Index
                       })
                     }
                   >
-                    {index.visibility === "public" ? (
-                      <EyeOff aria-hidden />
-                    ) : (
-                      <Eye aria-hidden />
-                    )}
+                    {index.visibility === "public" ? <EyeOff aria-hidden /> : <Eye aria-hidden />}
                     {index.visibility === "public" ? "Make private" : "Make public"}
                   </DropdownMenuItem>
                 ) : null}

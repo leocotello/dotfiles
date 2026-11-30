@@ -43,8 +43,10 @@ function HomeLink({ height }: { height: number }) {
 
 function NotificationsLink({ badge }: { badge?: React.ReactNode }) {
   return (
-    <Link href="/notifications" aria-label="Notifications" className={iconLink}>
+    // No aria-label: the accessible name is the hidden text plus the badge's "N unread".
+    <Link href="/notifications" className={iconLink}>
       <Bell aria-hidden />
+      <span className="sr-only">Notifications</span>
       {badge}
     </Link>
   );

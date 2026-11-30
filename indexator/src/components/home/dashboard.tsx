@@ -75,12 +75,13 @@ export function Dashboard({ user }: { user: SessionUser }) {
         </SectionBoundary>
       </section>
 
+      {/* At lg the carousels stop bleeding to the page gutter: their right edge would run under the market column. */}
       <div className="gap-section flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr] lg:gap-x-8 xl:grid-cols-[minmax(0,1fr)_22rem]">
         <YourIndices userId={viewerId} />
         <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <MarketOverviewSection className="lg:sticky lg:top-[calc(var(--topbar-h)+1.5rem)]" />
         </div>
-        <div className="gap-section flex min-w-0 flex-col lg:col-start-1 lg:row-start-2">
+        <div className="gap-section flex min-w-0 flex-col lg:col-start-1 lg:row-start-2 lg:[--gutter:0px]">
           <IndexOfTheDaySection viewerId={viewerId} />
           <RecommendedSection userId={viewerId} />
           <TrendingSection viewerId={viewerId} />
@@ -206,7 +207,7 @@ function FollowedSummarySkeleton() {
 
 function YourIndices({ userId }: { userId: string }) {
   return (
-    <PageSection aria-labelledby="home-yours" className="min-w-0 lg:col-start-1 lg:row-start-1">
+    <PageSection aria-labelledby="home-yours" className="min-w-0 lg:col-start-1 lg:row-start-1 lg:[--gutter:0px]">
       <SectionHeader headingId="home-yours" title="Your indices" href="/library" linkLabel="Open your library" />
       <div className="flex flex-col gap-3">
         <h3 className="heading-sm text-ink-secondary">Created by you</h3>

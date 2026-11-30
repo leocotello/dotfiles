@@ -31,7 +31,12 @@ export {
   type MailMessage,
   type MailTransport,
 } from "./mailer";
-export { getEnabledOAuthProviders, isOAuthProviderEnabled, oauthCallbackUrl } from "./oauth";
+export {
+  getEnabledOAuthProviders,
+  isOAuthProviderEnabled,
+  listLinkedOAuthProviders,
+  oauthCallbackUrl,
+} from "./oauth";
 export { isPasswordResetTokenValid, RESET_TOKEN_TTL_MS } from "./password-reset";
 export {
   hashedKey,

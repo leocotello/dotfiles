@@ -24,9 +24,7 @@ export function totalBps(entries: readonly Pick<WeightEntry, "bps">[]): number {
 /** `true` when every weight is above 0% and the total is exactly 100.00%. */
 export function isComplete(entries: readonly Pick<WeightEntry, "bps">[]): boolean {
   return (
-    entries.length > 0 &&
-    entries.every((entry) => entry.bps > 0) &&
-    totalBps(entries) === TOTAL_BPS
+    entries.length > 0 && entries.every((entry) => entry.bps > 0) && totalBps(entries) === TOTAL_BPS
   );
 }
 
@@ -51,7 +49,11 @@ function replaceOpen<T extends WeightEntry>(entries: readonly T[], open: readonl
 }
 
 /** Sets one company's weight. Nothing else moves; a locked weight stays as it is. */
-export function setWeight<T extends WeightEntry>(entries: readonly T[], id: string, bps: number): T[] {
+export function setWeight<T extends WeightEntry>(
+  entries: readonly T[],
+  id: string,
+  bps: number,
+): T[] {
   return entries.map((entry) =>
     entry.id === id && !entry.locked ? { ...entry, bps: clampBps(bps) } : entry,
   );

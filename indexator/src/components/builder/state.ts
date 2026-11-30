@@ -7,7 +7,7 @@
 import { getCategory, DEFAULT_CATEGORY_SLUG, type CategorySlug } from "@/lib/domain/categories";
 import { DEFAULT_INDEX_COLOR, type IndexColor } from "@/lib/domain/colors";
 import { DEFAULT_INDEX_CURRENCY, type IndexCurrency } from "@/lib/domain/currencies";
-import { DEFAULT_BENCHMARK_ID } from "@/lib/domain/benchmarks";
+import { DEFAULT_BENCHMARK_ID, isBenchmarkId, type BenchmarkId } from "@/lib/domain/benchmarks";
 import { DEFAULT_INDEX_ICON, type IndexIconName } from "@/lib/domain/icons";
 import {
   DEFAULT_REBALANCE_FREQUENCY,
@@ -23,12 +23,7 @@ import {
   type ConstituentEvidence,
   type IndexEligibility,
 } from "@/lib/domain/validators";
-import type {
-  ISODate,
-  RebalanceFrequency,
-  ReturnType,
-  WeightingMethod,
-} from "@/lib/engine/types";
+import type { ISODate, RebalanceFrequency, ReturnType, WeightingMethod } from "@/lib/engine/types";
 import { apportion, roundWeightsToBps } from "@/lib/engine/weights";
 import {
   EARLIEST_START_DATE,
@@ -159,7 +154,7 @@ export interface BuilderState {
   rebalanceFrequency: RebalanceFrequency;
   startDate: ISODate;
   currency: IndexCurrency;
-  benchmarkId: string | null;
+  benchmarkId: BenchmarkId | null;
   defaultReturnType: ReturnType;
   forkedFrom: IndexAttribution | null;
 }
@@ -202,7 +197,9 @@ export function isSelectable(company: Pick<BuilderCompany, "type" | "isActive">)
 }
 
 /** Why a company cannot be added, or `null` when it can. */
-export function unselectableReason(company: Pick<BuilderCompany, "type" | "isActive">): string | null {
+export function unselectableReason(
+  company: Pick<BuilderCompany, "type" | "isActive">,
+): string | null {
   if (company.type === "etf") return "ETFs cannot be added. An index holds companies.";
   if (!company.isActive) return "No longer listed, so it cannot be added.";
   return null;
@@ -286,7 +283,7 @@ export function stateFromEditData(
       rebalanceFrequency: data.rebalanceFrequency,
       startDate: data.startDate,
       currency: data.currency,
-      benchmarkId: data.benchmarkId,
+      benchmarkId: isBenchmarkId(data.benchmarkId) ? data.benchmarkId : null,
       defaultReturnType: data.defaultReturnType,
       forkedFrom: data.forkedFrom,
     },
@@ -406,6 +403,11 @@ function firstIssue(result: { success: boolean; error?: { issues: { message: str
   return result.success ? undefined : result.error?.issues[0]?.message;
 }
 
+/** The builder asks a little more than the server: names of 3+ characters, one-line descriptions. */
+export const NAME_MIN = 3;
+export const NAME_MAX = 60;
+export const TAGLINE_MAX = 140;
+
 export interface NameStepErrors {
   name?: string;
   tagline?: string;
@@ -416,9 +418,17 @@ export interface NameStepErrors {
 /** Step 1, validated with the same schemas the server uses. */
 export function nameStepErrors(state: BuilderState): NameStepErrors {
   const errors: NameStepErrors = {};
-  const name = firstIssue(indexNameSchema.safeParse(state.name));
+  const name = state.name.trim()
+    ? firstIssue(indexNameSchema.safeParse(state.name))
+    : "Give your index a name.";
   if (name) errors.name = name;
-  const tagline = firstIssue(taglineSchema.safeParse(state.tagline));
+  else if (state.name.trim().length < NAME_MIN) {
+    errors.name = `Use at least ${NAME_MIN} characters.`;
+  }
+  const tagline =
+    state.tagline.trim().length > TAGLINE_MAX
+      ? `Keep the description to ${TAGLINE_MAX} characters.`
+      : firstIssue(taglineSchema.safeParse(state.tagline));
   if (tagline) errors.tagline = tagline;
   const thesis = firstIssue(thesisSchema.safeParse(state.thesis));
   if (thesis) errors.thesis = thesis;
@@ -435,9 +445,7 @@ export function companiesProblem(state: BuilderState): string | null {
       : `Add ${missing} more ${missing === 1 ? "company" : "companies"} to continue.`;
   }
   if (count > MAX_CONSTITUENTS) return `An index can hold at most ${MAX_CONSTITUENTS} companies.`;
-  const blocked = state.constituents.find(
-    (item) => !item.retained && !isSelectable(item.company),
-  );
+  const blocked = state.constituents.find((item) => !item.retained && !isSelectable(item.company));
   return blocked ? `${blocked.company.name} can no longer be added. Remove it to continue.` : null;
 }
 

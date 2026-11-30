@@ -94,8 +94,10 @@ export function CommandPalette() {
   const [status, setStatus] = useState<Status>("idle");
   const [recent, setRecent] = useState<string[]>([]);
   const requestId = useRef(0);
+  const opener = useRef<HTMLElement | null>(null);
 
   const show = useCallback((initial = "") => {
+    opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setRecent(readRecentSearches());
     setQuery(initial);
     setOpen(true);
@@ -227,7 +229,16 @@ export function CommandPalette() {
           <DialogPrimitive.Content
             aria-describedby={undefined}
             data-slot="command-palette"
-            onCloseAutoFocus={() => markReturningFocus()}
+            onCloseAutoFocus={(event) => {
+              // Hand focus back to whatever opened the palette (Radix loses it when the palette
+              // was opened by an event rather than by a Dialog.Trigger).
+              const target = opener.current;
+              opener.current = null;
+              if (!target?.isConnected || target === document.body) return;
+              event.preventDefault();
+              markReturningFocus();
+              target.focus({ preventScroll: true });
+            }}
             className={cn(
               "z-modal bg-raised text-ink fixed inset-0 flex flex-col outline-none",
               "pt-safe animate-fade-in sm:pt-0",

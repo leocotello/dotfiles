@@ -14,7 +14,7 @@ import { getIndexDetail, listIndexCards } from "@/lib/indices";
 import type { IndexListSort } from "@/lib/indices/types";
 import { getSearchSuggestions } from "@/lib/search";
 
-import { BROWSE_PERIODS, browseHref } from "./browse-params";
+import { BROWSE_PERIODS, browseHref, DEFAULT_RANKING_PERIOD } from "./browse-params";
 import { CategoryTiles } from "./category-tiles";
 import { DiscoveryCarousel, DiscoveryGrid, DiscoveryGridSkeleton } from "./discovery-card";
 import { PeriodRanking } from "./explore-controls";
@@ -98,7 +98,7 @@ export async function TopPerformingSection({
 }) {
   const raw = (await searchParams).period;
   const requested = Array.isArray(raw) ? raw[0] : raw;
-  const period = BROWSE_PERIODS.find((key) => key === requested) ?? "1Y";
+  const period = BROWSE_PERIODS.find((key) => key === requested) ?? DEFAULT_RANKING_PERIOD;
   const viewer = await getViewer();
   const { items } = await listIndexCards({ sort: "performance", period, limit: 5 }, viewer);
   const backtest = items.some((item) => includesBacktest(item));

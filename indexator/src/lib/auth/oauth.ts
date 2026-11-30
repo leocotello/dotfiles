@@ -35,6 +35,24 @@ export function oauthCallbackUrl(provider: OAuthProviderId): string {
   return absoluteUrl(`/api/auth/${provider}/callback`);
 }
 
+/**
+ * The social sign-in providers linked to a user, in display order (Settings → Security). Lists
+ * linked accounts whether or not the provider is currently configured.
+ */
+export async function listLinkedOAuthProviders(
+  userId: string,
+): Promise<{ id: OAuthProviderId; name: string }[]> {
+  const rows = await db
+    .select({ provider: oauthAccounts.provider })
+    .from(oauthAccounts)
+    .where(eq(oauthAccounts.userId, userId));
+  const linked = new Set<string>(rows.map((row) => row.provider));
+  return OAUTH_PROVIDER_IDS.filter((id) => linked.has(id)).map((id) => ({
+    id,
+    name: PROVIDER_NAMES[id],
+  }));
+}
+
 /** Providers with credentials configured, in display order, for the sign-in / sign-up pages. */
 export function getEnabledOAuthProviders(): OAuthProviderInfo[] {
   return OAUTH_PROVIDER_IDS.filter((id) => oauthCredentials(id) !== null).map((id) => ({

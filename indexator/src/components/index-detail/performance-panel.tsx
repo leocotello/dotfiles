@@ -65,7 +65,7 @@ function ReturnFigure({ value }: { value: number | null }) {
   if (value !== null) return <Delta value={value} size="lg" />;
   return (
     <Tooltip content="Not enough history">
-      <span tabIndex={0} className="focus-ring text-ink-tertiary cursor-help rounded-sm">
+      <span tabIndex={0} className="cursor-help rounded-sm text-ink-tertiary focus-ring">
         <span aria-hidden>{EMPTY_VALUE}</span>
         <span className="sr-only">Not enough history</span>
       </span>
@@ -177,13 +177,13 @@ export function PerformancePanel({
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span
               data-testid="index-level"
-              className="text-ink text-3xl font-semibold tracking-tight tabular-nums"
+              className="text-3xl font-semibold tracking-tight text-ink tabular-nums"
             >
               {formatIndexLevel(stats.value)}
             </span>
             <Delta value={stats.returns["1D"]} variant="pill" suffix="1D" />
           </div>
-          <p className="text-ink-tertiary text-xs text-pretty">
+          <p className="text-xs text-pretty text-ink-tertiary">
             {`${returnLabel} in ${currency}, as of ${formatDate(stats.asOf)}. Started at ${formatIndexLevel(baseValue, 0)} on ${formatDate(performance.effectiveStart)}.`}
           </p>
         </div>
@@ -221,7 +221,7 @@ export function PerformancePanel({
         {failed ? (
           <div
             role="alert"
-            className="bg-sunken text-ink-secondary flex flex-wrap items-center justify-between gap-3 rounded-lg px-4 py-3 text-sm"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-sunken px-4 py-3 text-sm text-ink-secondary"
           >
             <span>This view could not be loaded. The chart still shows the previous one.</span>
             <Button size="sm" variant="outline" onClick={() => setFailedKey(null)}>
@@ -256,12 +256,12 @@ export function PerformancePanel({
           {loading ? "Loading chart data" : ""}
         </p>
         {chart.benchmark ? (
-          <p className="text-ink-tertiary text-xs text-pretty">
+          <p className="text-xs text-pretty text-ink-tertiary">
             {`${chart.benchmark.name} is ${chart.benchmark.note}. Both lines start at 0% on the first day of the selected period.`}
           </p>
         ) : null}
         {benchmarkMissing ? (
-          <p role="status" className="text-ink-secondary text-sm">
+          <p role="status" className="text-sm text-ink-secondary">
             {`There is no ${benchmark?.shortName ?? "benchmark"} data for this index's history, so only the index is shown.`}
           </p>
         ) : null}
@@ -311,7 +311,7 @@ function RiskFigure({
   return (
     <Card tone="sunken" padding="sm" className="flex flex-col gap-2">
       <Stat size="sm" label={label} value={value} />
-      <p className="text-ink-secondary text-sm text-pretty">{explanation}</p>
+      <p className="text-sm text-pretty text-ink-secondary">{explanation}</p>
     </Card>
   );
 }

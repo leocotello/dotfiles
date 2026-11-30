@@ -19,6 +19,7 @@ import {
   type AnyColumn,
   type SQL,
 } from "drizzle-orm";
+import type { SQLiteColumn } from "drizzle-orm/sqlite-core";
 
 import {
   comments,
@@ -459,21 +460,21 @@ export async function countIndexCards(query: IndexListQuery, viewer: Viewer): Pr
 export async function getIndexListFacets(): Promise<IndexListFacets> {
   await requestTime();
   const held = sql<number>`count(distinct ${indices.id})`.mapWith(Number);
-  const facet = <T extends Record<string, AnyColumn>>(columns: T) =>
+  const facet = (column: SQLiteColumn) =>
     db
-      .select({ ...columns, count: held })
+      .select({ value: sql<string>`${column}`, count: held })
       .from(indices)
       .innerJoin(indexConstituents, eq(indexConstituents.versionId, indices.currentVersionId))
       .innerJoin(securities, eq(securities.id, indexConstituents.securityId))
       .innerJoin(companies, eq(companies.id, securities.companyId))
       .where(publiclyVisible())
-      .groupBy(...Object.values(columns))
-      .orderBy(desc(held), ...Object.values(columns).map((column) => asc(column)));
+      .groupBy(column)
+      .orderBy(desc(held), asc(column));
   const [countries, markets, sectors, industries] = await Promise.all([
-    facet({ value: companies.country }),
-    facet({ value: securities.mic }),
-    facet({ value: companies.sector }),
-    facet({ value: companies.industry }),
+    facet(companies.country),
+    facet(securities.mic),
+    facet(companies.sector),
+    facet(companies.industry),
   ]);
   return { countries, markets, sectors, industries };
 }

@@ -272,6 +272,27 @@ describe("account actions", () => {
     });
   });
 
+  it("saves interests from settings without redirecting", async () => {
+    expect(await actions.updateInterestsAction({ interests: ["energy"] })).toEqual({
+      ok: false,
+      error: "Please sign in to continue.",
+    });
+    await outcome(
+      actions.signInAction(null, form({ email: "member@test.example", password: PASSWORD })),
+    );
+    expect(await actions.updateInterestsAction({ interests: ["not-a-category"] })).toMatchObject({
+      ok: false,
+    });
+    expect(
+      await actions.updateInterestsAction({ interests: ["energy"], userId: "someone-else" }),
+    ).toMatchObject({ ok: false });
+    expect(
+      await actions.updateInterestsAction({ interests: ["energy", "technology", "energy"] }),
+    ).toEqual({ ok: true, interests: ["energy", "technology"] });
+    const [row] = await db.select().from(users).where(eq(users.id, userId));
+    expect(row.interests).toEqual(["energy", "technology"]);
+  });
+
   it("sign-out ends the session in the database, not only the cookie", async () => {
     await outcome(
       actions.signInAction(null, form({ email: "member@test.example", password: PASSWORD })),

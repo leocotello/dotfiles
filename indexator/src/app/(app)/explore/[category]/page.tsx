@@ -7,7 +7,7 @@ import { CategoryIcon, CATEGORY_COLORS } from "@/components/explore/category-til
 import { PageContainer } from "@/components/layout";
 import { PageHeader, Skeleton } from "@/components/ui";
 import { CATEGORIES, getCategory, isCategorySlug } from "@/lib/domain/categories";
-import { listIndexCards } from "@/lib/indices";
+import { countIndexCards } from "@/lib/indices";
 import { pluralize } from "@/lib/utils/format";
 
 /** The 13 categories are fixed: their headers are prerendered, the lists stream at request time. */
@@ -27,25 +27,21 @@ export async function generateMetadata({
 }
 
 async function CategoryCount({ slug }: { slug: string }) {
-  // The first page tells whether there are more; the exact total comes with the list below.
-  const { items, nextCursor } = await listIndexCards({ category: slug, limit: 60 }, null);
-  return (
-    <>
-      {nextCursor ? `More than ${items.length} public indices` : pluralize(items.length, "public index", "public indices")}
-    </>
-  );
+  const count = await countIndexCards({ category: slug }, null);
+  return <>{pluralize(count, "public index", "public indices")}</>;
 }
 
-export default async function CategoryPage({
+/** The category header and list; reads `params`, so it streams inside the page's Suspense. */
+async function CategoryContent({
   params,
   searchParams,
-}: PageProps<"/explore/[category]">) {
+}: Pick<PageProps<"/explore/[category]">, "params" | "searchParams">) {
   const slug = (await params).category;
   if (!isCategorySlug(slug)) notFound();
   const category = getCategory(slug)!;
 
   return (
-    <PageContainer className="flex flex-col gap-6 py-8 lg:gap-8 lg:py-10">
+    <>
       <div data-index-color={CATEGORY_COLORS[slug]} className="flex flex-col gap-4">
         <PageHeader
           back={{ href: "/explore", label: "Explore" }}
@@ -56,20 +52,51 @@ export default async function CategoryPage({
               <span className="min-w-0">{category.name}</span>
             </span>
           }
-          description={
-            <span className="flex flex-col gap-1">
-              <span>{category.description}</span>
-              <span className="text-ink-tertiary text-sm tabular-nums">
-                <Suspense fallback={<Skeleton className="inline-block h-4 w-28 align-middle" />}>
-                  <CategoryCount slug={slug} />
-                </Suspense>
-              </span>
-            </span>
-          }
-        />
+          description={category.description}
+        >
+          <div className="text-ink-tertiary -mt-2 text-sm tabular-nums">
+            <Suspense fallback={<Skeleton className="h-4 w-28" />}>
+              <CategoryCount slug={slug} />
+            </Suspense>
+          </div>
+        </PageHeader>
       </div>
       <Suspense fallback={<BrowseViewSkeleton />}>
         <BrowseView searchParams={searchParams} category={slug} />
+      </Suspense>
+    </>
+  );
+}
+
+function CategoryHeaderSkeleton() {
+  return (
+    <div aria-hidden className="flex flex-col gap-5">
+      <Skeleton className="h-8 w-24" />
+      <div className="flex flex-col gap-2">
+        <Skeleton className="h-4 w-20" />
+        <div className="flex items-center gap-4">
+          <Skeleton className="size-14 rounded-xl" />
+          <Skeleton className="h-10 w-64 max-w-full" />
+        </div>
+        <Skeleton className="h-6 w-full max-w-xl" />
+        <Skeleton className="h-4 w-28" />
+      </div>
+    </div>
+  );
+}
+
+export default function CategoryPage({ params, searchParams }: PageProps<"/explore/[category]">) {
+  return (
+    <PageContainer className="flex flex-col gap-6 py-8 lg:gap-8 lg:py-10">
+      <Suspense
+        fallback={
+          <>
+            <CategoryHeaderSkeleton />
+            <BrowseViewSkeleton />
+          </>
+        }
+      >
+        <CategoryContent params={params} searchParams={searchParams} />
       </Suspense>
     </PageContainer>
   );

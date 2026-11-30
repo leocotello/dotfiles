@@ -36,6 +36,9 @@ export const BROWSE_PERIODS = [
   "ALL",
 ] as const satisfies readonly PeriodKey[];
 
+/** The default period of the Explore "Top performing" ranking (no `?period=` in the URL). */
+export const DEFAULT_RANKING_PERIOD: PeriodKey = "1Y";
+
 export const PERIOD_OPTIONS = BROWSE_PERIODS.map((period) => ({
   value: period,
   label: PERIOD_LABELS[period].short,

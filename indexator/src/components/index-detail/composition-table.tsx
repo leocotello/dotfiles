@@ -77,7 +77,10 @@ function sortRows(
 }
 
 function monogram(name: string): string {
-  const words = name.replace(/[^\p{L}\p{N} ]/gu, " ").split(/\s+/).filter(Boolean);
+  const words = name
+    .replace(/[^\p{L}\p{N} ]/gu, " ")
+    .split(/\s+/)
+    .filter(Boolean);
   const letters = words.length > 1 ? words[0][0] + words[1][0] : (words[0] ?? "?").slice(0, 2);
   return letters.toUpperCase();
 }
@@ -112,7 +115,7 @@ function SortHeader({
         type="button"
         onClick={() => onSort(sort.key)}
         className={cn(
-          "focus-ring hover:text-ink flex h-10 w-full items-center gap-1 px-3 text-xs whitespace-nowrap pointer-coarse:h-11",
+          "flex h-10 w-full items-center gap-1 px-3 text-xs whitespace-nowrap focus-ring hover:text-ink pointer-coarse:h-11",
           align === "end" ? "justify-end" : "justify-start",
           active ? "text-ink" : "text-ink-secondary",
         )}
@@ -209,20 +212,12 @@ export function CompositionTable({ rows, pending, evidenceRequired }: Compositio
         {`Sorted by ${activeSort.label.toLowerCase()}, ${sort.direction === "asc" ? "ascending" : "descending"}`}
       </p>
 
-      <div className="border-line bg-surface overflow-hidden rounded-xl border">
+      <div className="overflow-hidden rounded-xl border border-line bg-surface">
         <table className="w-full table-fixed border-collapse text-sm">
           <caption className="sr-only">
             Companies in this index with weight, price, one-day change and market capitalisation
           </caption>
-          <colgroup>
-            <col />
-            <col className="w-[5.25rem] md:w-32" />
-            <col className="hidden w-28 md:table-column" />
-            <col className="w-[5.25rem] md:w-28" />
-            <col className="hidden w-28 md:table-column" />
-            <col className="w-11 md:w-12" />
-          </colgroup>
-          <thead className="border-line bg-sunken border-b">
+          <thead className="border-b border-line bg-sunken">
             <tr>
               <SortHeader
                 sort={header("name")}
@@ -236,10 +231,11 @@ export function CompositionTable({ rows, pending, evidenceRequired }: Compositio
                 active={sort.key === "weight"}
                 direction={sort.direction}
                 onSort={onSort}
+                className="w-[5.75rem] md:w-32"
               />
               <th
                 scope="col"
-                className="text-ink-secondary hidden px-3 text-right text-xs font-medium md:table-cell"
+                className="hidden w-28 px-3 text-right text-xs font-medium text-ink-secondary md:table-cell"
               >
                 Price
               </th>
@@ -248,15 +244,16 @@ export function CompositionTable({ rows, pending, evidenceRequired }: Compositio
                 active={sort.key === "change"}
                 direction={sort.direction}
                 onSort={onSort}
+                className="w-[5.75rem] md:w-28"
               />
               <SortHeader
                 sort={header("marketCap")}
                 active={sort.key === "marketCap"}
                 direction={sort.direction}
                 onSort={onSort}
-                className="hidden md:table-cell"
+                className="hidden w-32 md:table-cell"
               />
-              <th scope="col" className="p-0">
+              <th scope="col" className="w-12 p-0">
                 <span className="sr-only">Details</span>
               </th>
             </tr>
@@ -280,18 +277,18 @@ export function CompositionTable({ rows, pending, evidenceRequired }: Compositio
                       <div className="flex min-w-0 items-center gap-2.5">
                         <span
                           aria-hidden
-                          className="bg-fill text-ink-secondary text-2xs flex size-8 shrink-0 items-center justify-center rounded-md font-semibold tracking-wide"
+                          className="flex size-8 shrink-0 items-center justify-center rounded-md bg-fill text-2xs font-semibold tracking-wide text-ink-secondary"
                         >
                           {monogram(row.name)}
                         </span>
                         <span className="flex min-w-0 flex-col">
                           <Link
                             href={`/stocks/${row.symbol}`}
-                            className="focus-ring text-ink hover:text-accent-ink truncate rounded-sm font-medium"
+                            className="line-clamp-2 rounded-sm font-medium break-words text-ink focus-ring hover:text-accent-ink md:truncate"
                           >
                             {row.name}
                           </Link>
-                          <span className="text-ink-tertiary flex min-w-0 items-center gap-1.5 text-xs">
+                          <span className="flex min-w-0 items-center gap-1.5 text-xs text-ink-tertiary">
                             <span className="truncate">
                               <span className="font-mono">{row.ticker}</span>
                               {` · ${row.exchangeCode}`}
@@ -306,20 +303,20 @@ export function CompositionTable({ rows, pending, evidenceRequired }: Compositio
                       </div>
                     </th>
                     <td className="px-3 py-2.5 text-right tabular-nums">
-                      <span className="text-ink block font-medium">{percentLabel(shown)}</span>
+                      <span className="block font-medium text-ink">{percentLabel(shown)}</span>
                       {current !== undefined ? (
-                        <span className="text-ink-tertiary block text-xs">
+                        <span className="block text-xs text-ink-tertiary">
                           {`target ${percentLabel(target)}`}
                         </span>
                       ) : null}
                     </td>
-                    <td className="text-ink hidden px-3 py-2.5 text-right tabular-nums md:table-cell">
+                    <td className="hidden px-3 py-2.5 text-right text-ink tabular-nums md:table-cell">
                       {formatPrice(row.price, row.currency)}
                     </td>
                     <td className="px-3 py-2.5 text-right">
                       <Delta value={row.change1d} />
                     </td>
-                    <td className="text-ink hidden px-3 py-2.5 text-right tabular-nums md:table-cell">
+                    <td className="hidden px-3 py-2.5 text-right text-ink tabular-nums md:table-cell">
                       {formatMarketCap(row.marketCap, row.currency)}
                     </td>
                     <td className="py-1 pr-1 text-right">
@@ -335,7 +332,7 @@ export function CompositionTable({ rows, pending, evidenceRequired }: Compositio
                         <ChevronDown
                           aria-hidden
                           className={cn(
-                            "duration-fast transition-transform",
+                            "transition-transform duration-fast",
                             expanded && "rotate-180",
                           )}
                         />
@@ -343,8 +340,13 @@ export function CompositionTable({ rows, pending, evidenceRequired }: Compositio
                     </td>
                   </tr>
                   {expanded ? (
-                    <tr id={detailsId} className="border-line border-b last:border-b-0">
-                      <td colSpan={6} className="px-3 pt-0 pb-4 md:pl-[3.375rem]">
+                    <tr id={detailsId} className="border-b border-line last:border-b-0">
+                      {/* A colSpan counts hidden columns too, so phones (4 columns) and wider
+                          screens (6) each get their own cell. */}
+                      <td colSpan={4} className="px-3 pt-0 pb-4 md:hidden">
+                        <RowDetails row={row} drift={drift} evidenceRequired={evidenceRequired} />
+                      </td>
+                      <td colSpan={6} className="hidden pt-0 pr-3 pb-4 pl-[3.375rem] md:table-cell">
                         <RowDetails row={row} drift={drift} evidenceRequired={evidenceRequired} />
                       </td>
                     </tr>
@@ -370,8 +372,8 @@ function Fact({
 }) {
   return (
     <div className={cn("flex min-w-0 flex-col gap-0.5", className)}>
-      <dt className="text-ink-tertiary text-xs">{label}</dt>
-      <dd className="text-ink text-sm tabular-nums">{children}</dd>
+      <dt className="text-xs text-ink-tertiary">{label}</dt>
+      <dd className="text-sm text-ink tabular-nums">{children}</dd>
     </div>
   );
 }
@@ -386,7 +388,7 @@ function RowDetails({
   evidenceRequired: boolean;
 }) {
   return (
-    <div className="bg-sunken flex flex-col gap-4 rounded-lg p-4">
+    <div className="flex flex-col gap-4 rounded-lg bg-sunken p-4">
       <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
         <Fact label="Price" className="md:hidden">
           {formatPrice(row.price, row.currency)}
@@ -403,22 +405,22 @@ function RowDetails({
       </dl>
 
       <div className="flex flex-col gap-1">
-        <h4 className="text-ink-tertiary text-xs">Why it is in the index</h4>
-        <p className="text-ink max-w-prose text-sm text-pretty">
+        <h4 className="text-xs text-ink-tertiary">Why it is in the index</h4>
+        <p className="max-w-prose text-sm text-pretty text-ink">
           {row.rationale ?? "The creator has not added a note for this company."}
         </p>
       </div>
 
       {row.evidence ? (
-        <div className="border-line-strong flex flex-col gap-1.5 border-l-2 pl-3">
-          <h4 className="text-ink-tertiary text-xs">Cited evidence</h4>
-          <p className="text-ink max-w-prose text-sm text-pretty">{row.evidence.claim}</p>
-          <p className="text-ink-secondary flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+        <div className="flex flex-col gap-1.5 border-l-2 border-line-strong pl-3">
+          <h4 className="text-xs text-ink-tertiary">Cited evidence</h4>
+          <p className="max-w-prose text-sm text-pretty text-ink">{row.evidence.claim}</p>
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-secondary">
             <a
               href={row.evidence.sourceUrl}
               target="_blank"
               rel="noopener nofollow"
-              className="link inline-flex max-w-full items-center gap-1"
+              className="inline-flex max-w-full items-center gap-1 link"
             >
               <span className="truncate">{row.evidence.sourceTitle}</span>
               <ExternalLink aria-hidden className="size-3 shrink-0" />
@@ -428,7 +430,7 @@ function RowDetails({
           </p>
         </div>
       ) : evidenceRequired ? (
-        <p className="text-warning text-sm">
+        <p className="text-sm text-warning">
           No evidence is cited for this company, although the index&rsquo;s rule asks for it.
         </p>
       ) : null}

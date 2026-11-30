@@ -101,6 +101,9 @@ export const completeOnboardingSchema = z.object({
   next: z.string().optional(),
 });
 
+/** Settings → Preferences: the full new list of interests. */
+export const updateInterestsSchema = z.strictObject({ interests: interestsSchema });
+
 export const deleteAccountSchema = z.object({
   /** Required when the account has a password. */
   password: optionalText(signInPasswordSchema),

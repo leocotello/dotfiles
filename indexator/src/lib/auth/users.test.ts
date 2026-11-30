@@ -5,7 +5,7 @@ import { db, indices, oauthAccounts, users } from "@/lib/db";
 import { prepareDefaultTestDb } from "@/lib/db/testing";
 import { CATEGORY_SLUGS } from "@/lib/domain/categories";
 
-import { signInWithOAuthProfile } from "./oauth";
+import { listLinkedOAuthProviders, signInWithOAuthProfile } from "./oauth";
 import { createSession, validateSessionToken } from "./sessions";
 import {
   authenticateWithPassword,
@@ -343,6 +343,22 @@ describe("OAuth account linking", () => {
     expect(
       await db.select().from(oauthAccounts).where(eq(oauthAccounts.userId, user.id)),
     ).toHaveLength(1);
+  });
+
+  it("lists the providers linked to an account", async () => {
+    const user = await makeUser("providers@test.example", { password: "provider password 1" });
+    expect(await listLinkedOAuthProviders(user.id)).toEqual([]);
+    await db.update(users).set({ emailVerifiedAt: new Date() }).where(eq(users.id, user.id));
+    await signInWithOAuthProfile(
+      profile({ provider: "github", providerUserId: "gh-9", email: "providers@test.example" }),
+    );
+    await signInWithOAuthProfile(
+      profile({ provider: "google", providerUserId: "g-9", email: "providers@test.example" }),
+    );
+    expect(await listLinkedOAuthProviders(user.id)).toEqual([
+      { id: "google", name: "Google" },
+      { id: "github", name: "GitHub" },
+    ]);
   });
 
   it("revokes the password of an unverified account it takes over", async () => {

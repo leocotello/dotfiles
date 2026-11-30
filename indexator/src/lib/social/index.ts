@@ -134,6 +134,16 @@ export {
   setEditorialIndexOfTheDay,
 } from "./discovery";
 
+/* ------------------------------------ sitemap ---------------------------------- */
+
+export {
+  /** `listSitemapEntries()` → public, published index slugs and public usernames (sitemap.xml). */
+  listSitemapEntries,
+  type SitemapEntries,
+  type SitemapIndexEntry,
+  type SitemapProfileEntry,
+} from "./sitemap";
+
 /* ------------------------------- schemas and types ----------------------------- */
 
 export {

@@ -1,3 +1,4 @@
+import { createElement } from "react";
 import Link from "next/link";
 
 import { Skeleton } from "@/components/ui";
@@ -40,7 +41,6 @@ export function CategoryIcon({
   size?: "sm" | "md" | "lg";
   className?: string;
 }) {
-  const Icon = getIndexIcon(icon);
   return (
     <span
       aria-hidden
@@ -53,7 +53,7 @@ export function CategoryIcon({
         className,
       )}
     >
-      <Icon />
+      {createElement(getIndexIcon(icon))}
     </span>
   );
 }
