@@ -2,7 +2,7 @@
   "slug": "women-at-the-helm",
   "name": "Women at the Helm Index",
   "tagline": "Large listed companies around the world whose chief executive is a woman. A leadership screen, not a performance call.",
-  "thesis": "Women lead only a small minority of the world's large listed companies. This index gathers large listed companies whose chief executive is a woman so that they can be followed as one group across countries and sectors. It tracks a factual leadership characteristic and nothing else: it makes no claim that these companies will perform better or worse than any others, and it is not a judgement on any individual.\n\nThe rule: a company qualifies when the person holding the top executive role (chief executive officer, or the local equivalent such as managing director) is a woman on the as-of date, and its ordinary shares have their primary listing on a supported exchange. Every entry cites a company page, filing, press release or major news outlet naming the chief executive and the year she took office, checked on 2026-11-30. The current 17 constituents span North America, Europe, Asia and Latin America and cover all eleven sectors. They are equally weighted and the list is reviewed twice a year.\n\nDeliberately excluded: companies where a woman is chair or executive chair but someone else is chief executive, interim or acting chief executives, shared co-chief-executive roles, and women who run a division or subsidiary of a larger listed group. Membership follows the role, not the person, so it changes when leadership changes: when a chief executive leaves and her successor is not a woman, the company leaves the index at the next review; a company joins once a woman is confirmed in the permanent role.",
+  "thesis": "Women lead only a small minority of the world's large listed companies. This index gathers large listed companies whose chief executive is a woman so that they can be followed as one group across countries and sectors. It tracks a factual leadership characteristic and nothing else: it makes no claim that these companies will perform better or worse than any others, and it is not a judgement on any individual.\n\nThe rule: a company qualifies when the person holding the top executive role (chief executive officer, or the local equivalent such as managing director) is a woman on the as-of date, and its ordinary shares have their primary listing on a supported exchange. Every entry cites a company page, filing, press release or major news outlet naming the chief executive and states the year she took office, checked on 2026-11-30. The current 17 constituents span North America, Europe, Asia and Latin America and cover all eleven sectors. They are equally weighted and the list is reviewed twice a year.\n\nDeliberately excluded: companies where a woman is chair or executive chair but someone else is chief executive, interim or acting chief executives, shared co-chief-executive roles, and women who run a division or subsidiary of a larger listed group. Membership follows the role, not the person, so it changes when leadership changes: when a chief executive leaves and her successor is not a woman, the company leaves the index at the next review; a company joins once a woman is confirmed in the permanent role.",
   "category": "leadership-founders",
   "tags": [
     "women-ceos",
@@ -21,10 +21,10 @@
   "benchmark": "world",
   "startDate": "2021-01-04",
   "eligibility": {
-    "criteria": "Common stock of a company whose sole chief executive officer (or local equivalent top executive, such as managing director or group president) is a woman on the as-of date, with its primary listing on a supported exchange. Interim or acting chief executives, co-chief executives and executive chairs do not qualify. Each constituent must cite a company leadership page, filing or press release, or a major news outlet (Reuters, Bloomberg, FT, WSJ, AP), naming the chief executive and the year she took office.",
+    "criteria": "Common stock of a company whose sole chief executive officer (or local equivalent top executive, such as managing director or group president) is a woman on the as-of date, with its primary listing on a supported exchange. Interim or acting chief executives, co-chief executives and executive chairs do not qualify. Each constituent must cite a company leadership page, filing or press release, or a major news outlet (Reuters, Bloomberg, FT, WSJ, AP), naming the chief executive, and must state the year she took office.",
     "evidenceRequired": true,
     "asOf": "2026-11-30",
-    "caveat": "All 17 entries were checked against the cited sources on 2026-11-30. Chief executives change often; an announced succession is noted in the entry's evidence, and a company is removed once a successor who does not meet the rule takes office. Backtested history applies the current list to past dates, although several of these chief executives took office after the 2021 start date, so it does not show how the rule would have selected companies over time."
+    "caveat": "All 17 entries were checked on 2026-11-30 against excerpts of company pages, regulatory filings and recent news returned by web search; the full documents were not reviewed. Chief executives change often; an announced succession or a reported successor search is noted in the entry's evidence, and a company is removed once a successor who does not meet the rule takes office. Backtested history applies the current list to past dates, although several of these chief executives took office after the 2021 start date, so it does not show how the rule would have selected companies over time."
   },
   "constituents": [
     {
@@ -33,9 +33,9 @@
       "weight": null,
       "rationale": "Designs, builds and sells cars, trucks and SUVs under the Chevrolet, GMC, Buick and Cadillac brands, with its own financing arm.",
       "evidence": {
-        "claim": "CEO: Mary Barra (CEO since 2014). Still chair and CEO on 2026-11-30; November 2026 reports citing the WSJ say GM has started a successor search, but no departure or successor has been announced.",
-        "sourceUrl": "https://fortune.com/ranking/most-powerful-women/2026/mary-barra/",
-        "sourceTitle": "Mary Barra - Fortune Most Powerful Women 2026",
+        "claim": "CEO: Mary Barra (CEO since 2014). Still chair and CEO on 2026-11-30. Reports of 17-18 November 2026 citing the Wall Street Journal say GM hired a search firm to find outside candidates to succeed her, alongside internal ones; GM has announced no departure or successor.",
+        "sourceUrl": "https://gm.com/company/leadership/corporate-officers",
+        "sourceTitle": "Leadership Team - General Motors (corporate officers)",
         "checkedOn": "2026-11-30"
       },
       "security": {
@@ -66,8 +66,8 @@
       "rationale": "Global bank serving companies, governments and consumers through treasury services, markets, investment banking, wealth management and US cards.",
       "evidence": {
         "claim": "CEO: Jane Fraser (CEO since 2021)",
-        "sourceUrl": "https://fortune.com/2026/10/14/citi-ceo-jane-fraser-on-the-next-phase-of-her-turnaround-to-be-the-best-citi-has-to-beat-the-best/",
-        "sourceTitle": "Citi CEO Jane Fraser on the next phase of her turnaround (Fortune, 14 October 2026)",
+        "sourceUrl": "https://www.citigroup.com/global/about-us/leadership/jane-fraser",
+        "sourceTitle": "Jane Fraser, Chair of the Board and Chief Executive Officer - Citi leadership",
         "checkedOn": "2026-11-30"
       },
       "security": {
@@ -127,8 +127,8 @@
       "rationale": "Provides consulting, technology and outsourcing services to large organizations worldwide.",
       "evidence": {
         "claim": "CEO: Julie Sweet (CEO since 2019)",
-        "sourceUrl": "https://newsroom.accenture.com/news/2026/accenture-appoints-emma-chalwin-as-chief-marketing-officer",
-        "sourceTitle": "Accenture appoints Emma Chalwin as Chief Marketing Officer (Accenture newsroom, 8 September 2026)",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1467373/000130817925000651/acn_courtesy-pdf.pdf",
+        "sourceTitle": "Accenture plc - Form DEF 14A proxy statement (FY2026)",
         "checkedOn": "2026-11-30"
       },
       "security": {
@@ -218,8 +218,8 @@
       "rationale": "Develops medicines for cystic fibrosis and other serious diseases, including a gene-editing therapy for sickle cell disease.",
       "evidence": {
         "claim": "CEO: Reshma Kewalramani (CEO since 2020)",
-        "sourceUrl": "https://vrtx.com/leadership/reshma-kewalramani-md",
-        "sourceTitle": "Reshma Kewalramani, M.D. - Chief Executive Officer and President, Vertex leadership",
+        "sourceUrl": "https://www.vrtx.com/our-company/leadership/reshma-kewalramani/",
+        "sourceTitle": "Reshma Kewalramani, M.D., FASN - Chief Executive Officer and President, Vertex leadership",
         "checkedOn": "2026-11-30"
       },
       "security": {
@@ -247,8 +247,8 @@
       "rationale": "Defense contractor building military aircraft, space systems, missiles and mission electronics.",
       "evidence": {
         "claim": "CEO: Kathy Warden (CEO since 2019)",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1133421/000113342126000007/noc-20260401.htm",
-        "sourceTitle": "Northrop Grumman Corp - Form DEF 14A proxy statement (2026)",
+        "sourceUrl": "https://www.northropgrumman.com/who-we-are/leadership/kathy-warden",
+        "sourceTitle": "Company Leadership - Kathy Warden (Northrop Grumman)",
         "checkedOn": "2026-11-30"
       },
       "security": {
@@ -277,8 +277,8 @@
       "rationale": "Sells personal and commercial auto insurance and other property-casualty coverage in the United States.",
       "evidence": {
         "claim": "CEO: Tricia Griffith (CEO since 2016)",
-        "sourceUrl": "https://www.progressive.com/progressive-insurance/leadership/",
-        "sourceTitle": "Progressive - Leadership",
+        "sourceUrl": "https://www.progressive.com/about/leadership/",
+        "sourceTitle": "Our Leadership - Progressive",
         "checkedOn": "2026-11-30"
       },
       "security": {
@@ -307,8 +307,8 @@
       "rationale": "Mines copper, gold and molybdenum in the Americas and Indonesia.",
       "evidence": {
         "claim": "CEO: Kathleen Quirk (CEO since 2024)",
-        "sourceUrl": "https://fcx.com/about/officers",
-        "sourceTitle": "Freeport-McMoRan - Officers",
+        "sourceUrl": "https://www.fcx.com/about/officers",
+        "sourceTitle": "Executive Officers - Freeport-McMoRan",
         "checkedOn": "2026-11-30"
       },
       "security": {
@@ -337,8 +337,8 @@
       "rationale": "Real estate investment trust that owns senior housing communities, medical office buildings and research properties.",
       "evidence": {
         "claim": "CEO: Debra Cafaro (CEO since 1999)",
-        "sourceUrl": "https://www.businesswire.com/news/home/20260603284026/en",
-        "sourceTitle": "Ventas Chairman and CEO Debra A. Cafaro to Receive Cyrus McCormick Making History Award (Business Wire, June 2026)",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/740260/000074026026000010/vtr-20260401.htm",
+        "sourceTitle": "Ventas, Inc. - Form DEF 14A proxy statement (2026)",
         "checkedOn": "2026-11-30"
       },
       "security": {
@@ -365,9 +365,9 @@
       "weight": null,
       "rationale": "Provides mobile and fixed-line telecom services in Europe and Africa.",
       "evidence": {
-        "claim": "CEO: Margherita Della Valle (CEO since 2023)",
-        "sourceUrl": "https://www.vodafone.com/our-company/leadership/executive-committees/margherita-della-valle",
-        "sourceTitle": "Margherita Della Valle - Vodafone leadership",
+        "claim": "CEO: Margherita Della Valle (CEO since 2023). Interim Group Chief Executive from 1 January 2023; appointed to the permanent role on 27 April 2023.",
+        "sourceUrl": "https://www.vodafone.com/about-vodafone/who-we-are/leadership/board-of-directors/margherita-della-valle",
+        "sourceTitle": "Margherita Della Valle - Vodafone Board of Directors",
         "checkedOn": "2026-11-30"
       },
       "security": {
@@ -425,9 +425,9 @@
       "weight": null,
       "rationale": "Operates Hong Kong's stock and derivatives markets and their clearing houses, and owns the London Metal Exchange.",
       "evidence": {
-        "claim": "CEO: Bonnie Chan (CEO since 2024). Board approved a second three-year term from 1 March 2027.",
-        "sourceUrl": "https://www.scmp.com/business/markets/article/3364333/hong-kong-exchange-extends-ceo-bonnie-chans-term-3-more-years",
-        "sourceTitle": "Hong Kong exchange extends CEO Bonnie Chan's term 3 more years (South China Morning Post)",
+        "claim": "CEO: Bonnie Chan (CEO since 2024). On 17 August 2026 HKEX announced that its board had approved a second three-year term, from 1 March 2027 to 28 February 2030.",
+        "sourceUrl": "https://www.hkex.com.hk/News/News-Release/2026/260817news?sc_lang=en",
+        "sourceTitle": "Renewal of Contract of HKEX Chief Executive Officer (HKEX news release, 17 August 2026)",
         "checkedOn": "2026-11-30"
       },
       "security": {
@@ -456,9 +456,9 @@
       "weight": null,
       "rationale": "Runs South Korea's largest search portal along with e-commerce, payments, webtoon and cloud services.",
       "evidence": {
-        "claim": "CEO: Choi Soo-yeon (CEO since 2022)",
-        "sourceUrl": "https://fortune.com/ranking/most-powerful-women/2026/choi-soo-yeon/",
-        "sourceTitle": "Choi Soo-yeon - Fortune Most Powerful Women 2026",
+        "claim": "CEO: Choi Soo-yeon (CEO since 2022). Appointed at the March 2022 shareholders' meeting; named as CEO in NAVER's third-quarter 2026 results release of November 2026.",
+        "sourceUrl": "https://www.navercorp.com/en/media/pressReleasesDetail?seq=10034882",
+        "sourceTitle": "NAVER Posts Third-Quarter 2026 Revenue of KRW 3.4724 Trillion and Operating Profit of KRW 451.3 Billion (NAVER press release, November 2026)",
         "checkedOn": "2026-11-30"
       },
       "security": {
@@ -517,8 +517,8 @@
       "rationale": "Brazil's state-controlled oil company, producing oil and gas mainly from offshore fields and refining fuels.",
       "evidence": {
         "claim": "CEO: Magda Chambriard (CEO since 2024)",
-        "sourceUrl": "https://fortune.com/ranking/most-powerful-women/2026/magda-chambriard/",
-        "sourceTitle": "Magda Chambriard - Fortune Most Powerful Women 2026",
+        "sourceUrl": "https://petrobras.com.br/quem-somos/liderancas",
+        "sourceTitle": "Lideranças: veja como estamos organizados - Petrobras (leadership page)",
         "checkedOn": "2026-11-30"
       },
       "security": {

@@ -2,7 +2,7 @@
   "slug": "next-generation",
   "name": "The Next Generation Index",
   "tagline": "Listed companies with at least one founder who was under 25 on the day the company was founded.",
-  "thesis": "Some of the world's best-known companies were started by people barely out of their teens, often in a dormitory, a spare room or a first small shop. This index groups listed companies that share that origin so they can be followed side by side. It records a historical, factual characteristic of how each company began. It does not describe who runs or owns the company today, and it makes no claim about how its shares will perform.\n\nThe rule: at least one generally recognised founder was strictly under 25 years old on the day the company was founded. Age is worked out from the founder's date of birth and the founding date the company itself uses, and every entry cites a source for both, checked on 2026-11-30. The company must still be publicly listed. The 12 constituents run from Kroger (1883), UPS (1907) and Disney (1923) through Microsoft, Apple and Dell to recent listings such as Figma and Klarna. They are equally weighted and the list is reviewed once a year.\n\nDeliberately excluded: companies whose founders had already turned 25 by the founding date, even narrowly. That is why Alphabet is absent: Larry Page and Sergey Brin were both 25 when Google was incorporated in September 1998. Also excluded are companies where the founder's birth date or the founding date is unclear or disputed, businesses that a young person later took over rather than founded, and companies that are private or have been acquired.",
+  "thesis": "Some of the world's best-known companies were started by people barely out of their teens, often in a dormitory, a spare room or a first small shop. This index groups listed companies that share that origin so they can be followed side by side. It records a historical, factual characteristic of how each company began. It does not describe who runs or owns the company today, and it makes no claim about how its shares will perform.\n\nThe rule: at least one generally recognised founder was strictly under 25 years old on the day the company was founded. Age is worked out from the founder's date of birth, or from the age a regulatory filing gives for the founder on a stated date, and the founding date the company itself uses. Where only a year, or only an age on a given date, is published, the entry states the full range of possible ages and the rule has to hold across all of it. Every entry cites an encyclopaedia entry or a regulatory filing, checked on 2026-11-30. The company must still be publicly listed. The 12 constituents run from UPS (1907) and Disney (1923) through Microsoft, Apple and Dell to recent listings such as Figma and Klarna. They are equally weighted and the list is reviewed once a year.\n\nDeliberately excluded: companies whose founders had already turned 25 by the founding date, even narrowly. That is why Alphabet is absent: Larry Page and Sergey Brin were both 25 when Google was incorporated in September 1998. Also excluded are companies where the founder's birth date or the founding date is unclear, disputed or could not be confirmed in a reliable source, businesses that a young person later took over rather than founded, and companies that are private or have been acquired.",
   "category": "leadership-founders",
   "tags": [
     "founders",
@@ -21,10 +21,10 @@
   "benchmark": "sp500",
   "startDate": "2021-01-04",
   "eligibility": {
-    "criteria": "Common stock of a currently listed company, with its primary listing on a supported exchange, that has at least one generally recognised founder who was strictly under 25 years old on the date the company was founded. Age is computed from the founder's date of birth and the founding date the company itself uses in its filings or official history; where only the founding year is known, the founder must have been under 25 on every day of that year. A company is excluded if every founder was 25 or older, or if either date is unclear or disputed. Each constituent must cite a company history page, regulatory filing, encyclopaedia entry or major-outlet profile that supports both dates.",
+    "criteria": "Common stock of a currently listed company, with its primary listing on a supported exchange, that has at least one generally recognised founder who was strictly under 25 years old on the date the company was founded. Age is computed from the founder's date of birth, or from the age a regulatory filing states for the founder on a given date, and the founding date the company itself uses in its filings or official history; where only a founding year, or only an age on a given date, is known, the founder must have been under 25 on every possible date. A company is excluded if every founder was 25 or older, or if the founder's age at founding is unclear or disputed. Each constituent must cite a regulatory filing, encyclopaedia entry or company history page that supports the founder's age at founding.",
     "evidenceRequired": true,
     "asOf": "2026-11-30",
-    "caveat": "All 12 entries were checked against the cited sources on 2026-11-30. A founding date can be defined in more than one way (first product launch, incorporation, a predecessor business); the company's own stated date is used, and where sources differ the entry notes it. The rule describes founders at the start, many of whom no longer run or own the company. Figma (2025) and Klarna (2025) listed after the index start date, so earlier backtest periods contain fewer constituents."
+    "caveat": "All 12 entries were checked on 2026-11-30 against excerpts of the cited sources returned by web search; the full documents were not reviewed. For Snap, Figma, Klarna, PayPal and DoorDash the source is a prospectus that gives the founder's age on a stated date rather than a date of birth, so the entry shows a range of possible ages; for UPS the cited encyclopaedia entry states the founder's age at founding directly. A founding date can be defined in more than one way (first product launch, incorporation, a predecessor business); the company's own stated date is used, and where sources differ the entry notes it. The rule describes founders at the start, many of whom no longer run or own the company. Figma (2025) and Klarna (2025) listed after the index start date, so earlier backtest periods contain fewer constituents."
   },
   "constituents": [
     {
@@ -33,7 +33,7 @@
       "weight": null,
       "rationale": "Develops Windows, Office and the Azure cloud platform; Bill Gates and Paul Allen founded it in April 1975.",
       "evidence": {
-        "claim": "Co-founder Bill Gates (born October 1955) was 19 when the company was founded in April 1975",
+        "claim": "Co-founder Bill Gates (born 28 October 1955) was 19 when he and Paul Allen founded the company in April 1975; Britannica says he cofounded it at 19, and Microsoft marked its 50th anniversary on 4 April 2025",
         "sourceUrl": "https://www.britannica.com/money/Bill-Gates",
         "sourceTitle": "Bill Gates - Britannica Money",
         "checkedOn": "2026-11-30"
@@ -66,9 +66,9 @@
       "weight": null,
       "rationale": "Designs the iPhone, Mac and iPad and sells related services; Steve Jobs, Steve Wozniak and Ronald Wayne founded it in April 1976.",
       "evidence": {
-        "claim": "Co-founder Steve Jobs (born February 1955) was 21 when the company was founded in April 1976",
-        "sourceUrl": "https://www.computinghistory.org.uk/det/6140/Steve-Jobs-co-founder-of-Apple-is-born/",
-        "sourceTitle": "Steve Jobs, co-founder of Apple, is born - Centre for Computing History",
+        "claim": "Co-founder Steve Jobs (born 24 February 1955) was 21 when he, Steve Wozniak and Ronald Wayne founded the company on 1 April 1976 (founding date per Britannica's Apple Inc. entry)",
+        "sourceUrl": "https://www.britannica.com/money/Steve-Jobs",
+        "sourceTitle": "Steve Jobs - Britannica Money",
         "checkedOn": "2026-11-30"
       },
       "security": {
@@ -96,9 +96,9 @@
       "weight": null,
       "rationale": "Runs Facebook, Instagram and WhatsApp; it grew out of a website Mark Zuckerberg launched from a Harvard dormitory in February 2004.",
       "evidence": {
-        "claim": "Co-founder Mark Zuckerberg (born May 1984) was 19 when the company was founded in February 2004",
-        "sourceUrl": "https://www.britannica.com/facts/Mark-Zuckerberg",
-        "sourceTitle": "Mark Zuckerberg facts - Britannica",
+        "claim": "Co-founder Mark Zuckerberg (born 14 May 1984) was 19 when the company began with the launch of thefacebook.com on 4 February 2004",
+        "sourceUrl": "https://www.britannica.com/money/Mark-Zuckerberg",
+        "sourceTitle": "Mark Zuckerberg - Britannica Money",
         "checkedOn": "2026-11-30"
       },
       "security": {
@@ -128,9 +128,9 @@
       "weight": null,
       "rationale": "Sells PCs, servers and storage; Michael Dell started the business in 1984 from his room at the University of Texas at Austin.",
       "evidence": {
-        "claim": "Founder Michael Dell (born February 1965) was 18 or 19 when the company was founded in 1984 (registered as PC's Limited in January 1984; Dell's own history says he founded it at 19)",
-        "sourceUrl": "https://www.dell.com/Learn/gt/en/gtcorp1/birth-of-company",
-        "sourceTitle": "Birth of a company - Dell",
+        "claim": "Founder Michael Dell (born 23 February 1965) was 18 or 19 when he founded the company, as PC's Limited, in 1984; Dell's own history says he was 19",
+        "sourceUrl": "https://www.britannica.com/money/Michael-Dell",
+        "sourceTitle": "Michael Dell - Britannica Money",
         "checkedOn": "2026-11-30"
       },
       "security": {
@@ -159,9 +159,9 @@
       "weight": null,
       "rationale": "Operates the Snapchat camera and messaging app, which Evan Spiegel and Bobby Murphy built in 2011 while at Stanford University.",
       "evidence": {
-        "claim": "Co-founder Evan Spiegel (born June 1990) was 21 when the company was founded in July 2011 (launched as Picaboo, renamed Snapchat that September)",
-        "sourceUrl": "https://www.biography.com/business-leaders/evan-spiegel",
-        "sourceTitle": "Evan Spiegel - Biography.com",
+        "claim": "Co-founder Evan Spiegel (aged 26 on 31 December 2016 per Snap's IPO filing, so born in 1990) was 20 or 21 when he and Bobby Murphy built and launched Snapchat in 2011, and 19 to 22 across the 2010-2012 dates the filing gives for the company's legal formation",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1564408/000119312517029199/d270216ds1.htm",
+        "sourceTitle": "Snap Inc. Form S-1 registration statement (2017) - SEC",
         "checkedOn": "2026-11-30"
       },
       "security": {
@@ -188,9 +188,9 @@
       "weight": null,
       "rationale": "Runs an audio streaming service for music, podcasts and audiobooks, founded in Stockholm in 2006 by Daniel Ek and Martin Lorentzon.",
       "evidence": {
-        "claim": "Co-founder Daniel Ek (born February 1983) was 23 when the company was founded in April 2006",
-        "sourceUrl": "https://www.wikipedia.com/wiki/Daniel_Ek",
-        "sourceTitle": "Daniel Ek - Wikipedia",
+        "claim": "Co-founder Daniel Ek (born 21 February 1983) was 23 when he and Martin Lorentzon founded the company in April 2006 (founding month per Spotify's own timeline; 22 or 23 on any date in 2006)",
+        "sourceUrl": "https://www.britannica.com/money/Daniel-Ek",
+        "sourceTitle": "Daniel Ek - Britannica Money",
         "checkedOn": "2026-11-30"
       },
       "security": {
@@ -217,9 +217,9 @@
       "weight": null,
       "rationale": "Provides browser-based collaborative design software; Dylan Field and Evan Wallace founded it in 2012 after meeting at Brown University.",
       "evidence": {
-        "claim": "Co-founder Dylan Field (born 1992) was 19 or 20 when the company was founded in 2012",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Dylan_Field",
-        "sourceTitle": "Dylan Field - Wikipedia",
+        "claim": "Co-founder Dylan Field (aged 33 on 30 July 2025 per Figma's IPO prospectus, so born between 31 July 1991 and 30 July 1992) was between 19 and 21 when the company was founded in 2012",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1579878/000162828025037014/figma424b4.htm",
+        "sourceTitle": "Figma, Inc. IPO prospectus (Form 424B4, July 2025) - SEC",
         "checkedOn": "2026-11-30"
       },
       "security": {
@@ -246,9 +246,9 @@
       "weight": null,
       "rationale": "Offers buy now, pay later and other payment services; Sebastian Siemiatkowski, Niklas Adalberth and Victor Jacobsson founded it in Stockholm in 2005.",
       "evidence": {
-        "claim": "Co-founder Sebastian Siemiatkowski (born October 1981) was 23 when the company was founded in 2005",
-        "sourceUrl": "https://wikipedia.com/wiki/Sebastian_Siemiatkowski",
-        "sourceTitle": "Sebastian Siemiatkowski - Wikipedia",
+        "claim": "Co-founder Sebastian Siemiatkowski (aged 43 on 30 June 2025 per Klarna's IPO prospectus) was 22 or 23 when the company was founded in February 2005 (founding month per Klarna's investor-relations leadership page)",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2003292/000200329225000052/klarnagroupplc424b4.htm",
+        "sourceTitle": "Klarna Group plc IPO prospectus (Form 424B4, September 2025) - SEC",
         "checkedOn": "2026-11-30"
       },
       "security": {
@@ -273,11 +273,11 @@
       "ticker": "PYPL",
       "mic": "XNAS",
       "weight": null,
-      "rationale": "Operates the PayPal and Venmo payment networks; it traces its origin to Confinity, founded in December 1998 by Max Levchin, Peter Thiel and Luke Nosek.",
+      "rationale": "Operates the PayPal and Venmo payment networks; it traces its origin to Confinity, which Max Levchin and Peter Thiel co-founded in December 1998 and which merged with X.com in March 2000.",
       "evidence": {
-        "claim": "Co-founder Max Levchin (born July 1975) was 23 when the company was founded (as Confinity) in December 1998",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Max_Levchin",
-        "sourceTitle": "Max Levchin - Wikipedia",
+        "claim": "Co-founder Max Levchin (aged 26 on 31 December 2001 per PayPal's IPO registration statement, so born in 1975) was 22 or 23 when he and Peter Thiel co-founded Confinity, the company that launched PayPal, in December 1998",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001103415/000091205702001968/a2060419zs-1a.htm",
+        "sourceTitle": "PayPal, Inc. Form S-1/A registration statement (2002) - SEC",
         "checkedOn": "2026-11-30"
       },
       "security": {
@@ -300,13 +300,44 @@
       }
     },
     {
+      "ticker": "DASH",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Operates restaurant and grocery delivery platforms including DoorDash, Wolt and Deliveroo; it was founded in 2013 and its IPO prospectus names Tony Xu, Andy Fang and Stanley Tang as co-founders.",
+      "evidence": {
+        "claim": "Co-founder Andy Fang (aged 28 on 30 September 2020 per DoorDash's IPO prospectus, so born between 1 October 1991 and 30 September 1992) was between 20 and 22 when the company was founded in 2013",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1792789/000119312520313884/d752207d424b4.htm",
+        "sourceTitle": "DoorDash, Inc. IPO prospectus (Form 424B4, December 2020) - SEC",
+        "checkedOn": "2026-11-30"
+      },
+      "security": {
+        "ticker": "DASH",
+        "mic": "XNAS",
+        "name": "DoorDash, Inc.",
+        "sector": "Consumer Discretionary",
+        "industry": "Food Delivery",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Operates local commerce platforms for restaurant and grocery delivery, including DoorDash, Wolt and Deliveroo.",
+        "foundedYear": 2013,
+        "listedSince": "2020-12-09",
+        "aliases": [
+          "DoorDash",
+          "Wolt",
+          "Deliveroo"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
       "ticker": "DIS",
       "mic": "XNYS",
       "weight": null,
       "rationale": "Runs film and TV studios, streaming services and theme parks; Walt and Roy Disney founded it in October 1923 as the Disney Brothers Cartoon Studio.",
       "evidence": {
-        "claim": "Co-founder Walt Disney (born December 1901) was 21 when the company was founded in October 1923",
-        "sourceUrl": "https://britannica.com/biography/Walt-Disney/Introduction",
+        "claim": "Co-founder Walt Disney (born 5 December 1901) was 21 when he and his brother Roy founded the company, as the Disney Brothers Cartoon Studio, on 16 October 1923 (founding date per Disney's official D23 history)",
+        "sourceUrl": "https://www.britannica.com/biography/Walt-Disney",
         "sourceTitle": "Walt Disney - Britannica",
         "checkedOn": "2026-11-30"
       },
@@ -336,11 +367,11 @@
       "ticker": "UPS",
       "mic": "XNYS",
       "weight": null,
-      "rationale": "Delivers packages and runs logistics networks worldwide; Jim Casey and Claude Ryan started it in Seattle in August 1907 as the American Messenger Company.",
+      "rationale": "Delivers packages and runs logistics networks worldwide; Jim Casey and Claude Ryan started it in Seattle in 1907 as the American Messenger Company.",
       "evidence": {
-        "claim": "Co-founder Jim Casey (born March 1888) was 19 when the company was founded in August 1907",
-        "sourceUrl": "https://www.britannica.com/print/article/683594",
-        "sourceTitle": "United Parcel Service - Britannica",
+        "claim": "Co-founder Jim Casey was 19, per Britannica, when he and Claude Ryan founded the company in Seattle in 1907 as the American Messenger Company; UPS's own history describes the pair as two teenage entrepreneurs",
+        "sourceUrl": "https://www.britannica.com/money/United-Parcel-Service",
+        "sourceTitle": "United Parcel Service (UPS) - Britannica Money",
         "checkedOn": "2026-11-30"
       },
       "security": {
@@ -357,38 +388,6 @@
         "listedSince": null,
         "aliases": [
           "UPS"
-        ],
-        "confidence": "high"
-      }
-    },
-    {
-      "ticker": "KR",
-      "mic": "XNYS",
-      "weight": null,
-      "rationale": "Operates supermarkets across the United States; Bernard Kroger opened its first grocery store in Cincinnati in 1883.",
-      "evidence": {
-        "claim": "Founder Bernard Kroger (born January 1860) was 23 when the company was founded in July 1883",
-        "sourceUrl": "https://www.supermarketnews.com/retail-amp-financial/kroger-founded-hard-work",
-        "sourceTitle": "Kroger Founded on Hard Work - Supermarket News",
-        "checkedOn": "2026-11-30"
-      },
-      "security": {
-        "ticker": "KR",
-        "mic": "XNYS",
-        "name": "Kroger Co.",
-        "sector": "Consumer Staples",
-        "industry": "Food Retail",
-        "country": "US",
-        "currency": "USD",
-        "sizeTier": "large",
-        "description": "Operates supermarkets across the US under banners including Kroger, Ralphs, Fred Meyer and Harris Teeter.",
-        "foundedYear": 1883,
-        "listedSince": null,
-        "aliases": [
-          "Kroger",
-          "The Kroger Co.",
-          "Ralphs",
-          "Harris Teeter"
         ],
         "confidence": "high"
       }
