@@ -8,8 +8,8 @@ import type { IndexEditData } from "@/lib/indices/types";
 
 import { Builder, BuilderHost } from "./builder";
 import { DuplicateStarter } from "./duplicate-starter";
-import { loadBuilderCompanies, loadBuilderReference } from "./server";
-import { blankState, stateFromEditData } from "./state";
+import { loadBuilderCompanies, loadBuilderCompanyBySymbol, loadBuilderReference } from "./server";
+import { blankState, builderReducer, stateFromEditData } from "./state";
 import { PublishSuccess } from "./success";
 
 type RawParams = Record<string, string | string[] | undefined>;
@@ -29,13 +29,17 @@ function currentPath(path: string, params: RawParams): string {
   return text ? `${path}?${text}` : path;
 }
 
-async function wizardFor(data: IndexEditData | null) {
-  const [reference, companies] = await Promise.all([
+async function wizardFor(data: IndexEditData | null, addSymbol: string | null = null) {
+  const [reference, companies, added] = await Promise.all([
     loadBuilderReference(),
     loadBuilderCompanies(data?.constituents.map((member) => member.securityId) ?? []),
+    !data && addSymbol ? loadBuilderCompanyBySymbol(addSymbol) : null,
   ]);
   if (!data) {
-    return { reference, initial: blankState(reference.today), dropped: [] as string[] };
+    const blank = blankState(reference.today);
+    // The reducer ignores a company that cannot be added (an ETF or one no longer trading).
+    const initial = added ? builderReducer(blank, { type: "addCompany", company: added }) : blank;
+    return { reference, initial, dropped: [] as string[] };
   }
   const { state, dropped } = stateFromEditData(data, companies);
   return { reference, initial: state, dropped };
@@ -43,7 +47,8 @@ async function wizardFor(data: IndexEditData | null) {
 
 /**
  * `/create`, `/create?draft=<id>` and `/create?from=<slug>`: a new index, a draft being resumed,
- * or a duplicate being started. Signed-out visitors go to sign-in and come back here.
+ * or a duplicate being started. `/create?add=<TICKER.MIC>` starts a new index with that company
+ * already selected (ignored when the symbol is unknown or the company cannot be added). Signed-out visitors go to sign-in and come back here.
  */
 export async function CreateBuilderLoader({ searchParams }: { searchParams: Promise<RawParams> }) {
   const params = await searchParams;
@@ -90,7 +95,7 @@ export async function CreateBuilderLoader({ searchParams }: { searchParams: Prom
     if (!data) notFound();
   }
 
-  const { reference, initial, dropped } = await wizardFor(data);
+  const { reference, initial, dropped } = await wizardFor(data, single(params.add));
   return (
     <BuilderHost initialState={initial} original={null} reference={reference} dropped={dropped} />
   );

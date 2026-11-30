@@ -192,6 +192,7 @@ export function PerformancePanel({
           {RETURN_STATS.map((item) => (
             <Stat
               key={item.period}
+              definition
               size="sm"
               label={item.label}
               value={<ReturnFigure value={stats.returns[item.period]} />}
@@ -267,7 +268,7 @@ export function PerformancePanel({
         ) : null}
       </Card>
 
-      <dl className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-3">
         <RiskFigure
           label="Volatility"
           value={formatPercent(stats.annualizedVolatility)}
@@ -289,7 +290,7 @@ export function PerformancePanel({
                 : `Published on ${formatDate(performance.liveFrom)}. No trading day has closed since, so everything shown is still a backtest.`
           }
         />
-      </dl>
+      </div>
 
       <div className="flex flex-col gap-2">
         {performance.hasBacktest ? <Disclaimer preset="backtest" /> : null}

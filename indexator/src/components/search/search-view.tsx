@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Plus, Search, SearchX } from "lucide-react";
 
 import { CategoryIcon } from "@/components/explore/category-tiles";
-import { IndexCover, IndexDataBadges, indexHref } from "@/components/index";
+import { createWithCompanyHref, IndexCover, IndexDataBadges, indexHref } from "@/components/index";
 import { UserListItem } from "@/components/social";
 import {
   Button,
@@ -75,7 +75,8 @@ async function creatorsWithState(creators: SearchCreator[], viewer: Viewer) {
     creators.map(async (creator) => ({
       ...creator,
       isSelf: viewer?.id === creator.id,
-      isFollowing: viewer && viewer.id !== creator.id ? await isFollowingUser(viewer, creator.id) : false,
+      isFollowing:
+        viewer && viewer.id !== creator.id ? await isFollowingUser(viewer, creator.id) : false,
     })),
   );
 }
@@ -128,7 +129,8 @@ export async function SearchView({ searchParams }: { searchParams: Promise<RawSe
     cardsFor(results, viewer),
     creatorsWithState(results.creators, viewer),
   ]);
-  const total = cards.length + results.companies.length + creators.length + results.categories.length;
+  const total =
+    cards.length + results.companies.length + creators.length + results.categories.length;
   const limit = tabScope === "all" ? ALL_LIMIT : SCOPE_LIMIT;
   const moreHref = (target: SearchScope, count: number) =>
     tabScope === "all" && count >= limit ? searchPageHref(query, target) : undefined;
@@ -141,7 +143,7 @@ export async function SearchView({ searchParams }: { searchParams: Promise<RawSe
         param="scope"
         tabs={TABS.map((tab) => ({ href: searchPageHref(query, tab.scope), label: tab.label }))}
       />
-      <p aria-live="polite" className="text-ink-secondary text-sm">
+      <p aria-live="polite" className="text-sm text-ink-secondary">
         {total === 0
           ? `No matches for “${query}”.`
           : tabScope === "all"
@@ -172,7 +174,7 @@ export async function SearchView({ searchParams }: { searchParams: Promise<RawSe
               title="Companies"
               href={moreHref("companies", results.companies.length)}
             >
-              <ul className="divide-line border-line bg-surface divide-y rounded-xl border">
+              <ul className="divide-y divide-line rounded-xl border border-line bg-surface">
                 {results.companies.map((company) => (
                   <li key={company.securityId}>
                     <CompanyResult company={company} query={query} />
@@ -183,8 +185,12 @@ export async function SearchView({ searchParams }: { searchParams: Promise<RawSe
           ) : null}
 
           {creators.length ? (
-            <ResultGroup id="creators" title="Creators" href={moreHref("creators", creators.length)}>
-              <ul className="divide-line border-line bg-surface divide-y rounded-xl border px-3 sm:px-4">
+            <ResultGroup
+              id="creators"
+              title="Creators"
+              href={moreHref("creators", creators.length)}
+            >
+              <ul className="divide-y divide-line rounded-xl border border-line bg-surface px-3 sm:px-4">
                 {creators.map((creator) => (
                   <li key={creator.id}>
                     <UserListItem user={creator} signedIn={signedIn} />
@@ -207,7 +213,12 @@ export async function SearchView({ searchParams }: { searchParams: Promise<RawSe
 
 function SearchForm({ query, scope }: { query: string; scope: SearchScope }) {
   return (
-    <form action="/search" role="search" aria-label="Search Indexator" className="flex max-w-2xl gap-2">
+    <form
+      action="/search"
+      role="search"
+      aria-label="Search Indexator"
+      className="flex max-w-2xl gap-2"
+    >
       <Input
         key={query}
         type="search"
@@ -267,23 +278,23 @@ function IndexResult({ index, query }: { index: IndexCardData; query: string }) 
     >
       <IndexCover icon={index.icon} color={index.color} size="md" />
       <div className="min-w-0 flex-1 basis-[calc(100%-3.5rem)] sm:basis-0">
-        <h3 className="text-ink truncate text-base font-medium">
+        <h3 className="truncate text-base font-medium text-ink">
           <CardLink href={indexHref(index)}>
             <Highlight text={index.name} query={query} />
           </CardLink>
         </h3>
         {index.tagline ? (
-          <p className="text-ink-secondary truncate text-sm">
+          <p className="truncate text-sm text-ink-secondary">
             <Highlight text={index.tagline} query={query} />
           </p>
         ) : null}
-        <p className="text-ink-tertiary flex min-w-0 items-center gap-1.5 text-xs">
+        <p className="flex min-w-0 items-center gap-1.5 text-xs text-ink-tertiary">
           <span className="truncate">
             {index.creator.displayName} · {categoryName(index.category)} ·{" "}
             {pluralize(index.constituentsCount, "company", "companies")}
           </span>
           {index.status === "draft" ? (
-            <span className="text-warning shrink-0 font-medium">Draft</span>
+            <span className="shrink-0 font-medium text-warning">Draft</span>
           ) : index.visibility === "private" ? (
             <span className="shrink-0 font-medium">Private</span>
           ) : null}
@@ -296,7 +307,7 @@ function IndexResult({ index, query }: { index: IndexCardData; query: string }) 
             <IndexDataBadges index={index} className="relative z-10" />
           </>
         ) : (
-          <span className="text-ink-tertiary text-xs">No track record yet</span>
+          <span className="text-xs text-ink-tertiary">No track record yet</span>
         )}
       </div>
     </Card>
@@ -309,16 +320,16 @@ function CompanyResult({ company, query }: { company: SearchCompany; query: stri
     <div className="flex flex-col gap-2 px-3 py-3 sm:flex-row sm:items-center sm:gap-4 sm:px-4">
       <Link
         href={href}
-        className="focus-ring group flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-lg"
+        className="group flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-lg focus-ring"
       >
-        <span className="border-line bg-sunken text-ink inline-flex h-9 min-w-16 shrink-0 items-center justify-center rounded-md border px-1.5 font-mono text-xs font-medium">
+        <span className="inline-flex h-9 min-w-16 shrink-0 items-center justify-center rounded-md border border-line bg-sunken px-1.5 font-mono text-xs font-medium text-ink">
           <Highlight text={company.ticker} query={query} />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="text-ink block truncate font-medium group-hover:underline">
+          <span className="block truncate font-medium text-ink group-hover:underline">
             <Highlight text={company.name} query={query} />
           </span>
-          <span className="text-ink-tertiary block truncate text-xs">
+          <span className="block truncate text-xs text-ink-tertiary">
             {company.matchedAlias ? `Also known as ${company.matchedAlias} · ` : ""}
             {company.exchange.code} · {countryName(company.country)} · {company.sector}
             {company.indexCount
@@ -327,8 +338,17 @@ function CompanyResult({ company, query }: { company: SearchCompany; query: stri
           </span>
         </span>
       </Link>
-      <Button asChild variant="ghost" size="sm" leadingIcon={<Plus aria-hidden />} className="self-start sm:self-center">
-        <Link href="/create" aria-label={`Start an index with ${company.name}`}>
+      <Button
+        asChild
+        variant="ghost"
+        size="sm"
+        leadingIcon={<Plus aria-hidden />}
+        className="self-start sm:self-center"
+      >
+        <Link
+          href={createWithCompanyHref(company.symbol)}
+          aria-label={`Start an index with ${company.name}`}
+        >
           Start an index with this company
         </Link>
       </Button>
@@ -349,20 +369,20 @@ function CategoryList({
         <li key={category.slug} className="min-w-0">
           <Link
             href={`/explore/${category.slug}`}
-            className="focus-ring border-line bg-surface hover:border-line-strong duration-fast flex min-h-14 items-center gap-3 rounded-xl border px-3 py-2.5 transition-colors"
+            className="flex min-h-14 items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2.5 focus-ring transition-colors duration-fast hover:border-line-strong"
           >
             {isCategorySlug(category.slug) ? (
               <CategoryIcon slug={category.slug} icon={category.icon} size="sm" />
             ) : null}
             <span className="min-w-0 flex-1">
-              <span className="text-ink block truncate font-medium">
+              <span className="block truncate font-medium text-ink">
                 <Highlight text={category.name} query={query} />
               </span>
-              <span className="text-ink-tertiary block text-xs tabular-nums">
+              <span className="block text-xs text-ink-tertiary tabular-nums">
                 {pluralize(category.indexCount, "public index", "public indices")}
               </span>
             </span>
-            <ArrowRight aria-hidden className="text-ink-tertiary size-4 shrink-0" />
+            <ArrowRight aria-hidden className="size-4 shrink-0 text-ink-tertiary" />
           </Link>
         </li>
       ))}
@@ -399,7 +419,7 @@ function Suggestions({
       ) : null}
       {suggestions.companies.length ? (
         <ResultGroup id="popular-companies" title="Popular companies">
-          <ul className="divide-line border-line bg-surface divide-y rounded-xl border">
+          <ul className="divide-y divide-line rounded-xl border border-line bg-surface">
             {suggestions.companies.map((company) => (
               <li key={company.securityId}>
                 <CompanyResult company={company} query="" />

@@ -140,7 +140,7 @@ export default function DataPage() {
           licensed. A proxy follows its index closely but not exactly: fund fees, cash holdings and
           the timing of dividends cause small differences.
         </p>
-        <div className="overflow-x-auto rounded-lg border border-line">
+        <div className="relative overflow-x-auto rounded-lg border border-line">
           <table className="w-full min-w-[22rem] text-left text-sm">
             <caption className="sr-only">Benchmarks and the ETFs that track them</caption>
             <thead className="bg-sunken text-ink-tertiary">

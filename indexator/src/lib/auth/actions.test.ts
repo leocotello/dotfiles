@@ -17,6 +17,7 @@ class Redirected extends Error {
 const request = vi.hoisted(() => ({
   ip: "198.51.100.1",
   cookie: null as string | null,
+  theme: null as string | null,
   afterTasks: [] as (() => unknown)[],
 }));
 
@@ -29,6 +30,9 @@ vi.mock("./cookies", () => ({
   },
   deleteSessionCookie: async () => {
     request.cookie = null;
+  },
+  setThemeCookie: async (stored: { theme?: string } | null) => {
+    request.theme = stored?.theme ?? "default";
   },
   tryCookieWrite: async (write: () => Promise<void>) => write(),
 }));
@@ -86,6 +90,7 @@ beforeAll(async () => {
 beforeEach(async () => {
   request.ip = "198.51.100.1";
   request.cookie = null;
+  request.theme = null;
   request.afterTasks.length = 0;
   await db.delete(rateLimits);
   await db.delete(sessions);
@@ -105,6 +110,21 @@ describe("signInAction", () => {
     expect(unknown).toEqual(wrong);
     expect(request.cookie).toBeNull();
     expect(await db.select().from(sessions)).toEqual([]);
+  });
+
+  it("sets the theme cookie from the saved preference, so a new device shows it at once", async () => {
+    await db
+      .update(users)
+      .set({ preferences: { theme: "dark" } })
+      .where(eq(users.id, userId));
+    try {
+      await outcome(
+        actions.signInAction(null, form({ email: "member@test.example", password: PASSWORD })),
+      );
+      expect(request.theme).toBe("dark");
+    } finally {
+      await db.update(users).set({ preferences: {} }).where(eq(users.id, userId));
+    }
   });
 
   it("stores only the digest of the session token and never redirects off-site", async () => {

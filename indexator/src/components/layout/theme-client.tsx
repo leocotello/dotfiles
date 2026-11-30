@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 import { Monitor, Moon, Sun } from "lucide-react";
 
 import { SegmentedControl } from "@/components/ui/segmented-control";
@@ -84,9 +85,19 @@ export function useTheme(): {
 /**
  * Mounted once in the root layout. Keeps `<html data-theme>` right after the inline script has
  * done the first paint: it follows the OS when the preference is "system", and re-applies the
- * attribute that React's development-mode remount strips from `<html>`.
+ * attribute that React's development-mode remount strips from `<html>`. It also picks up a cookie
+ * the server changed without a full page load (sign-in sets it from the saved preference, then
+ * navigates client-side), checking on every route change.
  */
 export function ThemeSync() {
+  const pathname = usePathname();
+  useLayoutEffect(() => {
+    const preference = readPreference();
+    if (document.documentElement.dataset.themePreference === preference) return;
+    apply(preference);
+    window.dispatchEvent(new Event(CHANGE_EVENT));
+  }, [pathname]);
+
   useLayoutEffect(() => {
     apply(readPreference());
     const media = window.matchMedia(DARK_QUERY);

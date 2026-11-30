@@ -46,12 +46,27 @@ export async function OwnerPanel({ detail, viewer }: OwnerPanelProps) {
 
       {isDraft ? null : (
         <dl className="grid grid-cols-2 gap-x-5 gap-y-4 sm:grid-cols-3 lg:grid-cols-6">
-          <Stat size="sm" label="Views, 7 days" value={formatCount(views?.last7Days ?? 0)} />
-          <Stat size="sm" label="Views, 30 days" value={formatCount(views?.last30Days ?? 0)} />
-          <Stat size="sm" label="Followers" value={formatCount(detail.counts.followers)} />
-          <Stat size="sm" label="Saves" value={formatCount(detail.counts.saves)} />
-          <Stat size="sm" label="Likes" value={formatCount(detail.counts.likes)} />
-          <Stat size="sm" label="Duplicates" value={formatCount(detail.counts.forks)} />
+          <Stat
+            definition
+            size="sm"
+            label="Views, 7 days"
+            value={formatCount(views?.last7Days ?? 0)}
+          />
+          <Stat
+            definition
+            size="sm"
+            label="Views, 30 days"
+            value={formatCount(views?.last30Days ?? 0)}
+          />
+          <Stat
+            definition
+            size="sm"
+            label="Followers"
+            value={formatCount(detail.counts.followers)}
+          />
+          <Stat definition size="sm" label="Saves" value={formatCount(detail.counts.saves)} />
+          <Stat definition size="sm" label="Likes" value={formatCount(detail.counts.likes)} />
+          <Stat definition size="sm" label="Duplicates" value={formatCount(detail.counts.forks)} />
         </dl>
       )}
 

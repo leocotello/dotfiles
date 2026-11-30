@@ -8,6 +8,7 @@ import "server-only";
 import { cookies, headers } from "next/headers";
 
 import { isProduction } from "@/lib/config/env";
+import { resolvePreferences, THEME_COOKIE, THEME_COOKIE_MAX_AGE } from "@/lib/domain/preferences";
 
 /** `__Host-` pins the cookie to this exact origin over HTTPS; it needs `Secure`, so production only. */
 export const SESSION_COOKIE = isProduction ? "__Host-indexator_session" : "indexator_session";
@@ -35,6 +36,23 @@ export function sessionCookieOptions(expiresAt: Date) {
 /** Sets the session cookie. Only possible in Server Actions and Route Handlers. */
 export async function setSessionCookie(token: string, expiresAt: Date): Promise<void> {
   (await cookies()).set(SESSION_COOKIE, token, sessionCookieOptions(expiresAt));
+}
+
+/**
+ * The theme cookie for a user's saved preference, so a new device shows their theme from the first
+ * page after sign-in. Readable by the pre-paint script, hence not httpOnly.
+ */
+export function themeCookie(storedPreferences: unknown) {
+  return {
+    name: THEME_COOKIE,
+    value: resolvePreferences(storedPreferences).theme,
+    options: { path: "/", sameSite: "lax", maxAge: THEME_COOKIE_MAX_AGE },
+  } as const;
+}
+
+export async function setThemeCookie(storedPreferences: unknown): Promise<void> {
+  const { name, value, options } = themeCookie(storedPreferences);
+  (await cookies()).set(name, value, options);
 }
 
 export async function deleteSessionCookie(): Promise<void> {

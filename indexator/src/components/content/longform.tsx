@@ -132,9 +132,11 @@ export function Formula({
   className?: string;
 }) {
   return (
+    // Focusable so keyboard users can scroll a formula that is wider than a phone screen.
     <pre
+      tabIndex={0}
       className={cn(
-        "overflow-x-auto rounded-md border border-line bg-sunken px-4 py-3 font-mono text-sm leading-6 whitespace-pre text-ink",
+        "overflow-x-auto rounded-md border border-line bg-sunken px-4 py-3 font-mono text-sm leading-6 whitespace-pre text-ink focus-ring",
         className,
       )}
     >

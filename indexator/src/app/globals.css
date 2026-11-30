@@ -286,7 +286,7 @@
   --chart-3: oklch(0.6 0.102 192);
   --chart-4: oklch(0.73 0.148 85);
   --chart-5: oklch(0.47 0.17 328);
-  --chart-6: oklch(0.57 0.13 150);
+  --chart-6: oklch(0.545 0.13 150);
   --chart-7: oklch(0.64 0.12 238);
   --chart-8: oklch(0.55 0.19 12);
 
@@ -407,7 +407,7 @@
   --chart-2: oklch(0.695 0.15 52);
   --chart-3: oklch(0.66 0.11 192);
   --chart-4: oklch(0.695 0.13 85);
-  --chart-5: oklch(0.6 0.16 328);
+  --chart-5: oklch(0.67 0.16 328);
   --chart-6: oklch(0.6 0.13 150);
   --chart-7: oklch(0.68 0.11 238);
   --chart-8: oklch(0.63 0.17 12);
@@ -933,7 +933,7 @@
   --chart-2-on: oklch(0.185 0.008 265);
   --chart-3-on: oklch(0.185 0.008 265);
   --chart-4-on: oklch(0.185 0.008 265);
-  --chart-5-on: oklch(1 0 0);
+  --chart-5-on: oklch(0.185 0.008 265);
   --chart-6-on: oklch(0.185 0.008 265);
   --chart-7-on: oklch(0.185 0.008 265);
   --chart-8-on: oklch(0.185 0.008 265);

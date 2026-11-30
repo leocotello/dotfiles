@@ -11,6 +11,15 @@ export type Theme = (typeof THEMES)[number];
 /** Light is the primary experience; `dark` and `system` (follow the device) are opt-in. */
 export const DEFAULT_THEME: Theme = "light";
 
+/**
+ * Cookie holding this browser's theme preference. Readable by the pre-paint script (so not
+ * httpOnly); the server sets it from the saved preference at sign-in, the toggle afterwards.
+ */
+export const THEME_COOKIE = "theme";
+
+/** One year. */
+export const THEME_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
+
 /** Per-user settings stored as JSON in `users.preferences`. */
 export interface UserPreferences {
   theme: Theme;
@@ -95,10 +104,7 @@ export function resolvePreferences(stored: unknown): UserPreferences {
 }
 
 /** Applies a validated patch on top of stored preferences, producing the new value to store. */
-export function mergePreferences(
-  stored: unknown,
-  patch: UserPreferencesPatch,
-): UserPreferences {
+export function mergePreferences(stored: unknown, patch: UserPreferencesPatch): UserPreferences {
   const current = resolvePreferences(stored);
   const notifications = { ...current.notifications };
   for (const type of NOTIFICATION_TYPES) {

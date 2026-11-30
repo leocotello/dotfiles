@@ -4,7 +4,7 @@ import { connection } from "next/server";
 import { Plus, Shapes } from "lucide-react";
 import { Suspense } from "react";
 
-import { IndexCard, IndexCardSkeleton } from "@/components/index";
+import { createWithCompanyHref, IndexCard, IndexCardSkeleton } from "@/components/index";
 import { PageSection } from "@/components/layout";
 import {
   Badge,
@@ -203,7 +203,7 @@ function StartIndexCard({ security }: { security: SecurityListItem }) {
         companies, set the weights, and track how the idea moves.
       </p>
       <Button asChild leadingIcon={<Plus />} className="self-start">
-        <Link href="/create">Start an index</Link>
+        <Link href={createWithCompanyHref(security.symbol)}>Start an index</Link>
       </Button>
     </Card>
   );
@@ -343,7 +343,7 @@ async function MembershipsRegion({ security }: { security: SecurityListItem }) {
         action={
           isSelectableForIndex(security) ? (
             <Button asChild variant="outline" leadingIcon={<Plus />}>
-              <Link href="/create">Start an index</Link>
+              <Link href={createWithCompanyHref(security.symbol)}>Start an index</Link>
             </Button>
           ) : (
             <Button asChild variant="outline">

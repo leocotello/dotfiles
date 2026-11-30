@@ -340,10 +340,15 @@ export async function IndexPage({ params, searchParams }: IndexPageProps) {
           data-testid="community-counts"
           className="grid grid-cols-2 gap-4 rounded-xl border border-line p-4 sm:grid-cols-4"
         >
-          <Stat size="sm" label="Likes" value={formatCount(detail.counts.likes)} />
-          <Stat size="sm" label="Followers" value={formatCount(detail.counts.followers)} />
-          <Stat size="sm" label="Saves" value={formatCount(detail.counts.saves)} />
-          <Stat size="sm" label="Duplicates" value={formatCount(detail.counts.forks)} />
+          <Stat definition size="sm" label="Likes" value={formatCount(detail.counts.likes)} />
+          <Stat
+            definition
+            size="sm"
+            label="Followers"
+            value={formatCount(detail.counts.followers)}
+          />
+          <Stat definition size="sm" label="Saves" value={formatCount(detail.counts.saves)} />
+          <Stat definition size="sm" label="Duplicates" value={formatCount(detail.counts.forks)} />
         </dl>
         {detail.status === "draft" ? (
           <p className="text-sm text-ink-secondary">Comments open once the index is published.</p>

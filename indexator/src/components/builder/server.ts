@@ -13,6 +13,7 @@ import {
   getMarketData,
   getProviderInfo,
   getSecuritiesByIds,
+  getSecurityBySymbol,
   getSecurityFacets,
   listSecurities,
   toSecurityRef,
@@ -81,6 +82,16 @@ async function enrich(items: readonly SecurityListItem[]): Promise<BuilderCompan
 export async function loadBuilderCompanies(ids: readonly string[]): Promise<BuilderCompany[]> {
   if (ids.length === 0) return [];
   return enrich(await getSecuritiesByIds([...ids]));
+}
+
+/**
+ * The company named by a `TICKER.MIC` symbol from a link (`/create?add=`), or `null` when the
+ * symbol is malformed or unknown. Whether it can be added is still up to the reducer.
+ */
+export async function loadBuilderCompanyBySymbol(symbol: string): Promise<BuilderCompany | null> {
+  if (!/^[A-Za-z0-9.\-]{3,24}$/.test(symbol)) return null;
+  const item = await getSecurityBySymbol(symbol);
+  return item ? (await enrich([item]))[0] : null;
 }
 
 /** Everything the wizard needs besides the index itself. */

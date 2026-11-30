@@ -1,4 +1,10 @@
-import { DEFAULT_THEME, THEMES, type Theme } from "@/lib/domain/preferences";
+import {
+  DEFAULT_THEME,
+  THEME_COOKIE,
+  THEME_COOKIE_MAX_AGE,
+  THEMES,
+  type Theme,
+} from "@/lib/domain/preferences";
 
 /**
  * Theme plumbing shared by the server (root layout) and the client (toggle).
@@ -9,10 +15,7 @@ import { DEFAULT_THEME, THEMES, type Theme } from "@/lib/domain/preferences";
  * `<html data-theme-preference>` holds what the user picked.
  */
 
-export const THEME_COOKIE = "theme";
-
-/** One year. */
-export const THEME_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
+export { THEME_COOKIE, THEME_COOKIE_MAX_AGE };
 
 /** localStorage key remembering that the demo-data notice is collapsed (phones only). */
 export const DEMO_BANNER_STORAGE_KEY = "demo-banner";

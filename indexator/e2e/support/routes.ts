@@ -1,0 +1,38 @@
+/** The main routes every page-level check walks, for a guest and for the demo account. */
+export const GUEST_ROUTES = [
+  "/",
+  "/explore",
+  "/explore/technology",
+  "/explore/all",
+  "/search?q=space",
+  "/i/ai-revolution",
+  "/stocks/NVDA.XNAS",
+  "/u/marina_alves",
+  "/compare?i=ai-revolution,robotics",
+  "/library",
+  "/profile",
+  "/plans",
+  "/about/methodology",
+  "/about/data",
+  "/legal/disclaimer",
+  "/legal/terms",
+  "/legal/privacy",
+  "/sign-in",
+  "/sign-up",
+  "/forgot-password",
+] as const;
+
+export const DEMO_ROUTES = [
+  "/",
+  "/explore",
+  "/i/ai-revolution",
+  "/i/demo-my-first-basket",
+  "/create",
+  "/library",
+  "/library?tab=following",
+  "/library?tab=collections",
+  "/notifications",
+  "/settings",
+  "/u/demo",
+  "/compare?i=ai-revolution,robotics",
+] as const;

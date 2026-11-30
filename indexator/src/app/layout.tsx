@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
@@ -64,7 +65,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="antialiased">
         <TooltipProvider>{children}</TooltipProvider>
         <Toaster />
-        <ThemeSync />
+        {/* It reads the pathname, which is request data on dynamic routes. */}
+        <Suspense fallback={null}>
+          <ThemeSync />
+        </Suspense>
       </body>
     </html>
   );

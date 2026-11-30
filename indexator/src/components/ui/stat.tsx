@@ -17,6 +17,11 @@ export interface StatProps extends Omit<React.ComponentProps<"div">, "children">
   badge?: React.ReactNode;
   size?: keyof typeof VALUE_SIZES;
   align?: "start" | "end";
+  /**
+   * Renders the label as `<dt>` and the figure as `<dd>`, for stats placed directly in a `<dl>`
+   * (the outer `<div>` is the name-value group the list allows).
+   */
+  definition?: boolean;
 }
 
 /**
@@ -31,9 +36,13 @@ export function Stat({
   badge,
   size = "md",
   align = "start",
+  definition = false,
   className,
   ...props
 }: StatProps) {
+  const Term = definition ? "dt" : "div";
+  const Value = definition ? "dd" : "span";
+  const Sub = definition ? "dd" : "div";
   return (
     <div
       data-slot="stat"
@@ -44,12 +53,12 @@ export function Stat({
       )}
       {...props}
     >
-      <div className="flex h-5 max-w-full items-center gap-1.5">
-        <span className="eyebrow text-ink-tertiary truncate">{label}</span>
+      <Term className="flex h-5 max-w-full items-center gap-1.5">
+        <span className="truncate eyebrow text-ink-tertiary">{label}</span>
         {badge}
-      </div>
-      <span className={cn("text-ink truncate tabular-nums", VALUE_SIZES[size])}>{value}</span>
-      {sub ? <div className="text-ink-secondary text-sm">{sub}</div> : null}
+      </Term>
+      <Value className={cn("truncate text-ink tabular-nums", VALUE_SIZES[size])}>{value}</Value>
+      {sub ? <Sub className="text-sm text-ink-secondary">{sub}</Sub> : null}
     </div>
   );
 }

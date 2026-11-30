@@ -26,10 +26,10 @@ const URL_PATTERN = /(https?:\/\/[^\s<>"')]+)/g;
 function LinkifiedText({ text }: { text: string }) {
   const parts = text.split(URL_PATTERN);
   return (
-    <p className="text-ink-secondary font-mono text-sm break-words whitespace-pre-wrap">
+    <p className="font-mono text-sm break-words whitespace-pre-wrap text-ink-secondary">
       {parts.map((part, index) =>
         index % 2 === 1 ? (
-          <a key={index} href={part} className="link focus-ring rounded-sm break-all">
+          <a key={index} href={part} className="link rounded-sm break-all focus-ring">
             {part}
           </a>
         ) : (
@@ -41,7 +41,6 @@ function LinkifiedText({ text }: { text: string }) {
 }
 
 async function Outbox() {
-  await connection();
   const emails = await listOutboxEmails({ limit: 50 });
 
   if (emails.length === 0) {
@@ -66,7 +65,7 @@ async function Outbox() {
         <li key={email.id}>
           <Card padding="none" asChild>
             <article aria-labelledby={`email-${email.id}`}>
-              <header className="border-line flex flex-col gap-1 border-b px-5 py-4">
+              <header className="flex flex-col gap-1 border-b border-line px-5 py-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <h2 id={`email-${email.id}`} className="heading-sm text-ink">
                     {email.subject}
@@ -74,12 +73,12 @@ async function Outbox() {
                   <time
                     dateTime={email.createdAt.toISOString()}
                     title={formatDateTime(email.createdAt)}
-                    className="text-ink-tertiary text-sm tabular-nums"
+                    className="text-sm text-ink-tertiary tabular-nums"
                   >
                     {formatRelativeTime(email.createdAt)}
                   </time>
                 </div>
-                <p className="text-ink-tertiary text-sm break-all">
+                <p className="text-sm break-all text-ink-tertiary">
                   To <span className="text-ink-secondary">{email.toEmail}</span>
                 </p>
               </header>
@@ -96,18 +95,29 @@ async function Outbox() {
 
 /**
  * The dev e-mail outbox, so password recovery can be tried without SMTP. Not linked from the app;
- * 404 unless dev tools are enabled.
+ * 404 unless dev tools are enabled. Everything, the gate included, runs at request time: the
+ * static shell is empty, so a build made with dev tools on never serves the page with them off
+ * (the proxy also answers 404 for `/dev/*` then).
  */
 export default function DevMailboxPage() {
+  return (
+    <Suspense fallback={null}>
+      <Mailbox />
+    </Suspense>
+  );
+}
+
+async function Mailbox() {
+  await connection();
   if (!devToolsEnabled()) notFound();
 
   return (
-    <div className="bg-paper px-gutter pt-safe pb-safe min-h-dvh">
+    <div className="min-h-dvh bg-paper px-gutter pt-safe pb-safe">
       <header className="mx-auto flex h-(--topbar-h) w-full max-w-2xl items-center justify-between gap-4">
         <Link
           href="/"
           aria-label="Indexator home"
-          className="focus-ring hit-area text-ink -mx-1 inline-flex rounded-md p-1"
+          className="hit-area -mx-1 inline-flex rounded-md p-1 text-ink focus-ring"
         >
           <Logo height={20} title={null} />
         </Link>
@@ -117,7 +127,7 @@ export default function DevMailboxPage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-2">
             <h1 className="display-md text-ink">Dev mailbox</h1>
-            <p className="text-ink-secondary text-pretty">
+            <p className="text-pretty text-ink-secondary">
               Emails captured by the development mail transport, newest first.
             </p>
           </div>

@@ -17,6 +17,11 @@ export function indexHref(index: IndexLinkTarget): string {
     : `/i/${encodeURIComponent(index.slug)}`;
 }
 
+/** The builder with one company already selected, e.g. `/create?add=NVDA.XNAS`. */
+export function createWithCompanyHref(symbol: string): string {
+  return `/create?add=${encodeURIComponent(symbol)}`;
+}
+
 /** The absolute address of an index page, e.g. `https://indexator.app/i/robotics`. */
 export function absoluteIndexUrl(origin: string, slug: string): string {
   return `${origin.replace(/\/+$/, "")}/i/${encodeURIComponent(slug)}`;

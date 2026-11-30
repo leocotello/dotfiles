@@ -13,6 +13,8 @@ const serverEnv = {
   EMAIL_TRANSPORT: "dev",
   ENABLE_DEV_TOOLS: "true",
   ENABLE_DEMO_LOGIN: "true",
+  // The suite signs up more accounts from 127.0.0.1 than the 10-per-hour limit allows.
+  AUTH_IP_RATE_LIMITS: "false",
   PORT: String(PORT),
 };
 

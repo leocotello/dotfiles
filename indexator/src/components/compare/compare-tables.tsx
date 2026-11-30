@@ -42,7 +42,7 @@ function TableScroller({ label, children }: { label: string; children: React.Rea
       role="region"
       aria-label={label}
       tabIndex={0}
-      className="overflow-x-auto rounded-xl border border-line bg-surface focus-ring"
+      className="relative overflow-x-auto rounded-xl border border-line bg-surface focus-ring"
     >
       {children}
     </div>

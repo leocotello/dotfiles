@@ -67,7 +67,11 @@ export function ResponsiveDialog({ children, ...props }: ResponsiveDialogProps) 
       {isDesktop ? (
         <DialogPrimitive.Root {...props}>{children}</DialogPrimitive.Root>
       ) : (
-        <Drawer.Root {...props}>{children}</Drawer.Root>
+        // vaul leaves focus outside the sheet unless autoFocus is set, which also defeats the
+        // focus trap: keyboard users would tab through the page behind the scrim.
+        <Drawer.Root autoFocus {...props}>
+          {children}
+        </Drawer.Root>
       )}
     </ModeContext>
   );

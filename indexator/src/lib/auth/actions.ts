@@ -12,6 +12,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 
+import { env } from "@/lib/config/env";
 import type { CategorySlug } from "@/lib/domain/categories";
 import { userPreferencesPatchSchema, type UserPreferences } from "@/lib/domain/preferences";
 
@@ -21,6 +22,7 @@ import {
   getUserAgent,
   readSessionToken,
   setSessionCookie,
+  setThemeCookie,
 } from "./cookies";
 import { getCurrentSession } from "./current-user";
 import { findDemoUser } from "./demo";
@@ -48,6 +50,7 @@ import {
   completeOnboarding,
   createUser,
   deleteAccount,
+  findUserById,
   setInterests,
   toSessionUser,
   updatePreferences,
@@ -77,9 +80,15 @@ function invalid(fieldErrors: Record<string, string[]>): ActionResult<never> {
 async function startSession(userId: string): Promise<void> {
   const { token, session } = await createSession(userId, { userAgent: await getUserAgent() });
   await setSessionCookie(token, session.expiresAt);
+  const user = await findUserById(userId);
+  if (user) await setThemeCookie(user.preferences);
 }
 
 async function limitByIp(action: string, limit: number, windowSeconds: number) {
+  // Automated end-to-end runs sign up and sign in far more often than a person on one IP would.
+  if (env.AUTH_IP_RATE_LIMITS === false) {
+    return { ok: true, remaining: limit, resetAt: new Date(), retryAfterSeconds: 0 };
+  }
   return rateLimit(`${action}:ip:${await getClientIp()}`, { limit, windowSeconds });
 }
 

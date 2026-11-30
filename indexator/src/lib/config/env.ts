@@ -57,6 +57,9 @@ const envSchema = z
 
     /** Developer pages (the dev mailbox) in production builds. Always on outside production. */
     ENABLE_DEV_TOOLS: z.stringbool().default(false),
+
+    /** Per-IP limits on sign-in, sign-up, demo sign-in and password reset. Only the e2e server turns them off. */
+    AUTH_IP_RATE_LIMITS: z.stringbool().default(true),
   })
   .superRefine((value, ctx) => {
     const pairs = [

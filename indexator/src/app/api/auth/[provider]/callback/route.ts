@@ -7,6 +7,7 @@ import {
   OAUTH_COOKIE_OPTIONS,
   SESSION_COOKIE,
   sessionCookieOptions,
+  themeCookie,
 } from "@/lib/auth/cookies";
 import {
   fetchOAuthProfile,
@@ -84,5 +85,7 @@ export async function GET(
     result.isNewUser || !result.user.onboardedAt ? onboardingPath(next) : next,
   );
   response.cookies.set(SESSION_COOKIE, token, sessionCookieOptions(session.expiresAt));
+  const theme = themeCookie(result.user.preferences);
+  response.cookies.set(theme.name, theme.value, theme.options);
   return response;
 }
