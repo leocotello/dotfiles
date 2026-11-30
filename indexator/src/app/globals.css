@@ -1,26 +1,941 @@
+/*
+ * Indexator design system — tokens, base styles and a few shared utilities.
+ *
+ * How to use it (the short version; /dev/styleguide shows everything rendered):
+ *   - Colours are semantic tokens, never raw hues: bg-paper / bg-surface / bg-sunken / bg-raised,
+ *     text-ink / text-ink-secondary / text-ink-tertiary, border-line / border-line-strong,
+ *     bg-accent + text-on-accent, text-accent-ink (links), text-gain / text-loss (always with a
+ *     sign or arrow), bg-*-subtle for tinted fills. Tailwind's default palette (gray-500, blue-600…)
+ *     is switched off on purpose.
+ *   - An index's own colour: put data-index-color="violet" on an element and use bg-ix,
+ *     text-ix-on, bg-ix-subtle, text-ix-ink inside it.
+ *   - Type: Geist Sans for UI (text-xs … text-xl), tabular-nums for figures, font-mono for tickers,
+ *     Instrument Serif only through display-xs … display-2xl (index names, hero headlines).
+ *   - Both themes come from the same tokens; data-theme="light|dark" on <html> picks the values.
+ */
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+  /* Only the tokens below exist as colour utilities. */
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Type scale (rem of a 16px root): 12 · 13 · 15 · 17 · 20 · 24 · 30 */
+  --text-*: initial;
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.0625rem;
+  --text-lg--line-height: 1.625rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 2.25rem;
+
+  /* Soft radii: sm = checkboxes/kbd, md = menu items, lg = controls, xl = cards, 2xl = dialogs and sheets */
+  --radius-*: initial;
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+
+  /* Motion: 120 / 180 / 240ms (duration-fast | duration-base | duration-slow utilities below) */
+  --ease-*: initial;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+
+  --animate-fade-in: fade-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fade-out: fade-out 120ms cubic-bezier(0.4, 0, 1, 1) both;
+  --animate-pop-in: pop-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-pop-out: pop-out 120ms cubic-bezier(0.4, 0, 1, 1) both;
+  --animate-rise-in: rise-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-sheet-in-right: sheet-in-right 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-sheet-out-right: sheet-out-right 180ms cubic-bezier(0.4, 0, 1, 1) both;
+  --animate-sheet-in-left: sheet-in-left 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-sheet-out-left: sheet-out-left 180ms cubic-bezier(0.4, 0, 1, 1) both;
+  --animate-sheet-in-bottom: sheet-in-bottom 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-sheet-out-bottom: sheet-out-bottom 180ms cubic-bezier(0.4, 0, 1, 1) both;
+  --animate-skeleton: skeleton 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.97) translateY(2px);
+    }
+  }
+  @keyframes pop-out {
+    to {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes sheet-in-right {
+    from {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes sheet-out-right {
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes sheet-in-left {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+  @keyframes sheet-out-left {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  @keyframes sheet-in-bottom {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes sheet-out-bottom {
+    to {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes skeleton {
+    50% {
+      opacity: 0.5;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --font-sans:
+    var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-display:
+    var(--font-instrument-serif), var(--font-instrument-serif-ext), "Iowan Old Style",
+    "Palatino Linotype", Georgia, serif;
+
+  /* Very restrained elevation: xs = resting cards, sm = hovered cards, md = menus and popovers, lg = dialogs */
+  --shadow-*: initial;
+  --shadow-xs: var(--elevation-xs);
+  --shadow-sm: var(--elevation-sm);
+  --shadow-md: var(--elevation-md);
+  --shadow-lg: var(--elevation-lg);
+
+  --color-brand-tile: var(--brand-tile);
+  --color-brand-tile-ink: var(--brand-tile-ink);
+  --color-brand-tile-accent: var(--brand-tile-accent);
+
+  /* Backgrounds */
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-raised: var(--raised);
+  --color-scrim: var(--scrim);
+  --color-fill: var(--fill);
+  --color-fill-hover: var(--fill-hover);
+  --color-fill-pressed: var(--fill-pressed);
+  /* Ink */
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-tertiary: var(--ink-tertiary);
+  --color-ink-disabled: var(--ink-disabled);
+  --color-ink-inverse: var(--ink-inverse);
+  /* Borders */
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  /* Accent */
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-pressed: var(--accent-pressed);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-focus: var(--focus);
+  --color-brand-mark: var(--brand-mark);
+  /* Semantic */
+  --color-gain: var(--gain);
+  --color-gain-subtle: var(--gain-subtle);
+  --color-loss: var(--loss);
+  --color-loss-subtle: var(--loss-subtle);
+  --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-info: var(--info);
+  --color-info-subtle: var(--info-subtle);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-on-danger: var(--on-danger);
+  /* Chart neutrals */
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-axis: var(--chart-axis);
+  --color-chart-crosshair: var(--chart-crosshair);
+  --color-chart-baseline: var(--chart-baseline);
+  --color-chart-muted: var(--chart-muted);
+  /* Chart categorical */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --color-chart-8: var(--chart-8);
+  /* Current index colour (set by data-index-color) */
+  --color-ix: var(--ix);
+  --color-ix-on: var(--ix-on);
+  --color-ix-subtle: var(--ix-subtle);
+  --color-ix-ink: var(--ix-ink);
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Theme values. Light is the hero; dark is tuned separately (cool ink-blue surfaces, warm text),
+ * not an inversion. Any element may carry data-theme to theme its subtree.
+ * ---------------------------------------------------------------------------------------------- */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Backgrounds */
+  --paper: oklch(0.985 0.004 85);
+  --surface: oklch(1 0 0);
+  --sunken: oklch(0.962 0.006 85);
+  --raised: oklch(1 0 0);
+  --scrim: oklch(0.2 0.012 265 / 0.42);
+  --fill: oklch(0.2 0.012 265 / 0.055);
+  --fill-hover: oklch(0.2 0.012 265 / 0.095);
+  --fill-pressed: oklch(0.2 0.012 265 / 0.135);
+
+  /* Ink (text) */
+  --ink: oklch(0.205 0.012 265);
+  --ink-secondary: oklch(0.42 0.012 265);
+  --ink-tertiary: oklch(0.535 0.012 265);
+  --ink-disabled: oklch(0.72 0.008 265);
+  --ink-inverse: oklch(0.985 0.004 85);
+
+  /* Borders */
+  --line: oklch(0.915 0.006 85);
+  --line-strong: oklch(0.83 0.008 85);
+
+  /* Accent (deep cobalt) */
+  --accent: oklch(0.43 0.185 264);
+  --accent-hover: oklch(0.385 0.18 264);
+  --accent-pressed: oklch(0.34 0.165 264);
+  --accent-subtle: oklch(0.955 0.02 264);
+  --accent-ink: oklch(0.43 0.185 264);
+  --on-accent: oklch(1 0 0);
+  --focus: oklch(0.55 0.2 264);
+  --brand-mark: oklch(0.43 0.185 264);
+
+  /* Semantic */
+  --gain: oklch(0.5 0.123 155);
+  --gain-subtle: oklch(0.957 0.035 155);
+  --loss: oklch(0.52 0.19 25);
+  --loss-subtle: oklch(0.957 0.021 25);
+  --warning: oklch(0.5 0.107 70);
+  --warning-subtle: oklch(0.96 0.045 88);
+  --info: oklch(0.5 0.1 232);
+  --info-subtle: oklch(0.957 0.022 232);
+  --danger: oklch(0.52 0.19 25);
+  --danger-hover: oklch(0.47 0.18 25);
+  --on-danger: oklch(1 0 0);
+
+  /* Chart neutrals */
+  --chart-grid: oklch(0.93 0.005 85);
+  --chart-axis: oklch(0.535 0.012 265);
+  --chart-crosshair: oklch(0.42 0.012 265);
+  --chart-baseline: oklch(0.72 0.008 265);
+  --chart-muted: oklch(0.72 0.008 265);
+
+  /* Chart categorical (fixed order: cobalt, orange, teal, amber, plum, emerald, sky, rose) */
+  --chart-1: oklch(0.5 0.19 264);
+  --chart-2: oklch(0.66 0.16 52);
+  --chart-3: oklch(0.6 0.102 192);
+  --chart-4: oklch(0.73 0.148 85);
+  --chart-5: oklch(0.47 0.17 328);
+  --chart-6: oklch(0.57 0.13 150);
+  --chart-7: oklch(0.64 0.12 238);
+  --chart-8: oklch(0.55 0.19 12);
+
+  /* Index colours: solid / on (text on solid) / subtle (tinted fill) / ink (text on subtle or paper) */
+  --ix-cobalt: oklch(0.43 0.185 264);
+  --ix-cobalt-on: oklch(1 0 0);
+  --ix-cobalt-subtle: oklch(0.955 0.021 264);
+  --ix-cobalt-ink: oklch(0.42 0.15 264);
+  --ix-violet: oklch(0.53 0.18 292);
+  --ix-violet-on: oklch(1 0 0);
+  --ix-violet-subtle: oklch(0.955 0.023 292);
+  --ix-violet-ink: oklch(0.42 0.15 292);
+  --ix-plum: oklch(0.53 0.16 328);
+  --ix-plum-on: oklch(1 0 0);
+  --ix-plum-subtle: oklch(0.955 0.035 328);
+  --ix-plum-ink: oklch(0.42 0.15 328);
+  --ix-rose: oklch(0.53 0.18 8);
+  --ix-rose-on: oklch(1 0 0);
+  --ix-rose-subtle: oklch(0.955 0.023 8);
+  --ix-rose-ink: oklch(0.42 0.15 8);
+  --ix-orange: oklch(0.56 0.154 47);
+  --ix-orange-on: oklch(1 0 0);
+  --ix-orange-subtle: oklch(0.955 0.023 47);
+  --ix-orange-ink: oklch(0.42 0.116 47);
+  --ix-amber: oklch(0.645 0.133 78);
+  --ix-amber-on: oklch(0.205 0.012 265);
+  --ix-amber-subtle: oklch(0.955 0.03 78);
+  --ix-amber-ink: oklch(0.44 0.091 78);
+  --ix-lime: oklch(0.635 0.16 128);
+  --ix-lime-on: oklch(0.205 0.012 265);
+  --ix-lime-subtle: oklch(0.955 0.035 128);
+  --ix-lime-ink: oklch(0.44 0.114 128);
+  --ix-emerald: oklch(0.53 0.123 158);
+  --ix-emerald-on: oklch(1 0 0);
+  --ix-emerald-subtle: oklch(0.955 0.028 158);
+  --ix-emerald-ink: oklch(0.42 0.097 158);
+  --ix-teal: oklch(0.53 0.091 192);
+  --ix-teal-on: oklch(1 0 0);
+  --ix-teal-subtle: oklch(0.955 0.021 192);
+  --ix-teal-ink: oklch(0.42 0.071 192);
+  --ix-sky: oklch(0.53 0.116 238);
+  --ix-sky-on: oklch(1 0 0);
+  --ix-sky-subtle: oklch(0.955 0.023 238);
+  --ix-sky-ink: oklch(0.42 0.092 238);
+  --ix-slate: oklch(0.53 0.03 258);
+  --ix-slate-on: oklch(1 0 0);
+  --ix-slate-subtle: oklch(0.955 0.009 258);
+  --ix-slate-ink: oklch(0.42 0.03 258);
+  --ix-sand: oklch(0.645 0.05 80);
+  --ix-sand-on: oklch(0.205 0.012 265);
+  --ix-sand-subtle: oklch(0.955 0.015 80);
+  --ix-sand-ink: oklch(0.44 0.038 80);
+
+  --elevation-xs: 0 1px 2px oklch(0.2 0.012 265 / 0.05);
+  --elevation-sm: 0 2px 6px -1px oklch(0.2 0.012 265 / 0.08), 0 1px 2px oklch(0.2 0.012 265 / 0.04);
+  --elevation-md:
+    0 10px 24px -6px oklch(0.2 0.012 265 / 0.14), 0 2px 6px -2px oklch(0.2 0.012 265 / 0.06);
+  --elevation-lg:
+    0 24px 56px -12px oklch(0.2 0.012 265 / 0.24), 0 4px 12px -4px oklch(0.2 0.012 265 / 0.08);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --paper: oklch(0.185 0.008 265);
+  --surface: oklch(0.22 0.009 265);
+  --sunken: oklch(0.155 0.008 265);
+  --raised: oklch(0.255 0.01 265);
+  --scrim: oklch(0.08 0.008 265 / 0.62);
+  --fill: oklch(0.96 0.005 85 / 0.07);
+  --fill-hover: oklch(0.96 0.005 85 / 0.11);
+  --fill-pressed: oklch(0.96 0.005 85 / 0.15);
+
+  /* Ink (text) */
+  --ink: oklch(0.945 0.005 85);
+  --ink-secondary: oklch(0.76 0.008 265);
+  --ink-tertiary: oklch(0.645 0.01 265);
+  --ink-disabled: oklch(0.44 0.01 265);
+  --ink-inverse: oklch(0.185 0.008 265);
+
+  /* Borders */
+  --line: oklch(0.285 0.01 265);
+  --line-strong: oklch(0.38 0.012 265);
+
+  /* Accent (deep cobalt) */
+  --accent: oklch(0.52 0.19 264);
+  --accent-hover: oklch(0.565 0.19 264);
+  --accent-pressed: oklch(0.47 0.185 264);
+  --accent-subtle: oklch(0.275 0.065 264);
+  --accent-ink: oklch(0.78 0.111 264);
+  --on-accent: oklch(1 0 0);
+  --focus: oklch(0.72 0.144 264);
+  --brand-mark: oklch(0.69 0.16 264);
+
+  /* Semantic */
+  --gain: oklch(0.76 0.15 155);
+  --gain-subtle: oklch(0.265 0.045 155);
+  --loss: oklch(0.72 0.16 25);
+  --loss-subtle: oklch(0.275 0.055 25);
+  --warning: oklch(0.81 0.13 82);
+  --warning-subtle: oklch(0.28 0.045 82);
+  --info: oklch(0.78 0.09 232);
+  --info-subtle: oklch(0.275 0.04 232);
+  --danger: oklch(0.53 0.19 25);
+  --danger-hover: oklch(0.575 0.19 25);
+  --on-danger: oklch(1 0 0);
+
+  /* Chart neutrals */
+  --chart-grid: oklch(0.27 0.01 265);
+  --chart-axis: oklch(0.645 0.01 265);
+  --chart-crosshair: oklch(0.76 0.008 265);
+  --chart-baseline: oklch(0.44 0.01 265);
+  --chart-muted: oklch(0.44 0.01 265);
+
+  /* Chart categorical (fixed order: cobalt, orange, teal, amber, plum, emerald, sky, rose) */
+  --chart-1: oklch(0.64 0.17 264);
+  --chart-2: oklch(0.695 0.15 52);
+  --chart-3: oklch(0.66 0.11 192);
+  --chart-4: oklch(0.695 0.13 85);
+  --chart-5: oklch(0.6 0.16 328);
+  --chart-6: oklch(0.6 0.13 150);
+  --chart-7: oklch(0.68 0.11 238);
+  --chart-8: oklch(0.63 0.17 12);
+
+  /* Index colours: solid / on (text on solid) / subtle (tinted fill) / ink (text on subtle or paper) */
+  --ix-cobalt: oklch(0.72 0.144 264);
+  --ix-cobalt-on: oklch(0.185 0.008 265);
+  --ix-cobalt-subtle: oklch(0.28 0.056 264);
+  --ix-cobalt-ink: oklch(0.82 0.089 264);
+  --ix-violet: oklch(0.72 0.14 292);
+  --ix-violet-on: oklch(0.185 0.008 265);
+  --ix-violet-subtle: oklch(0.28 0.054 292);
+  --ix-violet-ink: oklch(0.82 0.098 292);
+  --ix-plum: oklch(0.72 0.125 328);
+  --ix-plum-on: oklch(0.185 0.008 265);
+  --ix-plum-subtle: oklch(0.28 0.048 328);
+  --ix-plum-ink: oklch(0.82 0.099 328);
+  --ix-rose: oklch(0.72 0.14 8);
+  --ix-rose-on: oklch(0.185 0.008 265);
+  --ix-rose-subtle: oklch(0.28 0.054 8);
+  --ix-rose-ink: oklch(0.82 0.104 8);
+  --ix-orange: oklch(0.72 0.125 47);
+  --ix-orange-on: oklch(0.185 0.008 265);
+  --ix-orange-subtle: oklch(0.28 0.048 47);
+  --ix-orange-ink: oklch(0.82 0.099 47);
+  --ix-amber: oklch(0.8 0.105 78);
+  --ix-amber-on: oklch(0.185 0.008 265);
+  --ix-amber-subtle: oklch(0.28 0.041 78);
+  --ix-amber-ink: oklch(0.82 0.084 78);
+  --ix-lime: oklch(0.8 0.125 128);
+  --ix-lime-on: oklch(0.185 0.008 265);
+  --ix-lime-subtle: oklch(0.28 0.048 128);
+  --ix-lime-ink: oklch(0.82 0.099 128);
+  --ix-emerald: oklch(0.72 0.098 158);
+  --ix-emerald-on: oklch(0.185 0.008 265);
+  --ix-emerald-subtle: oklch(0.28 0.037 158);
+  --ix-emerald-ink: oklch(0.82 0.077 158);
+  --ix-teal: oklch(0.72 0.074 192);
+  --ix-teal-on: oklch(0.185 0.008 265);
+  --ix-teal-subtle: oklch(0.28 0.028 192);
+  --ix-teal-ink: oklch(0.82 0.059 192);
+  --ix-sky: oklch(0.72 0.101 238);
+  --ix-sky-on: oklch(0.185 0.008 265);
+  --ix-sky-subtle: oklch(0.28 0.039 238);
+  --ix-sky-ink: oklch(0.82 0.081 238);
+  --ix-slate: oklch(0.72 0.03 258);
+  --ix-slate-on: oklch(0.185 0.008 265);
+  --ix-slate-subtle: oklch(0.28 0.015 258);
+  --ix-slate-ink: oklch(0.82 0.03 258);
+  --ix-sand: oklch(0.8 0.05 80);
+  --ix-sand-on: oklch(0.185 0.008 265);
+  --ix-sand-subtle: oklch(0.28 0.025 80);
+  --ix-sand-ink: oklch(0.82 0.05 80);
+
+  --elevation-xs: 0 1px 2px oklch(0 0 0 / 0.3);
+  --elevation-sm: 0 2px 6px -1px oklch(0 0 0 / 0.4), 0 1px 2px oklch(0 0 0 / 0.3);
+  --elevation-md: 0 10px 24px -6px oklch(0 0 0 / 0.55), 0 0 0 1px oklch(1 0 0 / 0.04);
+  --elevation-lg: 0 24px 56px -12px oklch(0 0 0 / 0.7), 0 0 0 1px oklch(1 0 0 / 0.05);
+}
+
+/* The colour of "this index": cobalt unless an ancestor sets data-index-color. */
+:root,
+[data-theme] {
+  --ix: var(--ix-cobalt);
+  --ix-on: var(--ix-cobalt-on);
+  --ix-subtle: var(--ix-cobalt-subtle);
+  --ix-ink: var(--ix-cobalt-ink);
+}
+
+[data-index-color="cobalt"] {
+  --ix: var(--ix-cobalt);
+  --ix-on: var(--ix-cobalt-on);
+  --ix-subtle: var(--ix-cobalt-subtle);
+  --ix-ink: var(--ix-cobalt-ink);
+}
+[data-index-color="violet"] {
+  --ix: var(--ix-violet);
+  --ix-on: var(--ix-violet-on);
+  --ix-subtle: var(--ix-violet-subtle);
+  --ix-ink: var(--ix-violet-ink);
+}
+[data-index-color="plum"] {
+  --ix: var(--ix-plum);
+  --ix-on: var(--ix-plum-on);
+  --ix-subtle: var(--ix-plum-subtle);
+  --ix-ink: var(--ix-plum-ink);
+}
+[data-index-color="rose"] {
+  --ix: var(--ix-rose);
+  --ix-on: var(--ix-rose-on);
+  --ix-subtle: var(--ix-rose-subtle);
+  --ix-ink: var(--ix-rose-ink);
+}
+[data-index-color="orange"] {
+  --ix: var(--ix-orange);
+  --ix-on: var(--ix-orange-on);
+  --ix-subtle: var(--ix-orange-subtle);
+  --ix-ink: var(--ix-orange-ink);
+}
+[data-index-color="amber"] {
+  --ix: var(--ix-amber);
+  --ix-on: var(--ix-amber-on);
+  --ix-subtle: var(--ix-amber-subtle);
+  --ix-ink: var(--ix-amber-ink);
+}
+[data-index-color="lime"] {
+  --ix: var(--ix-lime);
+  --ix-on: var(--ix-lime-on);
+  --ix-subtle: var(--ix-lime-subtle);
+  --ix-ink: var(--ix-lime-ink);
+}
+[data-index-color="emerald"] {
+  --ix: var(--ix-emerald);
+  --ix-on: var(--ix-emerald-on);
+  --ix-subtle: var(--ix-emerald-subtle);
+  --ix-ink: var(--ix-emerald-ink);
+}
+[data-index-color="teal"] {
+  --ix: var(--ix-teal);
+  --ix-on: var(--ix-teal-on);
+  --ix-subtle: var(--ix-teal-subtle);
+  --ix-ink: var(--ix-teal-ink);
+}
+[data-index-color="sky"] {
+  --ix: var(--ix-sky);
+  --ix-on: var(--ix-sky-on);
+  --ix-subtle: var(--ix-sky-subtle);
+  --ix-ink: var(--ix-sky-ink);
+}
+[data-index-color="slate"] {
+  --ix: var(--ix-slate);
+  --ix-on: var(--ix-slate-on);
+  --ix-subtle: var(--ix-slate-subtle);
+  --ix-ink: var(--ix-slate-ink);
+}
+[data-index-color="sand"] {
+  --ix: var(--ix-sand);
+  --ix-on: var(--ix-sand-on);
+  --ix-subtle: var(--ix-sand-subtle);
+  --ix-ink: var(--ix-sand-ink);
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Layout, motion and layer constants
+ * ---------------------------------------------------------------------------------------------- */
+
+:root {
+  /* 8px rhythm: gaps and paddings use multiples of 2 on Tailwind's 4px scale (gap-2, p-4, gap-6…). */
+  --gutter: 1rem;
+  --section-gap: 2.5rem;
+  --content-max: 75rem;
+  --sidebar-w: 15.5rem;
+  --topbar-h: 3.5rem;
+  --bottomnav-h: 3.75rem;
+
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 240ms;
+
+  --z-sticky: 20;
+  --z-nav: 30;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-popover: 60;
+  --z-toast: 70;
+  --z-tooltip: 80;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* Height of fixed chrome at the bottom of the viewport (the mobile tab bar, when one is mounted). */
+  --bottom-chrome: 0px;
+
+  /* The app tile (favicon, app icon, LogoTile) looks the same in both themes. */
+  --brand-tile: oklch(0.43 0.185 264);
+  --brand-tile-ink: oklch(1 0 0);
+  --brand-tile-accent: oklch(0.78 0.111 264);
+}
+
+:root:has([data-bottom-nav]) {
+  --bottom-chrome: calc(var(--bottomnav-h) + var(--safe-bottom));
+}
+
+@media (width >= 40rem) {
+  :root {
+    --gutter: 1.5rem;
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --gutter: 2rem;
+    --section-gap: 3.5rem;
+    --topbar-h: 4rem;
+  }
+  :root:has([data-bottom-nav]) {
+    --bottom-chrome: 0px;
+  }
+}
+
+@media (width >= 80rem) {
+  :root {
+    --gutter: 2.5rem;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Base
+ * ---------------------------------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    scrollbar-color: var(--line-strong) transparent;
+    scroll-padding-top: calc(var(--topbar-h) + 3rem);
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--paper);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-synthesis-weight: none;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--accent) 22%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* Radix focuses dialog and popover containers programmatically; the ring belongs on controls. */
+  [role="dialog"]:focus-visible,
+  [role="alertdialog"]:focus-visible,
+  [role="menu"]:focus-visible,
+  [role="listbox"]:focus-visible,
+  [role="tabpanel"]:focus-visible,
+  main:focus-visible {
+    outline: none;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+
+  /* Keeps iOS from zooming the page when a field receives focus. */
+  @media (pointer: coarse) {
+    input,
+    select,
+    textarea {
+      font-size: 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Utilities
+ * ---------------------------------------------------------------------------------------------- */
+
+/* Display serif — index names and hero headlines only. One weight (400); never bold it. */
+@utility display-xs {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+@utility display-sm {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 2.125rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+@utility display-md {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 400;
+  letter-spacing: -0.012em;
+}
+@utility display-lg {
+  font-family: var(--font-display);
+  font-size: 2.875rem;
+  line-height: 3.125rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+@utility display-xl {
+  font-family: var(--font-display);
+  font-size: 3.625rem;
+  line-height: 3.75rem;
+  font-weight: 400;
+  letter-spacing: -0.018em;
+}
+@utility display-2xl {
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  line-height: 4.5rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* Sans headings for sections, cards and dialogs. */
+@utility heading-lg {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+@utility heading-md {
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+@utility heading-sm {
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+/* Small caps-style label above stats, table columns and groups. */
+@utility eyebrow {
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* Inline text link. */
+@utility link {
+  color: var(--accent-ink);
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  border-radius: 2px;
+  transition: text-decoration-color var(--duration-fast) var(--ease-standard);
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* The shared focus treatment. Every interactive primitive carries it. */
+@utility focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  &:focus-visible {
+    outline-color: var(--focus);
+  }
+}
+
+/*
+ * Grows the hit area of a small control to 44×44px on touch devices without changing its looks.
+ * The element must be positioned (it sets position: relative itself; add your own if you need another).
+ */
+@utility hit-area {
+  position: relative;
+  @media (pointer: coarse) {
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, 2.75rem);
+      height: max(100%, 2.75rem);
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
+@utility duration-fast {
+  transition-duration: var(--duration-fast);
+}
+@utility duration-base {
+  transition-duration: var(--duration-base);
+}
+@utility duration-slow {
+  transition-duration: var(--duration-slow);
+}
+
+@utility z-sticky {
+  z-index: var(--z-sticky);
+}
+@utility z-nav {
+  z-index: var(--z-nav);
+}
+@utility z-overlay {
+  z-index: var(--z-overlay);
+}
+@utility z-modal {
+  z-index: var(--z-modal);
+}
+@utility z-popover {
+  z-index: var(--z-popover);
+}
+@utility z-toast {
+  z-index: var(--z-toast);
+}
+@utility z-tooltip {
+  z-index: var(--z-tooltip);
+}
+
+/* Safe-area helpers (notches, home indicator). */
+@utility pt-safe {
+  padding-top: var(--safe-top);
+}
+@utility pb-safe {
+  padding-bottom: var(--safe-bottom);
+}
+@utility pl-safe {
+  padding-left: var(--safe-left);
+}
+@utility pr-safe {
+  padding-right: var(--safe-right);
+}
+@utility px-safe {
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+/* Clear the mobile tab bar: `bottom-chrome` for fixed/sticky elements, `pb-chrome` for scroll containers. */
+@utility bottom-chrome {
+  bottom: var(--bottom-chrome);
+}
+@utility pb-chrome {
+  padding-bottom: var(--bottom-chrome);
+}
+
+/* Page gutters: `px-gutter` pads to the page edge, `bleed-gutter` lets a child bleed back out to it. */
+@utility px-gutter {
+  padding-inline: var(--gutter);
+}
+@utility bleed-gutter {
+  margin-inline: calc(var(--gutter) * -1);
+}
+@utility scroll-px-gutter {
+  scroll-padding-inline: var(--gutter);
+}
+@utility gap-section {
+  gap: var(--section-gap);
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Charts (src/components/charts). Text set on a chart fill uses --chart-N-on: white or near-black,
+ * picked per slot and theme for at least 4.5:1 on that fill. The hatch and wash mark the
+ * hypothetical-backtest region of a performance chart. --chart-benchmark is the neutral *line*
+ * colour (a benchmark), brighter than --chart-muted, which is for neutral fills ("Other").
+ * ---------------------------------------------------------------------------------------------- */
+
+@theme inline {
+  --color-chart-hatch: var(--chart-hatch);
+  --color-chart-wash: var(--chart-wash);
+  --color-chart-benchmark: var(--chart-benchmark);
+  --animate-chart-reveal: chart-reveal 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes chart-reveal {
+    from {
+      clip-path: inset(0 100% 0 0);
+      opacity: 0.4;
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+      opacity: 1;
+    }
+  }
+}
+
+:root,
+[data-theme="light"] {
+  --chart-hatch: oklch(0.2 0.012 265 / 0.085);
+  --chart-benchmark: oklch(0.62 0.01 265);
+  --chart-wash: oklch(0.2 0.012 265 / 0.022);
+  --chart-1-on: oklch(1 0 0);
+  --chart-2-on: oklch(0.205 0.012 265);
+  --chart-3-on: oklch(0.205 0.012 265);
+  --chart-4-on: oklch(0.205 0.012 265);
+  --chart-5-on: oklch(1 0 0);
+  --chart-6-on: oklch(1 0 0);
+  --chart-7-on: oklch(0.205 0.012 265);
+  --chart-8-on: oklch(1 0 0);
+  --chart-muted-on: oklch(0.205 0.012 265);
+}
+
+[data-theme="dark"] {
+  --chart-hatch: oklch(0.96 0.005 85 / 0.075);
+  --chart-benchmark: oklch(0.62 0.01 265);
+  --chart-wash: oklch(0.96 0.005 85 / 0.02);
+  --chart-1-on: oklch(0.185 0.008 265);
+  --chart-2-on: oklch(0.185 0.008 265);
+  --chart-3-on: oklch(0.185 0.008 265);
+  --chart-4-on: oklch(0.185 0.008 265);
+  --chart-5-on: oklch(1 0 0);
+  --chart-6-on: oklch(0.185 0.008 265);
+  --chart-7-on: oklch(0.185 0.008 265);
+  --chart-8-on: oklch(0.185 0.008 265);
+  --chart-muted-on: oklch(0.945 0.005 85);
 }

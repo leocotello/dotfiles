@@ -19,6 +19,7 @@ describe("parseEnv", () => {
       EMAIL_TRANSPORT: "dev",
       EMAIL_FROM: "Indexator <no-reply@indexator.example>",
       ENABLE_DEMO_LOGIN: true,
+      ENABLE_DEV_TOOLS: false,
     });
   });
 
@@ -45,9 +46,9 @@ describe("parseEnv", () => {
     expect(parseEnv({ NODE_ENV: "production", ENABLE_DEMO_LOGIN: "true" }).ENABLE_DEMO_LOGIN).toBe(
       true,
     );
-    expect(parseEnv({ NODE_ENV: "development", ENABLE_DEMO_LOGIN: "false" }).ENABLE_DEMO_LOGIN).toBe(
-      false,
-    );
+    expect(
+      parseEnv({ NODE_ENV: "development", ENABLE_DEMO_LOGIN: "false" }).ENABLE_DEMO_LOGIN,
+    ).toBe(false);
     expect(parseEnv({ ENABLE_DEMO_LOGIN: "1" }).ENABLE_DEMO_LOGIN).toBe(true);
     expect(parseEnv({ ENABLE_DEMO_LOGIN: "0" }).ENABLE_DEMO_LOGIN).toBe(false);
     expect(() => parseEnv({ ENABLE_DEMO_LOGIN: "maybe" })).toThrow(/ENABLE_DEMO_LOGIN/);

@@ -37,6 +37,11 @@ export interface FxPoint {
 export interface ConstituentSeries {
   /** Stable identifier (the security id); the same id is used in `CompositionSegment.members`. */
   id: string;
+  /**
+   * Display name used in warnings and event notes (e.g. the ticker or company name). Falls back to
+   * `id` when omitted.
+   */
+  label?: string;
   /** Trading currency of `prices`. */
   currency: string;
   /** Ascending by date. May have gaps (different holiday calendars); the engine forward-fills. */
@@ -101,17 +106,53 @@ export interface IndexEvent {
 }
 
 export interface EngineWarning {
+  /**
+   * - `LATE_ENTRY`: a constituent had no price when its composition took effect and joined later
+   *   (or is still waiting for the next scheduled rebalance).
+   * - `NO_DATA`: a constituent (or, without `securityId`, the whole index) has no usable price.
+   * - `SHORT_HISTORY`: the series has a single point, so no return can be calculated yet.
+   * - `START_CLAMPED`: price data starts well after the requested start date.
+   * - `MISSING_FX`: a foreign-currency constituent has no exchange rates and is left out.
+   * - `MISSING_SHARES`: a market-cap weighted constituent has no share count.
+   * - `STALE_PRICE`: a held constituent stopped trading; its last price is carried forward.
+   */
   code:
     | "LATE_ENTRY"
     | "NO_DATA"
     | "SHORT_HISTORY"
     | "START_CLAMPED"
     | "MISSING_FX"
-    | "MISSING_SHARES";
+    | "MISSING_SHARES"
+    | "STALE_PRICE";
   /** Human-readable, safe to show in the UI. */
   message: string;
   securityId?: string;
   date?: ISODate;
+}
+
+/** Options of `computeIndexSeries`. */
+export interface ComputeIndexSeriesOptions {
+  /** Also return `IndexSeriesResult.contributions` (costs two numbers per constituent per day). */
+  includeContributions?: boolean;
+  /**
+   * Calendar days without a new price after which a held constituent raises `STALE_PRICE`.
+   * Defaults to 10, the longest ordinary market closure (e.g. Golden Week).
+   */
+  staleAfterDays?: number;
+}
+
+/**
+ * Per-constituent attribution data on the total-return basis. Every array is aligned with
+ * `IndexSeriesResult.points` (same length, same dates). Feed it to `computeContributions`.
+ */
+export interface ContributionSeries {
+  /**
+   * Cumulative contribution to the TR index level since the effective start, in index points.
+   * On every date the values of all constituents add up to `tr - baseValue`.
+   */
+  cumulative: Record<string, number[]>;
+  /** Close-of-day TR weight (after any event of that day), as a fraction; 0 while not held. */
+  weights: Record<string, number[]>;
 }
 
 export interface IndexSeriesResult {
@@ -120,9 +161,27 @@ export interface IndexSeriesResult {
   /** First date on or after `startDate` on which at least one constituent has a price. */
   effectiveStart: ISODate | null;
   events: IndexEvent[];
-  /** Drifted weights (fractions summing to 1) on the last computed date, keyed by constituent id. */
+  /**
+   * Drifted weights (fractions summing to 1, TR basis) on the last computed date, keyed by
+   * constituent id. Lists every member of the current composition; a member that has not entered
+   * yet (late entrant) has weight 0.
+   */
   currentWeights: Record<string, number>;
   warnings: EngineWarning[];
+  /** Only present when `includeContributions` was requested and the series is not empty. */
+  contributions?: ContributionSeries;
+}
+
+/** One dated value of any series (an index level, a benchmark level, a price). */
+export interface ValuePoint {
+  date: ISODate;
+  value: number;
+}
+
+/** Decline from the running peak on `date` as a non-positive fraction (-0.25 = 25% below the peak). */
+export interface DrawdownPoint {
+  date: ISODate;
+  drawdown: number;
 }
 
 export type PeriodKey = "1D" | "1W" | "1M" | "3M" | "6M" | "YTD" | "1Y" | "5Y" | "ALL";
@@ -160,7 +219,18 @@ export interface ContributionRow {
   id: string;
   /** Weight at the start of the period, as a fraction. */
   weight: number;
+  /** Mean start-of-day weight over the days of the period, as a fraction. */
+  averageWeight: number;
+  /** Weight at the end of the period, as a fraction. */
+  endWeight: number;
+  /**
+   * The constituent's own total return (in the index currency) over the days of the period on
+   * which it was held; `null` when it was not held on any of them.
+   */
   periodReturn: number | null;
-  /** Contribution to the index return, as a fraction of the index. */
+  /**
+   * Contribution to the index return, as a fraction of the index level at the start of the period.
+   * The contributions of all rows add up to the index's total return over the period.
+   */
   contribution: number | null;
 }

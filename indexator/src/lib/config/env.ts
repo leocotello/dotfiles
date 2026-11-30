@@ -54,6 +54,9 @@ const envSchema = z
 
     /** One-click sign-in as the shared demo account. Defaults to on outside production. */
     ENABLE_DEMO_LOGIN: z.stringbool().optional(),
+
+    /** Developer pages (the dev mailbox) in production builds. Always on outside production. */
+    ENABLE_DEV_TOOLS: z.stringbool().default(false),
   })
   .superRefine((value, ctx) => {
     const pairs = [

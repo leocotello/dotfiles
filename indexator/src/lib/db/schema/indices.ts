@@ -38,7 +38,7 @@ import {
   WEIGHTING_METHOD_IDS,
 } from "../../domain/methodology";
 import type { ConstituentEvidence, IndexEligibility } from "../../domain/validators";
-import type { ExposureSlice, ISODate } from "../../engine/types";
+import type { EngineWarning, ExposureSlice, IndexEvent, ISODate } from "../../engine/types";
 import { users } from "./accounts";
 import {
   boolean,
@@ -56,6 +56,9 @@ import { benchmarks, securities } from "./market";
 
 /** Selection criteria of a rules-based index. Reserved: only curated indices exist today. */
 export type IndexRules = Record<string, unknown>;
+
+/** One entry of the calculation's audit log as it is stored: the event without its weight snapshot. */
+export type IndexEventRecord = Pick<IndexEvent, "date" | "type" | "note">;
 
 export const indices = sqliteTable(
   "indices",
@@ -244,7 +247,10 @@ export const indexStats = sqliteTable(
     indexId: text("index_id")
       .primaryKey()
       .references(() => indices.id, { onDelete: "cascade" }),
-    /** Date of the last computed value. */
+    /**
+     * Date of the last computed value. When no value could be computed (`effectiveStart` is
+     * `null`) it is the latest trading date that was checked, so the cache still knows it is current.
+     */
     asOf: text("as_of").$type<ISODate>().notNull(),
     /** Total-return level on `asOf`. */
     value: real("value").notNull(),
@@ -265,7 +271,10 @@ export const indexStats = sqliteTable(
     volatility: real("volatility"),
     /** Largest peak-to-trough decline, as a negative fraction. */
     maxDrawdown: real("max_drawdown"),
-    /** First date with a value; may be later than `indices.startDate`. */
+    /**
+     * First date with a value; may be later than `indices.startDate`. `null` = no value could be
+     * computed: the index has no track record and the figures of this row must not be shown.
+     */
     effectiveStart: text("effective_start").$type<ISODate>(),
     constituentsCount: integer("constituents_count").notNull().default(0),
     sectorWeights: json("sector_weights")
@@ -278,6 +287,19 @@ export const indexStats = sqliteTable(
       .default(jsonDefault([])),
     /** About 40 evenly spaced total-return levels for card sparklines. */
     sparkline: json("sparkline").$type<number[]>().notNull().default(jsonDefault([])),
+    /**
+     * Drifted weights (fractions, total-return basis) on `asOf`, keyed by security id, of the
+     * composition that was in force on that date. When the current version has not taken effect
+     * yet these belong to the previous version.
+     */
+    currentWeights: json("current_weights")
+      .$type<Record<string, number>>()
+      .notNull()
+      .default(jsonDefault({})),
+    /** Data problems the calculation worked around (late entrants, a clamped start, …). */
+    warnings: json("warnings").$type<EngineWarning[]>().notNull().default(jsonDefault([])),
+    /** The calculation's audit log: inception, rebalances, reconstitutions and late entries. */
+    events: json("events").$type<IndexEventRecord[]>().notNull().default(jsonDefault([])),
     /** Name of the provider the figures were computed from. */
     dataSource: text("data_source").notNull(),
     /** `true` = computed from demo data; every surface showing these figures must say so. */
