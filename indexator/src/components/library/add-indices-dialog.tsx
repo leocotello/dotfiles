@@ -140,22 +140,22 @@ export function AddIndicesDialog({
               }
             />
           ) : shown.length === 0 ? (
-            <p className="text-ink-secondary py-6 text-center text-sm">
+            <p className="py-6 text-center text-sm text-ink-secondary">
               No index matches “{query}”.
             </p>
           ) : (
-            <ul className="divide-line -mx-1 flex max-h-[50dvh] flex-col divide-y overflow-y-auto px-1">
+            <ul className="-mx-1 flex max-h-[50dvh] flex-col divide-y divide-line overflow-y-auto px-1">
               {shown.map((candidate) => {
                 const isAdded = added.has(candidate.id);
                 return (
                   <li key={candidate.id} className="flex items-center gap-3 py-3">
                     <IndexCover icon={candidate.icon} color={candidate.color} size="sm" />
                     <div className="flex min-w-0 flex-1 flex-col gap-1">
-                      <span className="text-ink truncate text-sm font-medium">
+                      <span className="truncate text-sm font-medium text-ink">
                         {candidate.name}
                       </span>
                       <span className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-ink-tertiary truncate text-xs">
+                        <span className="truncate text-xs text-ink-tertiary">
                           {candidate.creator}
                         </span>
                         {candidate.sources.map((source) => (
@@ -171,7 +171,7 @@ export function AddIndicesDialog({
                       </span>
                     </div>
                     {isAdded ? (
-                      <span className="text-gain inline-flex h-11 items-center gap-1 text-sm font-medium">
+                      <span className="inline-flex h-11 items-center gap-1 text-sm font-medium text-gain">
                         <Check aria-hidden className="size-4" />
                         Added
                       </span>

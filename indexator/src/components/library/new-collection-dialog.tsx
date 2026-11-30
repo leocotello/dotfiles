@@ -13,9 +13,7 @@ export function NewCollectionDialog() {
   const router = useRouter();
   return (
     <CollectionFormDialog
-      trigger={
-        <Button leadingIcon={<FolderPlus aria-hidden />}>New collection</Button>
-      }
+      trigger={<Button leadingIcon={<FolderPlus aria-hidden />}>New collection</Button>}
       title="New collection"
       description="Group indices you want to keep together. You can add indices after creating it."
       submitLabel="Create collection"

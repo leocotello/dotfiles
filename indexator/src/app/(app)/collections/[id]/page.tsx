@@ -13,7 +13,8 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const collection = await getCollection(id, await getViewer());
-  if (!collection) return { title: "Collection not found", robots: { index: false, follow: false } };
+  if (!collection)
+    return { title: "Collection not found", robots: { index: false, follow: false } };
 
   const description =
     collection.description ||

@@ -55,9 +55,9 @@ function NotAvailableNotice({ count }: { count: number }) {
   return (
     <p
       role="status"
-      className="bg-sunken text-ink-secondary flex items-start gap-2 rounded-lg px-4 py-3 text-sm"
+      className="flex items-start gap-2 rounded-lg bg-sunken px-4 py-3 text-sm text-ink-secondary"
     >
-      <Info aria-hidden className="text-ink-tertiary mt-0.5 size-4 shrink-0" />
+      <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-ink-tertiary" />
       {count === 1
         ? "One index in this link is not available, so it was left out."
         : `${count} indices in this link are not available, so they were left out.`}
@@ -116,10 +116,14 @@ export async function CompareView({ searchParams }: { searchParams: Promise<Para
             quick.length ? (
               <div className="flex flex-wrap justify-center gap-2">
                 {quick.map((item) => (
-                  <Button key={item.slug} asChild variant="outline" size="sm" leadingIcon={<Plus aria-hidden />}>
-                    <Link
-                      href={compareHref([...currentSlugs, item.slug], { period, returnType })}
-                    >
+                  <Button
+                    key={item.slug}
+                    asChild
+                    variant="outline"
+                    size="sm"
+                    leadingIcon={<Plus aria-hidden />}
+                  >
+                    <Link href={compareHref([...currentSlugs, item.slug], { period, returnType })}>
                       {item.name}
                     </Link>
                   </Button>
@@ -146,9 +150,7 @@ export async function CompareView({ searchParams }: { searchParams: Promise<Para
     detail: detailBySlug.get(index.slug) ?? null,
   }));
   const isDemo = compared.some((index) => index.provenance.isDemo);
-  const hasBacktest = compared.some((index) =>
-    index.points.some((point) => point.isBacktest),
-  );
+  const hasBacktest = compared.some((index) => index.points.some((point) => point.isBacktest));
 
   return (
     <div className="flex flex-col gap-section">
@@ -191,7 +193,7 @@ export async function CompareView({ searchParams }: { searchParams: Promise<Para
           <h2 id="compare-overlap" className="heading-md text-ink">
             Overlap
           </h2>
-          <p className="text-ink-secondary text-sm text-pretty">
+          <p className="text-sm text-pretty text-ink-secondary">
             Companies held by both indices of each pair. Weight overlap is the share of weight the
             two hold in the same companies, using current weights.
           </p>

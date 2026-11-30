@@ -4,13 +4,7 @@ import { Plus } from "lucide-react";
 import { DemoSignIn } from "@/components/auth/demo-sign-in";
 import { IndexCard, IndexCardSkeleton, authHref } from "@/components/index";
 import { PageContainer, StatusScreen } from "@/components/layout";
-import {
-  Button,
-  EmptyState,
-  LinkTabs,
-  PageHeader,
-  Skeleton,
-} from "@/components/ui";
+import { Button, EmptyState, LinkTabs, PageHeader, Skeleton } from "@/components/ui";
 import { getCurrentUser, isDemoLoginEnabled } from "@/lib/auth";
 import {
   getFollowedIndices,

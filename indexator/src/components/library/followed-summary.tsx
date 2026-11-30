@@ -33,18 +33,20 @@ export function FollowedSummary({ summary }: { summary: FollowedIndicesSummary }
           <DataBadge kind="total-return" size="sm" short />
           {summary.provenance.isDemo ? <DataBadge kind="demo" size="sm" /> : null}
         </div>
-        <p className="text-ink-secondary text-sm text-pretty">
+        <p className="text-sm text-pretty text-ink-secondary">
           {`${pluralize(summary.count, "index", "indices")} followed`}
           {summary.withTrackRecord < summary.count
             ? `, ${summary.withTrackRecord} with a track record`
             : ""}
-          {summary.count > 0 ? ` · ${summary.advancers} up and ${summary.decliners} down on the day` : ""}
+          {summary.count > 0
+            ? ` · ${summary.advancers} up and ${summary.decliners} down on the day`
+            : ""}
           {summary.asOf ? ` · as of ${formatDate(summary.asOf)}` : ""}
         </p>
       </div>
 
       {summary.withTrackRecord === 0 ? (
-        <p className="text-ink-secondary text-sm">
+        <p className="text-sm text-ink-secondary">
           No track record yet: none of the indices you follow has values to average.
         </p>
       ) : (
@@ -65,7 +67,7 @@ export function FollowedSummary({ summary }: { summary: FollowedIndicesSummary }
         </div>
       )}
 
-      <p className="text-ink-tertiary text-xs text-pretty">
+      <p className="text-xs text-pretty text-ink-tertiary">
         {summary.disclaimer} It does not represent money invested, and past or backtested returns
         say nothing about future ones.
       </p>

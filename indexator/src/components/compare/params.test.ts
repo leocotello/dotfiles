@@ -40,8 +40,20 @@ describe("compareHref", () => {
 describe("alignExposures", () => {
   it("lines breakdowns up by key, largest total first, zero where absent", () => {
     const rows = alignExposures([
-      { slug: "a", slices: [{ key: "tech", label: "Technology", weight: 0.7 }, { key: "fin", label: "Financials", weight: 0.3 }] },
-      { slug: "b", slices: [{ key: "energy", label: "Energy", weight: 0.6 }, { key: "tech", label: "Technology", weight: 0.4 }] },
+      {
+        slug: "a",
+        slices: [
+          { key: "tech", label: "Technology", weight: 0.7 },
+          { key: "fin", label: "Financials", weight: 0.3 },
+        ],
+      },
+      {
+        slug: "b",
+        slices: [
+          { key: "energy", label: "Energy", weight: 0.6 },
+          { key: "tech", label: "Technology", weight: 0.4 },
+        ],
+      },
     ]);
     expect(rows).toEqual([
       { key: "tech", label: "Technology", weights: [0.7, 0.4] },
@@ -62,7 +74,9 @@ describe("sharedHoldings", () => {
       { securityId: "2", symbol: "MSFT.XNAS", name: "Microsoft", weight: 0.6 },
       { securityId: "1", symbol: "AAPL.XNAS", name: "Apple", weight: 0.1 },
     ];
-    expect(sharedHoldings(a, b).map((holding) => [holding.name, holding.weightA, holding.weightB])).toEqual([
+    expect(
+      sharedHoldings(a, b).map((holding) => [holding.name, holding.weightA, holding.weightB]),
+    ).toEqual([
       ["Microsoft", 0.3, 0.6],
       ["Apple", 0.5, 0.1],
     ]);

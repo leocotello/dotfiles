@@ -6,7 +6,13 @@ import { PERIOD_LABELS } from "@/lib/domain/methodology";
 import type { PeriodKey, ReturnType } from "@/lib/engine/types";
 import type { ComparedIndex, IndexComparison, IndexDetail } from "@/lib/indices/types";
 import { cn } from "@/lib/utils/cn";
-import { EMPTY_VALUE, formatDate, formatPercent, formatWeight, pluralize } from "@/lib/utils/format";
+import {
+  EMPTY_VALUE,
+  formatDate,
+  formatPercent,
+  formatWeight,
+  pluralize,
+} from "@/lib/utils/format";
 
 import { alignExposures, sharedHoldings, type HoldingRef } from "./params";
 
@@ -36,7 +42,7 @@ function TableScroller({ label, children }: { label: string; children: React.Rea
       role="region"
       aria-label={label}
       tabIndex={0}
-      className="border-line bg-surface focus-ring overflow-x-auto rounded-xl border"
+      className="overflow-x-auto rounded-xl border border-line bg-surface focus-ring"
     >
       {children}
     </div>
@@ -49,7 +55,7 @@ const headClass =
 
 function ColumnHeads({ columns }: { columns: readonly ComparedColumn[] }) {
   return (
-    <tr className="border-line border-b">
+    <tr className="border-b border-line">
       <th scope="col" className={cn(headClass, "eyebrow text-ink-tertiary")}>
         <span className="sr-only">Figure</span>
       </th>
@@ -59,7 +65,7 @@ function ColumnHeads({ columns }: { columns: readonly ComparedColumn[] }) {
             <Swatch color={chartColor} />
             <Link
               href={`/i/${index.slug}`}
-              className="text-ink focus-ring link line-clamp-2 rounded-sm text-left text-sm font-medium"
+              className="line-clamp-2 link rounded-sm text-left text-sm font-medium text-ink focus-ring"
             >
               {index.name}
             </Link>
@@ -116,15 +122,14 @@ export function StatsTable({
       <TableScroller label="Key figures by index">
         <table className="w-full text-sm">
           <caption className="sr-only">
-            Key figures of the compared indices, {returnType === "total" ? "total" : "price"}{" "}
-            return
+            Key figures of the compared indices, {returnType === "total" ? "total" : "price"} return
           </caption>
           <thead>
             <ColumnHeads columns={columns} />
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr key={row.label} className="border-line border-b last:border-b-0">
+              <tr key={row.label} className="border-b border-line last:border-b-0">
                 <th scope="row" className={headClass}>
                   {row.label}
                 </th>
@@ -141,9 +146,9 @@ export function StatsTable({
       <div className="flex flex-wrap items-center gap-1.5">
         <DataBadge kind={returnType === "total" ? "total-return" : "price-return"} size="sm" />
         {isDemo ? <DataBadge kind="demo" size="sm" /> : null}
-        <span className="text-ink-tertiary text-xs">
-          Returns over each index’s whole history, including any backtest. “{EMPTY_VALUE}” means
-          the history is shorter than the period.
+        <span className="text-xs text-ink-tertiary">
+          Returns over each index’s whole history, including any backtest. “{EMPTY_VALUE}” means the
+          history is shorter than the period.
         </span>
       </div>
     </div>
@@ -179,41 +184,43 @@ export function OverlapSection({
         return (
           <li
             key={`${pair.a}:${pair.b}`}
-            className="border-line bg-surface flex min-w-0 flex-col gap-3 rounded-xl border p-4"
+            className="flex min-w-0 flex-col gap-3 rounded-xl border border-line bg-surface p-4"
             data-testid="overlap-pair"
           >
-            <p className="text-ink flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium">
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-ink">
               <Swatch color={a.chartColor} />
               <span className="min-w-0">{a.index.name}</span>
-              <span className="text-ink-tertiary font-normal">and</span>
+              <span className="font-normal text-ink-tertiary">and</span>
               <Swatch color={b.chartColor} />
               <span className="min-w-0">{b.index.name}</span>
             </p>
             <div className="flex flex-wrap gap-x-6 gap-y-2">
               <p className="flex flex-col">
                 <span className="eyebrow text-ink-tertiary">Shared companies</span>
-                <span className="text-ink text-xl font-semibold tabular-nums">
+                <span className="text-xl font-semibold text-ink tabular-nums">
                   {pair.sharedConstituents}
                 </span>
               </p>
               <p className="flex flex-col">
                 <span className="eyebrow text-ink-tertiary">Weight overlap</span>
-                <span className="text-ink text-xl font-semibold tabular-nums">
+                <span className="text-xl font-semibold text-ink tabular-nums">
                   {formatPercent(pair.overlap, 1)}
                 </span>
               </p>
             </div>
             {shared.length > 0 ? (
               <details open={overlaps.length === 1} className="group">
-                <summary className="text-accent-ink focus-ring hit-area w-fit cursor-pointer rounded-sm text-sm font-medium">
-                  {shared.length === 1 ? "Show the shared company" : `Show the ${shared.length} shared companies`}
+                <summary className="hit-area w-fit cursor-pointer rounded-sm text-sm font-medium text-accent-ink focus-ring">
+                  {shared.length === 1
+                    ? "Show the shared company"
+                    : `Show the ${shared.length} shared companies`}
                 </summary>
                 <table className="mt-3 w-full text-sm">
                   <caption className="sr-only">
                     Companies in both {a.index.name} and {b.index.name}, with their weight in each
                   </caption>
                   <thead>
-                    <tr className="border-line text-ink-tertiary border-b text-xs">
+                    <tr className="border-b border-line text-xs text-ink-tertiary">
                       <th scope="col" className="py-2 pr-3 text-left font-normal">
                         Company
                       </th>
@@ -229,22 +236,22 @@ export function OverlapSection({
                   </thead>
                   <tbody>
                     {shared.map((holding) => (
-                      <tr key={holding.securityId} className="border-line border-b last:border-b-0">
+                      <tr key={holding.securityId} className="border-b border-line last:border-b-0">
                         <th scope="row" className="py-2 pr-3 text-left font-normal">
                           <Link
                             href={`/stocks/${holding.symbol}`}
-                            className="text-ink focus-ring link rounded-sm"
+                            className="link rounded-sm text-ink focus-ring"
                           >
                             {holding.name}
                           </Link>
-                          <span className="text-ink-tertiary ml-1.5 font-mono text-xs">
+                          <span className="ml-1.5 font-mono text-xs text-ink-tertiary">
                             {holding.symbol.split(".")[0]}
                           </span>
                         </th>
-                        <td className="text-ink-secondary py-2 pl-3 text-right tabular-nums">
+                        <td className="py-2 pl-3 text-right text-ink-secondary tabular-nums">
                           {formatWeight(holding.weightA)}
                         </td>
-                        <td className="text-ink-secondary py-2 pl-3 text-right tabular-nums">
+                        <td className="py-2 pl-3 text-right text-ink-secondary tabular-nums">
                           {formatWeight(holding.weightB)}
                         </td>
                       </tr>
@@ -253,7 +260,7 @@ export function OverlapSection({
                 </table>
               </details>
             ) : (
-              <p className="text-ink-secondary text-sm">These two hold no companies in common.</p>
+              <p className="text-sm text-ink-secondary">These two hold no companies in common.</p>
             )}
           </li>
         );
@@ -290,14 +297,17 @@ export function ExposureTable({ columns }: { columns: readonly ComparedColumn[] 
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr key={row.key} className="border-line border-b last:border-b-0">
+              <tr key={row.key} className="border-b border-line last:border-b-0">
                 <th scope="row" className={headClass}>
                   {row.label}
                 </th>
                 {row.weights.map((weight, i) => (
                   <td key={columns[i].index.slug} className={cellClass}>
                     <span className="flex items-center justify-end gap-2">
-                      <span aria-hidden className="bg-sunken h-1.5 w-12 overflow-hidden rounded-full">
+                      <span
+                        aria-hidden
+                        className="h-1.5 w-12 overflow-hidden rounded-full bg-sunken"
+                      >
                         <span
                           className="block h-full rounded-full"
                           style={{
@@ -317,7 +327,7 @@ export function ExposureTable({ columns }: { columns: readonly ComparedColumn[] 
           </tbody>
         </table>
       </TableScroller>
-      <p className="text-ink-tertiary text-xs">
+      <p className="text-xs text-ink-tertiary">
         Current weights by sector, as of each index’s latest value.{" "}
         {columns.some((column) => column.detail === null)
           ? "Some breakdowns could not be loaded."

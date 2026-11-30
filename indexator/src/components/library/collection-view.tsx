@@ -74,7 +74,9 @@ export async function CollectionView({ params }: { params: Promise<{ id: string 
     <PageContainer className="gap-8">
       <PageHeader
         eyebrow="Collection"
-        back={collection.isOwner ? { href: "/library?tab=collections", label: "My indices" } : undefined}
+        back={
+          collection.isOwner ? { href: "/library?tab=collections", label: "My indices" } : undefined
+        }
         title={collection.name}
         description={collection.description || undefined}
         actions={
@@ -108,11 +110,7 @@ export async function CollectionView({ params }: { params: Promise<{ id: string 
               title="This collection is empty"
               body="Add indices you follow, saved or built yourself. You can also use the save button on any index card."
               action={
-                <CollectionOwnerTools
-                  collection={collection}
-                  candidates={candidates}
-                  only="add"
-                />
+                <CollectionOwnerTools collection={collection} candidates={candidates} only="add" />
               }
             />
           ) : (

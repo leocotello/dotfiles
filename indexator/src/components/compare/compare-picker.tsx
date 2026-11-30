@@ -106,7 +106,9 @@ export function ComparePicker({
   const full = current.length >= MAX_COMPARE;
 
   function go(next: string[]) {
-    startTransition(() => router.push(compareHref(next, { period, returnType }), { scroll: false }));
+    startTransition(() =>
+      router.push(compareHref(next, { period, returnType }), { scroll: false }),
+    );
   }
 
   const trimmed = query.trim();
@@ -125,7 +127,7 @@ export function ComparePicker({
       {current.map((item) => (
         <span
           key={item.slug}
-          className="border-line bg-surface flex h-11 max-w-full min-w-0 items-center gap-2 rounded-full border pr-1 pl-2"
+          className="flex h-11 max-w-full min-w-0 items-center gap-2 rounded-full border border-line bg-surface pr-1 pl-2"
         >
           <span
             aria-hidden
@@ -135,7 +137,7 @@ export function ComparePicker({
           <IndexCover icon={item.icon} color={item.color} size="sm" className="size-7" />
           <Link
             href={`/i/${item.slug}`}
-            className="text-ink focus-ring min-w-0 truncate rounded-sm text-sm font-medium"
+            className="min-w-0 truncate rounded-sm text-sm font-medium text-ink focus-ring"
           >
             {item.name}
           </Link>
@@ -151,7 +153,7 @@ export function ComparePicker({
       ))}
 
       {full ? (
-        <span className="text-ink-tertiary text-sm">Up to {MAX_COMPARE} indices at a time.</span>
+        <span className="text-sm text-ink-tertiary">Up to {MAX_COMPARE} indices at a time.</span>
       ) : (
         <ResponsiveDialog
           open={open}
@@ -193,16 +195,14 @@ export function ComparePicker({
                   : "Suggestions"}
               </p>
               {results.length > 0 ? (
-                <ul className="divide-line -mx-1 flex max-h-[50dvh] flex-col divide-y overflow-y-auto px-1">
+                <ul className="-mx-1 flex max-h-[50dvh] flex-col divide-y divide-line overflow-y-auto px-1">
                   {results.map((item) => (
                     <li key={item.slug} className="flex items-center gap-3 py-2.5">
                       <IndexCover icon={item.icon} color={item.color} size="sm" />
                       <div className="flex min-w-0 flex-1 flex-col">
-                        <span className="text-ink truncate text-sm font-medium">{item.name}</span>
+                        <span className="truncate text-sm font-medium text-ink">{item.name}</span>
                         <span className="flex items-center gap-1.5">
-                          <span className="text-ink-tertiary truncate text-xs">
-                            {item.creator}
-                          </span>
+                          <span className="truncate text-xs text-ink-tertiary">{item.creator}</span>
                           {item.restricted ? (
                             <Badge size="sm" variant="outline">
                               Only you
@@ -225,8 +225,10 @@ export function ComparePicker({
                   ))}
                 </ul>
               ) : !searching && !search.error ? (
-                <p className="text-ink-secondary py-4 text-center text-sm">
-                  {trimmed ? `No index matches “${trimmed}”.` : "Type to search every index you can see."}
+                <p className="py-4 text-center text-sm text-ink-secondary">
+                  {trimmed
+                    ? `No index matches “${trimmed}”.`
+                    : "Type to search every index you can see."}
                 </p>
               ) : null}
             </ResponsiveDialogBody>

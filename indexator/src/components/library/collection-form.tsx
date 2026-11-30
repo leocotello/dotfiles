@@ -127,7 +127,7 @@ export function CollectionFormDialog({
               onCheckedChange={(checked) => setValues({ ...values, isPublic: checked })}
             />
             {errors.form ? (
-              <p role="alert" className="text-loss text-sm">
+              <p role="alert" className="text-sm text-loss">
                 {errors.form}
               </p>
             ) : null}

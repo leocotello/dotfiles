@@ -75,7 +75,7 @@ export function CollectionItemsEditor({
           <li key={item.id} className="flex min-w-0 flex-col gap-2" data-testid="collection-item">
             <IndexCard index={item} signedIn className="flex-1" />
             <div className="flex items-center gap-1">
-              <span className="text-ink-tertiary mr-auto font-mono text-xs tabular-nums">
+              <span className="mr-auto font-mono text-xs text-ink-tertiary tabular-nums">
                 {position + 1} of {order.length}
               </span>
               <IconButton

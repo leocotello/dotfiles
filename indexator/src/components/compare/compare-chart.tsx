@@ -87,7 +87,7 @@ export function CompareChart({
           onValueChange={changeReturnType}
           options={RETURN_OPTIONS.map((option) => ({ ...option }))}
         />
-        <p className="text-ink-tertiary text-xs">
+        <p className="text-xs text-ink-tertiary">
           {commonStart
             ? `Rebased from ${formatDate(commonStart)}, the first day every index has a value`
             : "No common history yet"}

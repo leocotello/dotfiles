@@ -11,7 +11,7 @@ export function CoverMosaic({ covers }: { covers: readonly CollectionCover[] }) 
     return (
       <span
         aria-hidden
-        className="bg-sunken text-ink-tertiary flex size-16 shrink-0 items-center justify-center rounded-lg"
+        className="flex size-16 shrink-0 items-center justify-center rounded-lg bg-sunken text-ink-tertiary"
       >
         <Folder className="size-6" />
       </span>
@@ -30,7 +30,7 @@ export function CoverMosaic({ covers }: { covers: readonly CollectionCover[] }) 
             className="size-7.5 rounded-md"
           />
         ) : (
-          <span key={`empty-${i}`} className="bg-sunken size-7.5 rounded-md" />
+          <span key={`empty-${i}`} className="size-7.5 rounded-md bg-sunken" />
         ),
       )}
     </span>
@@ -56,11 +56,11 @@ export function CollectionCard({ collection }: { collection: CollectionSummary }
       <div className="flex items-start gap-4">
         <CoverMosaic covers={collection.covers} />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <h3 className="display-xs text-ink line-clamp-2 break-words">
+          <h3 className="line-clamp-2 display-xs break-words text-ink">
             <CardLink href={`/collections/${collection.id}`}>{collection.name}</CardLink>
           </h3>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-ink-secondary text-sm">
+            <span className="text-sm text-ink-secondary">
               {pluralize(collection.itemCount, "index", "indices")}
             </span>
             <VisibilityBadge isPublic={collection.isPublic} />
@@ -68,7 +68,7 @@ export function CollectionCard({ collection }: { collection: CollectionSummary }
         </div>
       </div>
       {collection.description ? (
-        <p className="text-ink-secondary line-clamp-2 text-sm text-pretty">
+        <p className="line-clamp-2 text-sm text-pretty text-ink-secondary">
           {collection.description}
         </p>
       ) : null}

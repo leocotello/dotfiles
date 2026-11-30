@@ -87,7 +87,9 @@ export function sortCards(items: readonly IndexCardData[], sort: LibrarySort): I
     case "name":
       return copy.sort((a, b) => byName.compare(a.name, b.name));
     case "followers":
-      return copy.sort((a, b) => b.followersCount - a.followersCount || byName.compare(a.name, b.name));
+      return copy.sort(
+        (a, b) => b.followersCount - a.followersCount || byName.compare(a.name, b.name),
+      );
     case "performance":
       return copy.sort((a, b) => {
         const left = a.stats?.ret1y ?? null;

@@ -94,7 +94,10 @@ export interface SharedHolding {
 }
 
 /** Companies held by both indices, with each side's weight, largest common weight first. */
-export function sharedHoldings(a: readonly HoldingRef[], b: readonly HoldingRef[]): SharedHolding[] {
+export function sharedHoldings(
+  a: readonly HoldingRef[],
+  b: readonly HoldingRef[],
+): SharedHolding[] {
   const theirs = new Map(b.map((holding) => [holding.securityId, holding]));
   return a
     .flatMap((mine) => {
