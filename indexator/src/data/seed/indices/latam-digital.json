@@ -1,0 +1,326 @@
+{
+  "slug": "latam-digital",
+  "name": "LatAm Digital Champions",
+  "tagline": "Latin American e-commerce, fintech and digital banks, payments and software companies, on Nasdaq, NYSE or B3.",
+  "thesis": "Latin America has produced a set of large digital businesses: online marketplaces, digital banks with tens of millions of customers, payment processors for local merchants, and software and IT-services firms that sell across the region and beyond. This index tracks the listed companies behind them, wherever their shares are primarily traded.\n\nA company is included when it was founded in or is run from Latin America, earns most of its revenue from a digital platform (e-commerce, digital banking, payments, investing platforms, software or IT services), and has its primary listing on Nasdaq, the NYSE or B3. The twelve constituents are equally weighted and rebalanced quarterly.\n\nDeliberately excluded: traditional banks and retailers with digital channels, private companies such as Rappi, Ualá and Kavak, and former listed companies that have been acquired or taken private, including Despegar (Prosus), Arco Platform and Sinqia.",
+  "category": "emerging-markets",
+  "tags": [
+    "latin-america",
+    "fintech",
+    "e-commerce",
+    "digital-banking",
+    "software"
+  ],
+  "icon": "globe",
+  "color": "teal",
+  "creator": "marina_alves",
+  "editorPick": false,
+  "weightingMethod": "equal",
+  "rebalanceFrequency": "quarterly",
+  "currency": "USD",
+  "benchmark": "emerging",
+  "startDate": "2022-01-03",
+  "eligibility": {
+    "criteria": "Common stock of a company founded in or operated from Latin America whose latest annual report shows that most revenue comes from e-commerce, digital banking, payments, investment platforms, software or IT services, with its primary listing on Nasdaq, the NYSE or B3 and no announced or completed acquisition or take-private of the company as of the check date.",
+    "evidenceRequired": false,
+    "asOf": "2026-11-30",
+    "caveat": "Most constituents are incorporated in the Cayman Islands or Luxembourg while operating mainly in Latin America; the country shown is the operating headquarters. Inter&Co (Nasdaq listing on 23 June 2022, succeeding Banco Inter's B3 shares) and PicPay (29 January 2026) joined the market after the index start date and enter the index late, so earlier backtest periods contain fewer constituents. TOTVS trades in Brazilian reais and is converted to US dollars. Several constituents have controlling shareholders, and the sector has seen frequent take-privates, so membership can change between rebalances."
+  },
+  "constituents": [
+    {
+      "ticker": "MELI",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Runs Latin America's largest e-commerce marketplace by sales, with logistics and the Mercado Pago payments and credit business.",
+      "evidence": null,
+      "security": {
+        "ticker": "MELI",
+        "mic": "XNAS",
+        "name": "MercadoLibre, Inc.",
+        "sector": "Consumer Discretionary",
+        "industry": "E-commerce & Fintech",
+        "country": "UY",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Operator of Latin America's largest online marketplace and the Mercado Pago fintech platform.",
+        "foundedYear": 1999,
+        "listedSince": null,
+        "aliases": [
+          "MercadoLibre",
+          "Mercado Libre",
+          "Mercado Pago"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "NU",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Operates Nubank, a branchless digital bank serving customers in Brazil, Mexico and Colombia through a mobile app.",
+      "evidence": null,
+      "security": {
+        "ticker": "NU",
+        "mic": "XNYS",
+        "name": "Nu Holdings Ltd.",
+        "sector": "Financials",
+        "industry": "Digital Banking",
+        "country": "BR",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Digital bank offering cards, accounts, loans and investments in Brazil, Mexico and Colombia.",
+        "foundedYear": 2013,
+        "listedSince": "2021-12-09",
+        "aliases": [
+          "Nubank",
+          "Nu"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "STNE",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Provides payment processing, digital accounts and credit to small and mid-sized merchants in Brazil.",
+      "evidence": null,
+      "security": {
+        "ticker": "STNE",
+        "mic": "XNAS",
+        "name": "StoneCo Ltd.",
+        "sector": "Financials",
+        "industry": "Payments",
+        "country": "BR",
+        "currency": "USD",
+        "sizeTier": "mid",
+        "description": "Brazilian provider of card payment processing, digital banking and credit for merchants.",
+        "foundedYear": 2012,
+        "listedSince": "2018-10-25",
+        "aliases": [
+          "Stone",
+          "StoneCo"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "PAGS",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Provides card-acceptance terminals, online payments and the PagBank digital account to Brazilian merchants and consumers.",
+      "evidence": null,
+      "security": {
+        "ticker": "PAGS",
+        "mic": "XNYS",
+        "name": "PagSeguro Digital Ltd.",
+        "sector": "Financials",
+        "industry": "Payments",
+        "country": "BR",
+        "currency": "USD",
+        "sizeTier": "mid",
+        "description": "Brazilian payments and digital banking company operating PagBank, controlled by the UOL group.",
+        "foundedYear": 2006,
+        "listedSince": "2018-01-24",
+        "aliases": [
+          "PagBank",
+          "PagSeguro"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "XP",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Runs one of Brazil's largest digital investment and brokerage platforms for retail and institutional clients.",
+      "evidence": null,
+      "security": {
+        "ticker": "XP",
+        "mic": "XNAS",
+        "name": "XP Inc.",
+        "sector": "Financials",
+        "industry": "Investment Platform",
+        "country": "BR",
+        "currency": "USD",
+        "sizeTier": "mid",
+        "description": "Brazilian investment platform offering brokerage, advisory, banking and asset management services.",
+        "foundedYear": 2001,
+        "listedSince": "2019-12-11",
+        "aliases": [
+          "XP Investimentos",
+          "XP"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "INTR",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Operates Banco Inter, a Brazilian digital bank whose app combines banking, investments, insurance and a marketplace.",
+      "evidence": null,
+      "security": {
+        "ticker": "INTR",
+        "mic": "XNAS",
+        "name": "Inter&Co, Inc.",
+        "sector": "Financials",
+        "industry": "Digital Banking",
+        "country": "BR",
+        "currency": "USD",
+        "sizeTier": "mid",
+        "description": "Brazilian digital bank and super-app offering accounts, credit, investments, insurance and shopping.",
+        "foundedYear": 1994,
+        "listedSince": "2022-06-23",
+        "aliases": [
+          "Banco Inter",
+          "Inter"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "PICS",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Operates PicPay, a Brazilian payments app and digital bank offering accounts, cards and credit.",
+      "evidence": null,
+      "security": {
+        "ticker": "PICS",
+        "mic": "XNAS",
+        "name": "PicPay",
+        "sector": "Financials",
+        "industry": "Digital Banking",
+        "country": "BR",
+        "currency": "USD",
+        "sizeTier": "small",
+        "description": "Brazilian digital bank and payments app offering accounts, Pix payments, cards and credit.",
+        "foundedYear": 2012,
+        "listedSince": "2026-01-29",
+        "aliases": [
+          "PicPay"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "DLO",
+      "mic": "XNAS",
+      "weight": null,
+      "rationale": "Processes cross-border and local payments for global merchants selling into emerging markets.",
+      "evidence": null,
+      "security": {
+        "ticker": "DLO",
+        "mic": "XNAS",
+        "name": "DLocal Limited",
+        "sector": "Financials",
+        "industry": "Payments",
+        "country": "UY",
+        "currency": "USD",
+        "sizeTier": "mid",
+        "description": "Uruguayan cross-border payments processor serving global merchants in emerging markets.",
+        "foundedYear": 2016,
+        "listedSince": "2021-06-03",
+        "aliases": [
+          "dLocal"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "GLOB",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Provides software engineering and digital-transformation services from delivery centres across Latin America and elsewhere.",
+      "evidence": null,
+      "security": {
+        "ticker": "GLOB",
+        "mic": "XNYS",
+        "name": "Globant S.A.",
+        "sector": "Technology",
+        "industry": "IT Services",
+        "country": "AR",
+        "currency": "USD",
+        "sizeTier": "mid",
+        "description": "Software development and digital-transformation services company founded in Argentina.",
+        "foundedYear": 2003,
+        "listedSince": null,
+        "aliases": [
+          "Globant"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "CINT",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Provides software engineering, data and AI services to large companies from delivery centres in Brazil and other countries.",
+      "evidence": null,
+      "security": {
+        "ticker": "CINT",
+        "mic": "XNYS",
+        "name": "CI&T Inc",
+        "sector": "Technology",
+        "industry": "IT Services",
+        "country": "BR",
+        "currency": "USD",
+        "sizeTier": "small",
+        "description": "Brazilian provider of digital-transformation, software engineering and AI services.",
+        "foundedYear": 1995,
+        "listedSince": "2021-11-10",
+        "aliases": [
+          "CI&T"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "VTEX",
+      "mic": "XNYS",
+      "weight": null,
+      "rationale": "Sells a cloud commerce platform that brands and retailers use to run online stores and marketplaces.",
+      "evidence": null,
+      "security": {
+        "ticker": "VTEX",
+        "mic": "XNYS",
+        "name": "VTEX",
+        "sector": "Technology",
+        "industry": "E-commerce Software",
+        "country": "BR",
+        "currency": "USD",
+        "sizeTier": "small",
+        "description": "Cloud commerce platform used by brands, retailers and distributors to run online stores and marketplaces.",
+        "foundedYear": 2000,
+        "listedSince": "2021-07-21",
+        "aliases": [
+          "VTEX"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "TOTS3",
+      "mic": "BVMF",
+      "weight": null,
+      "rationale": "Is Brazil's largest domestic developer of enterprise resource planning software and sells it as a service to Brazilian companies.",
+      "evidence": null,
+      "security": {
+        "ticker": "TOTS3",
+        "mic": "BVMF",
+        "name": "TOTVS S.A.",
+        "sector": "Technology",
+        "industry": "Enterprise Software",
+        "country": "BR",
+        "currency": "BRL",
+        "sizeTier": "mid",
+        "description": "Brazilian developer of ERP, business-performance and financial-technology software for companies.",
+        "foundedYear": 1983,
+        "listedSince": null,
+        "aliases": [
+          "TOTVS"
+        ],
+        "confidence": "high"
+      }
+    }
+  ]
+}

@@ -1,0 +1,854 @@
+{
+  "region": "europe",
+  "asOf": "2026-11-30",
+  "securities": [
+    {
+      "ticker": "AZN",
+      "mic": "XLON",
+      "name": "AstraZeneca PLC",
+      "sector": "Healthcare",
+      "industry": "Pharmaceuticals",
+      "country": "GB",
+      "currency": "GBP",
+      "sizeTier": "mega",
+      "description": "Develops prescription medicines in oncology, cardiovascular, renal, respiratory and rare diseases.",
+      "foundedYear": 1999,
+      "listedSince": null,
+      "aliases": [
+        "AstraZeneca"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "HSBA",
+      "mic": "XLON",
+      "name": "HSBC Holdings plc",
+      "sector": "Financials",
+      "industry": "Banks",
+      "country": "GB",
+      "currency": "GBP",
+      "sizeTier": "mega",
+      "description": "Global banking group with retail, wealth, commercial and investment banking businesses centred on Asia and the UK.",
+      "foundedYear": 1865,
+      "listedSince": null,
+      "aliases": [
+        "HSBC",
+        "HSBC Holdings"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ULVR",
+      "mic": "XLON",
+      "name": "Unilever PLC",
+      "sector": "Consumer Staples",
+      "industry": "Household & Personal Products",
+      "country": "GB",
+      "currency": "GBP",
+      "sizeTier": "large",
+      "description": "Makes beauty, personal care, home care and food brands such as Dove, Hellmann's and Domestos.",
+      "foundedYear": 1929,
+      "listedSince": null,
+      "aliases": [
+        "Unilever",
+        "UL"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "DGE",
+      "mic": "XLON",
+      "name": "Diageo plc",
+      "sector": "Consumer Staples",
+      "industry": "Beverages - Spirits & Beer",
+      "country": "GB",
+      "currency": "GBP",
+      "sizeTier": "large",
+      "description": "Produces spirits and beer brands including Johnnie Walker, Smirnoff, Tanqueray and Guinness.",
+      "foundedYear": 1997,
+      "listedSince": null,
+      "aliases": [
+        "Diageo",
+        "DEO",
+        "Guinness",
+        "Johnnie Walker"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "LSEG",
+      "mic": "XLON",
+      "name": "London Stock Exchange Group plc",
+      "sector": "Financials",
+      "industry": "Exchanges & Financial Data",
+      "country": "GB",
+      "currency": "GBP",
+      "sizeTier": "large",
+      "description": "Operates the London Stock Exchange, LCH clearing, FTSE Russell indexes and financial data and analytics services.",
+      "foundedYear": null,
+      "listedSince": null,
+      "aliases": [
+        "London Stock Exchange",
+        "FTSE Russell",
+        "Refinitiv"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "REL",
+      "mic": "XLON",
+      "name": "RELX PLC",
+      "sector": "Industrials",
+      "industry": "Information & Analytics",
+      "country": "GB",
+      "currency": "GBP",
+      "sizeTier": "large",
+      "description": "Provides information and analytics through LexisNexis, Elsevier, risk solutions and exhibitions businesses.",
+      "foundedYear": 1993,
+      "listedSince": null,
+      "aliases": [
+        "RELX",
+        "Reed Elsevier",
+        "LexisNexis",
+        "Elsevier"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "NG",
+      "mic": "XLON",
+      "name": "National Grid plc",
+      "sector": "Utilities",
+      "industry": "Electricity & Gas Networks",
+      "country": "GB",
+      "currency": "GBP",
+      "sizeTier": "large",
+      "description": "Owns and operates electricity and gas transmission and distribution networks in the UK and the northeastern US.",
+      "foundedYear": 1990,
+      "listedSince": null,
+      "aliases": [
+        "National Grid",
+        "NG.",
+        "NGG"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MC",
+      "mic": "XPAR",
+      "name": "LVMH Moët Hennessy Louis Vuitton SE",
+      "sector": "Consumer Discretionary",
+      "industry": "Luxury Goods",
+      "country": "FR",
+      "currency": "EUR",
+      "sizeTier": "mega",
+      "description": "Luxury group spanning fashion and leather goods, wines and spirits, perfumes, watches, jewellery and retail.",
+      "foundedYear": 1987,
+      "listedSince": null,
+      "aliases": [
+        "LVMH",
+        "LVMUY"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "OR",
+      "mic": "XPAR",
+      "name": "L'Oréal S.A.",
+      "sector": "Consumer Staples",
+      "industry": "Cosmetics & Beauty",
+      "country": "FR",
+      "currency": "EUR",
+      "sizeTier": "mega",
+      "description": "World's largest cosmetics group, with luxury, consumer, dermatological and professional beauty divisions.",
+      "foundedYear": 1909,
+      "listedSince": null,
+      "aliases": [
+        "L'Oréal",
+        "LRLCY"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "RMS",
+      "mic": "XPAR",
+      "name": "Hermès International SCA",
+      "sector": "Consumer Discretionary",
+      "industry": "Luxury Goods",
+      "country": "FR",
+      "currency": "EUR",
+      "sizeTier": "mega",
+      "description": "French maker of leather goods, silk, ready-to-wear, perfumes and watches.",
+      "foundedYear": 1837,
+      "listedSince": null,
+      "aliases": [
+        "Hermès",
+        "HESAY"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "SAN",
+      "mic": "XPAR",
+      "name": "Sanofi",
+      "sector": "Healthcare",
+      "industry": "Pharmaceuticals",
+      "country": "FR",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "Develops pharmaceuticals and vaccines in immunology, rare diseases, neurology and infectious diseases.",
+      "foundedYear": 1973,
+      "listedSince": null,
+      "aliases": [
+        "Sanofi",
+        "SNY",
+        "Sanofi-Aventis"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "BNP",
+      "mic": "XPAR",
+      "name": "BNP Paribas SA",
+      "sector": "Financials",
+      "industry": "Banks",
+      "country": "FR",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "Eurozone banking group providing retail, corporate and investment banking, asset management and insurance.",
+      "foundedYear": 2000,
+      "listedSince": null,
+      "aliases": [
+        "BNP Paribas",
+        "BNP"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "AI",
+      "mic": "XPAR",
+      "name": "Air Liquide S.A.",
+      "sector": "Materials",
+      "industry": "Industrial Gases",
+      "country": "FR",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "Supplies industrial and medical gases such as oxygen, nitrogen and hydrogen, plus related technologies and services.",
+      "foundedYear": 1902,
+      "listedSince": null,
+      "aliases": [
+        "Air Liquide"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CAP",
+      "mic": "XPAR",
+      "name": "Capgemini SE",
+      "sector": "Technology",
+      "industry": "IT Services & Consulting",
+      "country": "FR",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "Provides IT consulting, technology services, engineering and digital transformation for businesses worldwide.",
+      "foundedYear": 1967,
+      "listedSince": null,
+      "aliases": [
+        "Capgemini"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "SAP",
+      "mic": "XETR",
+      "name": "SAP SE",
+      "sector": "Technology",
+      "industry": "Enterprise Software",
+      "country": "DE",
+      "currency": "EUR",
+      "sizeTier": "mega",
+      "description": "Develops enterprise resource planning and business application software, increasingly delivered as cloud services.",
+      "foundedYear": 1972,
+      "listedSince": null,
+      "aliases": [
+        "SAP"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ALV",
+      "mic": "XETR",
+      "name": "Allianz SE",
+      "sector": "Financials",
+      "industry": "Insurance",
+      "country": "DE",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "Multinational insurer offering property-casualty and life-health insurance plus asset management through Allianz GI and PIMCO.",
+      "foundedYear": 1890,
+      "listedSince": null,
+      "aliases": [
+        "Allianz",
+        "PIMCO"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "DTE",
+      "mic": "XETR",
+      "name": "Deutsche Telekom AG",
+      "sector": "Communication & Media",
+      "industry": "Telecommunications",
+      "country": "DE",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "Telecom operator in Germany and Europe and majority owner of T-Mobile US.",
+      "foundedYear": 1995,
+      "listedSince": null,
+      "aliases": [
+        "Deutsche Telekom",
+        "Telekom",
+        "T-Mobile"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MBG",
+      "mic": "XETR",
+      "name": "Mercedes-Benz Group AG",
+      "sector": "Consumer Discretionary",
+      "industry": "Automobiles",
+      "country": "DE",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "Makes premium passenger cars and vans under the Mercedes-Benz, Mercedes-AMG and Mercedes-Maybach brands.",
+      "foundedYear": 1926,
+      "listedSince": null,
+      "aliases": [
+        "Mercedes-Benz",
+        "Mercedes",
+        "Daimler"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ADS",
+      "mic": "XETR",
+      "name": "adidas AG",
+      "sector": "Consumer Discretionary",
+      "industry": "Footwear & Apparel",
+      "country": "DE",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "Designs and sells athletic footwear, apparel and accessories under the adidas brand.",
+      "foundedYear": 1949,
+      "listedSince": null,
+      "aliases": [
+        "adidas",
+        "Adidas"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MUV2",
+      "mic": "XETR",
+      "name": "Münchener Rückversicherungs-Gesellschaft AG",
+      "sector": "Financials",
+      "industry": "Reinsurance",
+      "country": "DE",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "One of the world's largest reinsurers, also owning primary insurer ERGO.",
+      "foundedYear": 1880,
+      "listedSince": null,
+      "aliases": [
+        "Munich Re",
+        "ERGO"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "IFX",
+      "mic": "XETR",
+      "name": "Infineon Technologies AG",
+      "sector": "Technology",
+      "industry": "Semiconductors",
+      "country": "DE",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "Makes power semiconductors, microcontrollers and sensors for automotive, industrial and consumer applications.",
+      "foundedYear": 1999,
+      "listedSince": null,
+      "aliases": [
+        "Infineon"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "VNA",
+      "mic": "XETR",
+      "name": "Vonovia SE",
+      "sector": "Real Estate",
+      "industry": "Residential Real Estate",
+      "country": "DE",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "Owns and manages a large portfolio of rental apartments, mainly in Germany, Austria and Sweden.",
+      "foundedYear": 2001,
+      "listedSince": null,
+      "aliases": [
+        "Vonovia",
+        "Deutsche Annington"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "NESN",
+      "mic": "XSWX",
+      "name": "Nestlé S.A.",
+      "sector": "Consumer Staples",
+      "industry": "Packaged Foods",
+      "country": "CH",
+      "currency": "CHF",
+      "sizeTier": "mega",
+      "description": "Food and beverage company with brands such as Nescafé, Nespresso, KitKat, Purina and Maggi.",
+      "foundedYear": 1866,
+      "listedSince": null,
+      "aliases": [
+        "Nestle",
+        "Nestlé",
+        "Nespresso"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ROG",
+      "mic": "XSWX",
+      "name": "Roche Holding AG",
+      "sector": "Healthcare",
+      "industry": "Pharmaceuticals & Diagnostics",
+      "country": "CH",
+      "currency": "CHF",
+      "sizeTier": "mega",
+      "description": "Develops pharmaceuticals, mainly in oncology and immunology, and is a leading in-vitro diagnostics supplier.",
+      "foundedYear": 1896,
+      "listedSince": null,
+      "aliases": [
+        "Roche",
+        "Genentech",
+        "RO"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "NOVN",
+      "mic": "XSWX",
+      "name": "Novartis AG",
+      "sector": "Healthcare",
+      "industry": "Pharmaceuticals",
+      "country": "CH",
+      "currency": "CHF",
+      "sizeTier": "mega",
+      "description": "Develops innovative prescription medicines in cardiovascular, immunology, neuroscience and oncology.",
+      "foundedYear": 1996,
+      "listedSince": null,
+      "aliases": [
+        "Novartis",
+        "NVS"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "UBSG",
+      "mic": "XSWX",
+      "name": "UBS Group AG",
+      "sector": "Financials",
+      "industry": "Wealth Management & Banking",
+      "country": "CH",
+      "currency": "CHF",
+      "sizeTier": "large",
+      "description": "Global wealth manager and Swiss universal bank that absorbed Credit Suisse in 2023.",
+      "foundedYear": 1862,
+      "listedSince": null,
+      "aliases": [
+        "UBS",
+        "Credit Suisse"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ABBN",
+      "mic": "XSWX",
+      "name": "ABB Ltd",
+      "sector": "Industrials",
+      "industry": "Electrification & Automation",
+      "country": "CH",
+      "currency": "CHF",
+      "sizeTier": "large",
+      "description": "Supplies electrification products, motion drives and industrial automation systems.",
+      "foundedYear": 1988,
+      "listedSince": null,
+      "aliases": [
+        "ABB"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ADYEN",
+      "mic": "XAMS",
+      "name": "Adyen N.V.",
+      "sector": "Financials",
+      "industry": "Payments",
+      "country": "NL",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "Runs a single global payments platform used by merchants for online, mobile and in-store transactions.",
+      "foundedYear": 2006,
+      "listedSince": "2018-06-13",
+      "aliases": [
+        "Adyen"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "INGA",
+      "mic": "XAMS",
+      "name": "ING Groep N.V.",
+      "sector": "Financials",
+      "industry": "Banks",
+      "country": "NL",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "Dutch banking group offering retail and wholesale banking services across Europe and beyond.",
+      "foundedYear": 1991,
+      "listedSince": null,
+      "aliases": [
+        "ING"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "PRX",
+      "mic": "XAMS",
+      "name": "Prosus N.V.",
+      "sector": "Consumer Discretionary",
+      "industry": "Internet Holding Company",
+      "country": "NL",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "Holds and operates internet businesses, including a large stake in Tencent and online classifieds, food delivery and payments.",
+      "foundedYear": 2019,
+      "listedSince": "2019-09-11",
+      "aliases": [
+        "Prosus",
+        "Naspers"
+      ],
+      "confidence": "check"
+    },
+    {
+      "ticker": "HEIA",
+      "mic": "XAMS",
+      "name": "Heineken N.V.",
+      "sector": "Consumer Staples",
+      "industry": "Brewers",
+      "country": "NL",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "Brews and sells beer and cider worldwide under brands including Heineken, Amstel and Tiger.",
+      "foundedYear": 1864,
+      "listedSince": null,
+      "aliases": [
+        "Heineken"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "UMG",
+      "mic": "XAMS",
+      "name": "Universal Music Group N.V.",
+      "sector": "Communication & Media",
+      "industry": "Music Entertainment",
+      "country": "NL",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "Records, publishes and distributes music through labels such as Republic, Interscope, Island and Def Jam.",
+      "foundedYear": null,
+      "listedSince": "2021-09-21",
+      "aliases": [
+        "Universal Music",
+        "UMG"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ITX",
+      "mic": "XMAD",
+      "name": "Industria de Diseño Textil, S.A.",
+      "sector": "Consumer Discretionary",
+      "industry": "Apparel Retail",
+      "country": "ES",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "Fashion retailer operating Zara, Pull&Bear, Massimo Dutti, Bershka and other chains worldwide.",
+      "foundedYear": 1985,
+      "listedSince": null,
+      "aliases": [
+        "Inditex",
+        "Zara"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "SAN",
+      "mic": "XMAD",
+      "name": "Banco Santander, S.A.",
+      "sector": "Financials",
+      "industry": "Banks",
+      "country": "ES",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "Retail and commercial banking group with major operations in Europe, the US and Latin America.",
+      "foundedYear": 1857,
+      "listedSince": null,
+      "aliases": [
+        "Santander",
+        "SAN"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "BBVA",
+      "mic": "XMAD",
+      "name": "Banco Bilbao Vizcaya Argentaria, S.A.",
+      "sector": "Financials",
+      "industry": "Banks",
+      "country": "ES",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "Spanish banking group with large retail banking operations in Spain, Mexico, Turkey and South America.",
+      "foundedYear": 1857,
+      "listedSince": null,
+      "aliases": [
+        "BBVA"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "RACE",
+      "mic": "XMIL",
+      "name": "Ferrari N.V.",
+      "sector": "Consumer Discretionary",
+      "industry": "Luxury Automobiles",
+      "country": "IT",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "Maker of luxury sports cars at Maranello, Italy, also listed on the New York Stock Exchange.",
+      "foundedYear": 1947,
+      "listedSince": null,
+      "aliases": [
+        "Ferrari",
+        "RACE (NYSE)"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ISP",
+      "mic": "XMIL",
+      "name": "Intesa Sanpaolo S.p.A.",
+      "sector": "Financials",
+      "industry": "Banks",
+      "country": "IT",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "Italy's largest banking group by assets, with retail, corporate, wealth management and insurance businesses.",
+      "foundedYear": 2007,
+      "listedSince": null,
+      "aliases": [
+        "Intesa Sanpaolo",
+        "Intesa"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "UCG",
+      "mic": "XMIL",
+      "name": "UniCredit S.p.A.",
+      "sector": "Financials",
+      "industry": "Banks",
+      "country": "IT",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "Pan-European commercial bank with operations in Italy, Germany, Austria and Central and Eastern Europe.",
+      "foundedYear": 1998,
+      "listedSince": null,
+      "aliases": [
+        "UniCredit"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "NOVO B",
+      "mic": "XCSE",
+      "name": "Novo Nordisk A/S",
+      "sector": "Healthcare",
+      "industry": "Pharmaceuticals",
+      "country": "DK",
+      "currency": "DKK",
+      "sizeTier": "large",
+      "description": "Danish maker of diabetes and obesity medicines, including Ozempic, Wegovy and insulins.",
+      "foundedYear": 1923,
+      "listedSince": null,
+      "aliases": [
+        "NVO",
+        "Novo Nordisk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "DSV",
+      "mic": "XCSE",
+      "name": "DSV A/S",
+      "sector": "Industrials",
+      "industry": "Freight Forwarding & Logistics",
+      "country": "DK",
+      "currency": "DKK",
+      "sizeTier": "large",
+      "description": "Provides air, sea and road freight forwarding and contract logistics; acquired DB Schenker in 2025.",
+      "foundedYear": 1976,
+      "listedSince": null,
+      "aliases": [
+        "DSV",
+        "DB Schenker"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ATCO A",
+      "mic": "XSTO",
+      "name": "Atlas Copco AB",
+      "sector": "Industrials",
+      "industry": "Compressors & Industrial Equipment",
+      "country": "SE",
+      "currency": "SEK",
+      "sizeTier": "large",
+      "description": "Makes compressors, vacuum pumps, industrial power tools and assembly systems.",
+      "foundedYear": 1873,
+      "listedSince": null,
+      "aliases": [
+        "Atlas Copco",
+        "ATCO-A"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "VOLV B",
+      "mic": "XSTO",
+      "name": "AB Volvo",
+      "sector": "Industrials",
+      "industry": "Trucks & Construction Equipment",
+      "country": "SE",
+      "currency": "SEK",
+      "sizeTier": "large",
+      "description": "Manufactures trucks, buses, construction equipment and marine and industrial engines.",
+      "foundedYear": 1927,
+      "listedSince": null,
+      "aliases": [
+        "Volvo Group",
+        "VOLV-B"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ERIC B",
+      "mic": "XSTO",
+      "name": "Telefonaktiebolaget LM Ericsson",
+      "sector": "Technology",
+      "industry": "Telecommunications Equipment",
+      "country": "SE",
+      "currency": "SEK",
+      "sizeTier": "large",
+      "description": "Supplies mobile network infrastructure, software and services to telecom operators.",
+      "foundedYear": 1876,
+      "listedSince": null,
+      "aliases": [
+        "Ericsson",
+        "ERIC",
+        "ERIC-B"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "NOKIA",
+      "mic": "XHEL",
+      "name": "Nokia Oyj",
+      "sector": "Technology",
+      "industry": "Telecommunications Equipment",
+      "country": "FI",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "Supplies mobile, fixed and optical network equipment, software and patent licensing.",
+      "foundedYear": 1865,
+      "listedSince": null,
+      "aliases": [
+        "Nokia",
+        "NOK"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ABI",
+      "mic": "XBRU",
+      "name": "Anheuser-Busch InBev SA/NV",
+      "sector": "Consumer Staples",
+      "industry": "Brewers",
+      "country": "BE",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "World's largest brewer, with brands including Budweiser, Stella Artois, Corona and Michelob Ultra.",
+      "foundedYear": 2008,
+      "listedSince": null,
+      "aliases": [
+        "AB InBev",
+        "BUD",
+        "Budweiser"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "RYA",
+      "mic": "XDUB",
+      "name": "Ryanair Holdings plc",
+      "sector": "Industrials",
+      "industry": "Airlines",
+      "country": "IE",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "Operates low-fare airlines across Europe, including Ryanair, Buzz, Lauda Europe and Malta Air.",
+      "foundedYear": 1984,
+      "listedSince": null,
+      "aliases": [
+        "Ryanair",
+        "RYAAY"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "EDP",
+      "mic": "XLIS",
+      "name": "EDP, S.A.",
+      "sector": "Utilities",
+      "industry": "Electric Utilities",
+      "country": "PT",
+      "currency": "EUR",
+      "sizeTier": "large",
+      "description": "Portuguese utility generating and distributing electricity, and majority owner of renewables developer EDP Renováveis.",
+      "foundedYear": 1976,
+      "listedSince": null,
+      "aliases": [
+        "EDP",
+        "Energias de Portugal"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

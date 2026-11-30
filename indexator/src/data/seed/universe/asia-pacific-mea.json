@@ -1,0 +1,779 @@
+{
+  "region": "asia-pacific-mea",
+  "asOf": "2026-11-30",
+  "securities": [
+    {
+      "ticker": "7203",
+      "mic": "XTKS",
+      "name": "Toyota Motor Corporation",
+      "sector": "Consumer Discretionary",
+      "industry": "Automobiles",
+      "country": "JP",
+      "currency": "JPY",
+      "sizeTier": "mega",
+      "description": "World's largest automaker by unit sales, building Toyota and Lexus vehicles including hybrids.",
+      "foundedYear": 1937,
+      "listedSince": null,
+      "aliases": [
+        "Toyota",
+        "TM",
+        "Lexus"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "6758",
+      "mic": "XTKS",
+      "name": "Sony Group Corporation",
+      "sector": "Communication & Media",
+      "industry": "Entertainment & Electronics",
+      "country": "JP",
+      "currency": "JPY",
+      "sizeTier": "large",
+      "description": "Operates PlayStation games, music, pictures, image sensors and consumer electronics businesses.",
+      "foundedYear": 1946,
+      "listedSince": null,
+      "aliases": [
+        "Sony",
+        "SONY",
+        "PlayStation"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "8306",
+      "mic": "XTKS",
+      "name": "Mitsubishi UFJ Financial Group, Inc.",
+      "sector": "Financials",
+      "industry": "Banks",
+      "country": "JP",
+      "currency": "JPY",
+      "sizeTier": "large",
+      "description": "Japan's largest banking group, with commercial banking, trust banking, securities and a stake in Morgan Stanley.",
+      "foundedYear": 2005,
+      "listedSince": null,
+      "aliases": [
+        "MUFG"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "9984",
+      "mic": "XTKS",
+      "name": "SoftBank Group Corp.",
+      "sector": "Communication & Media",
+      "industry": "Technology Investment Holding",
+      "country": "JP",
+      "currency": "JPY",
+      "sizeTier": "large",
+      "description": "Holding company with stakes in Arm, SoftBank Corp. and technology companies via its Vision Funds.",
+      "foundedYear": 1981,
+      "listedSince": null,
+      "aliases": [
+        "SoftBank",
+        "SFTBY"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "6098",
+      "mic": "XTKS",
+      "name": "Recruit Holdings Co., Ltd.",
+      "sector": "Industrials",
+      "industry": "HR Technology & Staffing",
+      "country": "JP",
+      "currency": "JPY",
+      "sizeTier": "large",
+      "description": "Operates job platforms Indeed and Glassdoor, plus staffing and marketing media businesses.",
+      "foundedYear": 1960,
+      "listedSince": null,
+      "aliases": [
+        "Recruit",
+        "Indeed"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "9983",
+      "mic": "XTKS",
+      "name": "Fast Retailing Co., Ltd.",
+      "sector": "Consumer Discretionary",
+      "industry": "Apparel Retail",
+      "country": "JP",
+      "currency": "JPY",
+      "sizeTier": "large",
+      "description": "Operates the Uniqlo and GU apparel retail chains worldwide.",
+      "foundedYear": 1963,
+      "listedSince": null,
+      "aliases": [
+        "Uniqlo",
+        "Fast Retailing"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "4502",
+      "mic": "XTKS",
+      "name": "Takeda Pharmaceutical Company Limited",
+      "sector": "Healthcare",
+      "industry": "Pharmaceuticals",
+      "country": "JP",
+      "currency": "JPY",
+      "sizeTier": "large",
+      "description": "Japan-based pharmaceutical company focused on gastroenterology, rare diseases, plasma-derived therapies and neuroscience.",
+      "foundedYear": 1781,
+      "listedSince": null,
+      "aliases": [
+        "Takeda",
+        "TAK"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "7974",
+      "mic": "XTKS",
+      "name": "Nintendo Co., Ltd.",
+      "sector": "Communication & Media",
+      "industry": "Video Games",
+      "country": "JP",
+      "currency": "JPY",
+      "sizeTier": "large",
+      "description": "Makes video game consoles and games, including the Switch and the Mario, Zelda and Pokémon franchises.",
+      "foundedYear": 1889,
+      "listedSince": null,
+      "aliases": [
+        "Nintendo",
+        "NTDOY"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "6501",
+      "mic": "XTKS",
+      "name": "Hitachi, Ltd.",
+      "sector": "Industrials",
+      "industry": "Industrial Conglomerate",
+      "country": "JP",
+      "currency": "JPY",
+      "sizeTier": "large",
+      "description": "Provides digital systems, power grid and energy equipment, railway systems and industrial products.",
+      "foundedYear": 1910,
+      "listedSince": null,
+      "aliases": [
+        "Hitachi"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "8801",
+      "mic": "XTKS",
+      "name": "Mitsui Fudosan Co., Ltd.",
+      "sector": "Real Estate",
+      "industry": "Real Estate Development",
+      "country": "JP",
+      "currency": "JPY",
+      "sizeTier": "large",
+      "description": "Develops and leases offices, retail, housing and hotels in Japan and abroad.",
+      "foundedYear": 1941,
+      "listedSince": null,
+      "aliases": [
+        "Mitsui Fudosan"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "700",
+      "mic": "XHKG",
+      "name": "Tencent Holdings Limited",
+      "sector": "Communication & Media",
+      "industry": "Interactive Media & Games",
+      "country": "CN",
+      "currency": "HKD",
+      "sizeTier": "mega",
+      "description": "Operates WeChat, online games, digital content, fintech and cloud services in China and globally.",
+      "foundedYear": 1998,
+      "listedSince": null,
+      "aliases": [
+        "Tencent",
+        "WeChat",
+        "TCEHY",
+        "0700"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "1299",
+      "mic": "XHKG",
+      "name": "AIA Group Limited",
+      "sector": "Financials",
+      "industry": "Life Insurance",
+      "country": "HK",
+      "currency": "HKD",
+      "sizeTier": "large",
+      "description": "Pan-Asian life and health insurer operating in 18 markets across the Asia-Pacific region.",
+      "foundedYear": 1919,
+      "listedSince": null,
+      "aliases": [
+        "AIA",
+        "1299.HK"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "3690",
+      "mic": "XHKG",
+      "name": "Meituan",
+      "sector": "Consumer Discretionary",
+      "industry": "Local Services & Food Delivery",
+      "country": "CN",
+      "currency": "HKD",
+      "sizeTier": "large",
+      "description": "Runs China's largest food delivery and local services platform, plus the Keeta delivery app abroad.",
+      "foundedYear": 2010,
+      "listedSince": "2018-09-20",
+      "aliases": [
+        "Meituan",
+        "Meituan Dianping"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "1810",
+      "mic": "XHKG",
+      "name": "Xiaomi Corporation",
+      "sector": "Technology",
+      "industry": "Smartphones & Consumer Electronics",
+      "country": "CN",
+      "currency": "HKD",
+      "sizeTier": "large",
+      "description": "Makes smartphones, smart home devices and electric vehicles, and runs internet services on its devices.",
+      "foundedYear": 2010,
+      "listedSince": "2018-07-09",
+      "aliases": [
+        "Xiaomi"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "1211",
+      "mic": "XHKG",
+      "name": "BYD Company Limited",
+      "sector": "Consumer Discretionary",
+      "industry": "Electric Vehicles & Batteries",
+      "country": "CN",
+      "currency": "HKD",
+      "sizeTier": "large",
+      "description": "Builds battery-electric and plug-in hybrid cars, buses and batteries.",
+      "foundedYear": 1995,
+      "listedSince": null,
+      "aliases": [
+        "BYD",
+        "002594"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "939",
+      "mic": "XHKG",
+      "name": "China Construction Bank Corporation",
+      "sector": "Financials",
+      "industry": "Banks",
+      "country": "CN",
+      "currency": "HKD",
+      "sizeTier": "large",
+      "description": "One of China's largest state-owned commercial banks, with strengths in mortgage and infrastructure lending.",
+      "foundedYear": 1954,
+      "listedSince": null,
+      "aliases": [
+        "CCB",
+        "China Construction Bank"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "2318",
+      "mic": "XHKG",
+      "name": "Ping An Insurance (Group) Company of China, Ltd.",
+      "sector": "Financials",
+      "industry": "Insurance",
+      "country": "CN",
+      "currency": "HKD",
+      "sizeTier": "large",
+      "description": "Chinese financial group providing life, property and health insurance, banking and asset management.",
+      "foundedYear": 1988,
+      "listedSince": null,
+      "aliases": [
+        "Ping An",
+        "601318"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "16",
+      "mic": "XHKG",
+      "name": "Sun Hung Kai Properties Limited",
+      "sector": "Real Estate",
+      "industry": "Real Estate Development",
+      "country": "HK",
+      "currency": "HKD",
+      "sizeTier": "large",
+      "description": "Develops and leases residential, office and retail property in Hong Kong and mainland China.",
+      "foundedYear": 1972,
+      "listedSince": null,
+      "aliases": [
+        "SHKP",
+        "Sun Hung Kai"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "005380",
+      "mic": "XKRX",
+      "name": "Hyundai Motor Company",
+      "sector": "Consumer Discretionary",
+      "industry": "Automobiles",
+      "country": "KR",
+      "currency": "KRW",
+      "sizeTier": "large",
+      "description": "Korean automaker producing Hyundai and Genesis vehicles and an affiliate of Kia.",
+      "foundedYear": 1967,
+      "listedSince": null,
+      "aliases": [
+        "Hyundai",
+        "Genesis"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "373220",
+      "mic": "XKRX",
+      "name": "LG Energy Solution, Ltd.",
+      "sector": "Industrials",
+      "industry": "Batteries",
+      "country": "KR",
+      "currency": "KRW",
+      "sizeTier": "large",
+      "description": "Makes lithium-ion batteries for electric vehicles, energy storage and consumer devices.",
+      "foundedYear": 2020,
+      "listedSince": "2022-01-27",
+      "aliases": [
+        "LGES",
+        "LG Energy"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "207940",
+      "mic": "XKRX",
+      "name": "Samsung Biologics Co., Ltd.",
+      "sector": "Healthcare",
+      "industry": "Biologics Contract Manufacturing",
+      "country": "KR",
+      "currency": "KRW",
+      "sizeTier": "large",
+      "description": "Contract development and manufacturing organization producing biologic drugs for pharmaceutical companies.",
+      "foundedYear": 2011,
+      "listedSince": null,
+      "aliases": [
+        "Samsung Biologics"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "105560",
+      "mic": "XKRX",
+      "name": "KB Financial Group Inc.",
+      "sector": "Financials",
+      "industry": "Banks",
+      "country": "KR",
+      "currency": "KRW",
+      "sizeTier": "large",
+      "description": "Korean financial holding company owning KB Kookmin Bank, card, securities and insurance units.",
+      "foundedYear": 2008,
+      "listedSince": null,
+      "aliases": [
+        "KB Financial",
+        "Kookmin Bank",
+        "KB"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "2317",
+      "mic": "XTAI",
+      "name": "Hon Hai Precision Industry Co., Ltd.",
+      "sector": "Technology",
+      "industry": "Electronics Manufacturing Services",
+      "country": "TW",
+      "currency": "TWD",
+      "sizeTier": "large",
+      "description": "World's largest contract electronics maker, assembling smartphones, servers and AI server racks.",
+      "foundedYear": 1974,
+      "listedSince": null,
+      "aliases": [
+        "Foxconn",
+        "Hon Hai"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "2454",
+      "mic": "XTAI",
+      "name": "MediaTek Inc.",
+      "sector": "Technology",
+      "industry": "Semiconductors",
+      "country": "TW",
+      "currency": "TWD",
+      "sizeTier": "large",
+      "description": "Fabless chip designer of smartphone, smart TV, connectivity and data-center ASIC chips.",
+      "foundedYear": 1997,
+      "listedSince": null,
+      "aliases": [
+        "MediaTek"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "2308",
+      "mic": "XTAI",
+      "name": "Delta Electronics, Inc.",
+      "sector": "Technology",
+      "industry": "Power Electronics & Components",
+      "country": "TW",
+      "currency": "TWD",
+      "sizeTier": "large",
+      "description": "Makes power supplies, cooling and power management for data centers, EV charging and industrial automation.",
+      "foundedYear": 1971,
+      "listedSince": null,
+      "aliases": [
+        "Delta Electronics"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "RELIANCE",
+      "mic": "XNSE",
+      "name": "Reliance Industries Limited",
+      "sector": "Energy",
+      "industry": "Oil Refining & Diversified",
+      "country": "IN",
+      "currency": "INR",
+      "sizeTier": "mega",
+      "description": "Indian conglomerate operating oil refining and petrochemicals, Jio telecom and Reliance Retail.",
+      "foundedYear": 1973,
+      "listedSince": null,
+      "aliases": [
+        "Reliance",
+        "Jio",
+        "RIL"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "TCS",
+      "mic": "XNSE",
+      "name": "Tata Consultancy Services Limited",
+      "sector": "Technology",
+      "industry": "IT Services & Consulting",
+      "country": "IN",
+      "currency": "INR",
+      "sizeTier": "large",
+      "description": "India's largest IT services and consulting company, part of the Tata group.",
+      "foundedYear": 1968,
+      "listedSince": null,
+      "aliases": [
+        "TCS",
+        "Tata Consultancy"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "HDFCBANK",
+      "mic": "XNSE",
+      "name": "HDFC Bank Limited",
+      "sector": "Financials",
+      "industry": "Banks",
+      "country": "IN",
+      "currency": "INR",
+      "sizeTier": "large",
+      "description": "India's largest private-sector bank, providing retail, wholesale and treasury banking services.",
+      "foundedYear": 1994,
+      "listedSince": null,
+      "aliases": [
+        "HDFC Bank",
+        "HDB"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "INFY",
+      "mic": "XNSE",
+      "name": "Infosys Limited",
+      "sector": "Technology",
+      "industry": "IT Services & Consulting",
+      "country": "IN",
+      "currency": "INR",
+      "sizeTier": "large",
+      "description": "Provides IT consulting, digital services and outsourcing to companies worldwide.",
+      "foundedYear": 1981,
+      "listedSince": null,
+      "aliases": [
+        "Infosys",
+        "INFY"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "BHARTIARTL",
+      "mic": "XNSE",
+      "name": "Bharti Airtel Limited",
+      "sector": "Communication & Media",
+      "industry": "Telecommunications",
+      "country": "IN",
+      "currency": "INR",
+      "sizeTier": "large",
+      "description": "Provides mobile, broadband and enterprise telecom services in India and, through Airtel Africa, in Africa.",
+      "foundedYear": 1995,
+      "listedSince": null,
+      "aliases": [
+        "Airtel",
+        "Bharti Airtel"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CBA",
+      "mic": "XASX",
+      "name": "Commonwealth Bank of Australia",
+      "sector": "Financials",
+      "industry": "Banks",
+      "country": "AU",
+      "currency": "AUD",
+      "sizeTier": "large",
+      "description": "Australia's largest bank, offering retail, business and institutional banking.",
+      "foundedYear": 1911,
+      "listedSince": null,
+      "aliases": [
+        "CommBank",
+        "Commonwealth Bank"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CSL",
+      "mic": "XASX",
+      "name": "CSL Limited",
+      "sector": "Healthcare",
+      "industry": "Biotechnology & Plasma Therapies",
+      "country": "AU",
+      "currency": "AUD",
+      "sizeTier": "large",
+      "description": "Develops plasma-derived therapies, influenza vaccines through CSL Seqirus and kidney medicines through CSL Vifor.",
+      "foundedYear": 1916,
+      "listedSince": null,
+      "aliases": [
+        "CSL",
+        "CSL Behring"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "WES",
+      "mic": "XASX",
+      "name": "Wesfarmers Limited",
+      "sector": "Consumer Discretionary",
+      "industry": "Diversified Retail",
+      "country": "AU",
+      "currency": "AUD",
+      "sizeTier": "large",
+      "description": "Australian conglomerate owning Bunnings, Kmart and Officeworks and chemicals and fertilizer businesses.",
+      "foundedYear": 1914,
+      "listedSince": null,
+      "aliases": [
+        "Wesfarmers",
+        "Bunnings"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "FMG",
+      "mic": "XASX",
+      "name": "Fortescue Ltd",
+      "sector": "Materials",
+      "industry": "Iron Ore Mining",
+      "country": "AU",
+      "currency": "AUD",
+      "sizeTier": "large",
+      "description": "Mines and exports iron ore from the Pilbara region of Western Australia.",
+      "foundedYear": 2003,
+      "listedSince": null,
+      "aliases": [
+        "Fortescue",
+        "Fortescue Metals"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "D05",
+      "mic": "XSES",
+      "name": "DBS Group Holdings Ltd",
+      "sector": "Financials",
+      "industry": "Banks",
+      "country": "SG",
+      "currency": "SGD",
+      "sizeTier": "large",
+      "description": "Singapore's largest bank, operating across Southeast Asia, Greater China and India.",
+      "foundedYear": 1968,
+      "listedSince": null,
+      "aliases": [
+        "DBS",
+        "DBS Bank"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "Z74",
+      "mic": "XSES",
+      "name": "Singapore Telecommunications Limited",
+      "sector": "Communication & Media",
+      "industry": "Telecommunications",
+      "country": "SG",
+      "currency": "SGD",
+      "sizeTier": "large",
+      "description": "Telecom group with mobile and broadband services in Singapore and Australia (Optus) and regional stakes.",
+      "foundedYear": null,
+      "listedSince": null,
+      "aliases": [
+        "Singtel",
+        "Optus"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "C6L",
+      "mic": "XSES",
+      "name": "Singapore Airlines Limited",
+      "sector": "Industrials",
+      "industry": "Airlines",
+      "country": "SG",
+      "currency": "SGD",
+      "sizeTier": "large",
+      "description": "Singapore's flag carrier, also owning low-cost airline Scoot.",
+      "foundedYear": 1947,
+      "listedSince": null,
+      "aliases": [
+        "Singapore Airlines",
+        "SIA",
+        "Scoot"
+      ],
+      "confidence": "check"
+    },
+    {
+      "ticker": "NPN",
+      "mic": "XJSE",
+      "name": "Naspers Limited",
+      "sector": "Consumer Discretionary",
+      "industry": "Internet Holding Company",
+      "country": "ZA",
+      "currency": "ZAR",
+      "sizeTier": "large",
+      "description": "South African internet group that controls Prosus and through it holds a large Tencent stake.",
+      "foundedYear": 1915,
+      "listedSince": null,
+      "aliases": [
+        "Naspers",
+        "Takealot"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "FSR",
+      "mic": "XJSE",
+      "name": "FirstRand Limited",
+      "sector": "Financials",
+      "industry": "Banks",
+      "country": "ZA",
+      "currency": "ZAR",
+      "sizeTier": "large",
+      "description": "South African banking group operating First National Bank, Rand Merchant Bank and WesBank.",
+      "foundedYear": 1998,
+      "listedSince": null,
+      "aliases": [
+        "FirstRand",
+        "FNB",
+        "RMB"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MTN",
+      "mic": "XJSE",
+      "name": "MTN Group Limited",
+      "sector": "Communication & Media",
+      "industry": "Telecommunications",
+      "country": "ZA",
+      "currency": "ZAR",
+      "sizeTier": "mid",
+      "description": "Mobile operator and fintech provider in markets across Africa and the Middle East.",
+      "foundedYear": 1994,
+      "listedSince": null,
+      "aliases": [
+        "MTN",
+        "MoMo"
+      ],
+      "confidence": "check"
+    },
+    {
+      "ticker": "1120",
+      "mic": "XSAU",
+      "name": "Al Rajhi Banking and Investment Corporation",
+      "sector": "Financials",
+      "industry": "Islamic Banking",
+      "country": "SA",
+      "currency": "SAR",
+      "sizeTier": "large",
+      "description": "Saudi bank and one of the world's largest Islamic banks by assets.",
+      "foundedYear": 1957,
+      "listedSince": null,
+      "aliases": [
+        "Al Rajhi Bank"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "2010",
+      "mic": "XSAU",
+      "name": "Saudi Basic Industries Corporation",
+      "sector": "Materials",
+      "industry": "Petrochemicals",
+      "country": "SA",
+      "currency": "SAR",
+      "sizeTier": "large",
+      "description": "Produces petrochemicals, polymers, fertilizers and metals; majority owned by Saudi Aramco.",
+      "foundedYear": 1976,
+      "listedSince": null,
+      "aliases": [
+        "SABIC"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "7010",
+      "mic": "XSAU",
+      "name": "Saudi Telecom Company",
+      "sector": "Communication & Media",
+      "industry": "Telecommunications",
+      "country": "SA",
+      "currency": "SAR",
+      "sizeTier": "large",
+      "description": "Saudi Arabia's largest telecom operator, providing mobile, fixed and digital services as stc.",
+      "foundedYear": 1998,
+      "listedSince": null,
+      "aliases": [
+        "stc",
+        "STC"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

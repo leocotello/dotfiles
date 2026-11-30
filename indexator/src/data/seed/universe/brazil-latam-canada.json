@@ -1,0 +1,762 @@
+{
+  "region": "brazil-latam-canada",
+  "asOf": "2026-11-30",
+  "securities": [
+    {
+      "ticker": "ITUB4",
+      "mic": "BVMF",
+      "name": "Itaú Unibanco Holding S.A.",
+      "sector": "Financials",
+      "industry": "Banks",
+      "country": "BR",
+      "currency": "BRL",
+      "sizeTier": "large",
+      "description": "Brazil's largest private-sector bank, offering retail, corporate and investment banking and asset management.",
+      "foundedYear": null,
+      "listedSince": null,
+      "aliases": [
+        "Itaú",
+        "Itau",
+        "ITUB"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "BBDC4",
+      "mic": "BVMF",
+      "name": "Banco Bradesco S.A.",
+      "sector": "Financials",
+      "industry": "Banks",
+      "country": "BR",
+      "currency": "BRL",
+      "sizeTier": "large",
+      "description": "Brazilian bank and insurer providing retail and corporate banking and, through Bradesco Seguros, insurance.",
+      "foundedYear": 1943,
+      "listedSince": null,
+      "aliases": [
+        "Bradesco",
+        "BBD"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "BBAS3",
+      "mic": "BVMF",
+      "name": "Banco do Brasil S.A.",
+      "sector": "Financials",
+      "industry": "Banks",
+      "country": "BR",
+      "currency": "BRL",
+      "sizeTier": "large",
+      "description": "State-controlled Brazilian bank and a major lender to agribusiness, consumers and the public sector.",
+      "foundedYear": 1808,
+      "listedSince": null,
+      "aliases": [
+        "Banco do Brasil"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "B3SA3",
+      "mic": "BVMF",
+      "name": "B3 S.A. - Brasil, Bolsa, Balcão",
+      "sector": "Financials",
+      "industry": "Exchanges",
+      "country": "BR",
+      "currency": "BRL",
+      "sizeTier": "large",
+      "description": "Operates Brazil's stock, derivatives and OTC markets, including clearing, depository and data services.",
+      "foundedYear": null,
+      "listedSince": null,
+      "aliases": [
+        "B3",
+        "BM&FBovespa"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ABEV3",
+      "mic": "BVMF",
+      "name": "Ambev S.A.",
+      "sector": "Consumer Staples",
+      "industry": "Brewers",
+      "country": "BR",
+      "currency": "BRL",
+      "sizeTier": "large",
+      "description": "Latin American brewer and soft-drink maker controlled by AB InBev, with brands such as Brahma, Skol and Antarctica.",
+      "foundedYear": 1999,
+      "listedSince": null,
+      "aliases": [
+        "Ambev",
+        "ABEV"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "WEGE3",
+      "mic": "BVMF",
+      "name": "WEG S.A.",
+      "sector": "Industrials",
+      "industry": "Electrical Equipment",
+      "country": "BR",
+      "currency": "BRL",
+      "sizeTier": "large",
+      "description": "Manufacturer of electric motors, generators, transformers, drives and automation equipment.",
+      "foundedYear": 1961,
+      "listedSince": null,
+      "aliases": [
+        "WEG",
+        "WEGZY"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "RENT3",
+      "mic": "BVMF",
+      "name": "Localiza Rent a Car S.A.",
+      "sector": "Industrials",
+      "industry": "Car Rental & Fleet Management",
+      "country": "BR",
+      "currency": "BRL",
+      "sizeTier": "mid",
+      "description": "Brazil's largest car rental and fleet outsourcing company, also selling used vehicles.",
+      "foundedYear": 1973,
+      "listedSince": null,
+      "aliases": [
+        "Localiza"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "RDOR3",
+      "mic": "BVMF",
+      "name": "Rede D'Or São Luiz S.A.",
+      "sector": "Healthcare",
+      "industry": "Hospitals",
+      "country": "BR",
+      "currency": "BRL",
+      "sizeTier": "large",
+      "description": "Operates Brazil's largest private hospital network and owns health insurer SulAmérica.",
+      "foundedYear": 1977,
+      "listedSince": "2020-12-10",
+      "aliases": [
+        "Rede D'Or",
+        "Rede Dor"
+      ],
+      "confidence": "check"
+    },
+    {
+      "ticker": "SBSP3",
+      "mic": "BVMF",
+      "name": "Companhia de Saneamento Básico do Estado de São Paulo - SABESP",
+      "sector": "Utilities",
+      "industry": "Water Utilities",
+      "country": "BR",
+      "currency": "BRL",
+      "sizeTier": "large",
+      "description": "Provides water supply and sewage services to municipalities in the state of São Paulo; privatized in 2024.",
+      "foundedYear": 1973,
+      "listedSince": null,
+      "aliases": [
+        "Sabesp",
+        "SBS"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "RADL3",
+      "mic": "BVMF",
+      "name": "Raia Drogasil S.A.",
+      "sector": "Consumer Staples",
+      "industry": "Drug Retail",
+      "country": "BR",
+      "currency": "BRL",
+      "sizeTier": "mid",
+      "description": "Operator of the Droga Raia and Drogasil pharmacy chains across Brazil.",
+      "foundedYear": null,
+      "listedSince": null,
+      "aliases": [
+        "RD Saúde",
+        "Droga Raia",
+        "Drogasil"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "LREN3",
+      "mic": "BVMF",
+      "name": "Lojas Renner S.A.",
+      "sector": "Consumer Discretionary",
+      "industry": "Apparel Retail",
+      "country": "BR",
+      "currency": "BRL",
+      "sizeTier": "mid",
+      "description": "Brazilian fashion retailer operating Renner, Camicado and Youcom stores and the Realize finance arm.",
+      "foundedYear": 1965,
+      "listedSince": null,
+      "aliases": [
+        "Renner"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MGLU3",
+      "mic": "BVMF",
+      "name": "Magazine Luiza S.A.",
+      "sector": "Consumer Discretionary",
+      "industry": "Retail & E-commerce",
+      "country": "BR",
+      "currency": "BRL",
+      "sizeTier": "small",
+      "description": "Brazilian retailer of electronics, appliances and furniture through stores and an online marketplace.",
+      "foundedYear": 1957,
+      "listedSince": null,
+      "aliases": [
+        "Magalu",
+        "Magazine Luiza"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "TOTS3",
+      "mic": "BVMF",
+      "name": "TOTVS S.A.",
+      "sector": "Technology",
+      "industry": "Enterprise Software",
+      "country": "BR",
+      "currency": "BRL",
+      "sizeTier": "mid",
+      "description": "Brazilian developer of ERP, business-performance and financial-technology software for companies.",
+      "foundedYear": 1983,
+      "listedSince": null,
+      "aliases": [
+        "TOTVS"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "PRIO3",
+      "mic": "BVMF",
+      "name": "PRIO S.A.",
+      "sector": "Energy",
+      "industry": "Oil & Gas Exploration & Production",
+      "country": "BR",
+      "currency": "BRL",
+      "sizeTier": "mid",
+      "description": "Independent oil producer operating mature offshore fields in Brazil's Campos Basin.",
+      "foundedYear": null,
+      "listedSince": null,
+      "aliases": [
+        "PRIO",
+        "PetroRio"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "UGPA3",
+      "mic": "BVMF",
+      "name": "Ultrapar Participações S.A.",
+      "sector": "Energy",
+      "industry": "Fuel Distribution",
+      "country": "BR",
+      "currency": "BRL",
+      "sizeTier": "mid",
+      "description": "Holding company for LPG distributor Ultragaz, fuel distributor Ipiranga and liquid-bulk terminal operator Ultracargo.",
+      "foundedYear": 1937,
+      "listedSince": null,
+      "aliases": [
+        "Ultrapar",
+        "Ipiranga",
+        "Ultragaz",
+        "UGP"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "VBBR3",
+      "mic": "BVMF",
+      "name": "Vibra Energia S.A.",
+      "sector": "Energy",
+      "industry": "Fuel Distribution",
+      "country": "BR",
+      "currency": "BRL",
+      "sizeTier": "mid",
+      "description": "Brazil's largest fuel distributor, formerly BR Distribuidora, operating Petrobras-branded service stations.",
+      "foundedYear": 1971,
+      "listedSince": null,
+      "aliases": [
+        "Vibra",
+        "BR Distribuidora"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "VIVT3",
+      "mic": "BVMF",
+      "name": "Telefônica Brasil S.A.",
+      "sector": "Communication & Media",
+      "industry": "Telecommunications",
+      "country": "BR",
+      "currency": "BRL",
+      "sizeTier": "large",
+      "description": "Brazil's largest telecom operator, providing mobile, broadband and TV services under the Vivo brand.",
+      "foundedYear": 1998,
+      "listedSince": null,
+      "aliases": [
+        "Vivo",
+        "Telefonica Brasil",
+        "VIV"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "TIMS3",
+      "mic": "BVMF",
+      "name": "TIM S.A.",
+      "sector": "Communication & Media",
+      "industry": "Mobile Telecommunications",
+      "country": "BR",
+      "currency": "BRL",
+      "sizeTier": "mid",
+      "description": "Brazilian mobile and fiber broadband operator controlled by Telecom Italia.",
+      "foundedYear": null,
+      "listedSince": null,
+      "aliases": [
+        "TIM Brasil",
+        "TIMB"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CMIG4",
+      "mic": "BVMF",
+      "name": "Companhia Energética de Minas Gerais - CEMIG",
+      "sector": "Utilities",
+      "industry": "Electric Utilities",
+      "country": "BR",
+      "currency": "BRL",
+      "sizeTier": "mid",
+      "description": "Generates, transmits and distributes electricity, mainly in the state of Minas Gerais.",
+      "foundedYear": 1952,
+      "listedSince": null,
+      "aliases": [
+        "Cemig",
+        "CIG"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MULT3",
+      "mic": "BVMF",
+      "name": "Multiplan Empreendimentos Imobiliários S.A.",
+      "sector": "Real Estate",
+      "industry": "Shopping Centers",
+      "country": "BR",
+      "currency": "BRL",
+      "sizeTier": "mid",
+      "description": "Develops, owns and manages shopping malls in Brazil, including BarraShopping and MorumbiShopping.",
+      "foundedYear": 1974,
+      "listedSince": null,
+      "aliases": [
+        "Multiplan"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "BPAC11",
+      "mic": "BVMF",
+      "name": "Banco BTG Pactual S.A.",
+      "sector": "Financials",
+      "industry": "Investment Banking & Asset Management",
+      "country": "BR",
+      "currency": "BRL",
+      "sizeTier": "large",
+      "description": "Latin America's largest investment bank, also active in wealth management, asset management and digital banking.",
+      "foundedYear": 1983,
+      "listedSince": null,
+      "aliases": [
+        "BTG Pactual",
+        "BTG"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "RAIL3",
+      "mic": "BVMF",
+      "name": "Rumo S.A.",
+      "sector": "Industrials",
+      "industry": "Railroads",
+      "country": "BR",
+      "currency": "BRL",
+      "sizeTier": "mid",
+      "description": "Operates freight railways and port terminals moving grain and fertilizer in Brazil.",
+      "foundedYear": null,
+      "listedSince": null,
+      "aliases": [
+        "Rumo"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MELI",
+      "mic": "XNAS",
+      "name": "MercadoLibre, Inc.",
+      "sector": "Consumer Discretionary",
+      "industry": "E-commerce & Fintech",
+      "country": "UY",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Operator of Latin America's largest online marketplace and the Mercado Pago fintech platform.",
+      "foundedYear": 1999,
+      "listedSince": null,
+      "aliases": [
+        "MercadoLibre",
+        "Mercado Libre",
+        "Mercado Pago"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "NU",
+      "mic": "XNYS",
+      "name": "Nu Holdings Ltd.",
+      "sector": "Financials",
+      "industry": "Digital Banking",
+      "country": "BR",
+      "currency": "USD",
+      "sizeTier": "large",
+      "description": "Digital bank offering cards, accounts, loans and investments in Brazil, Mexico and Colombia.",
+      "foundedYear": 2013,
+      "listedSince": "2021-12-09",
+      "aliases": [
+        "Nubank",
+        "Nu"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "WALMEX",
+      "mic": "XMEX",
+      "name": "Wal-Mart de México, S.A.B. de C.V.",
+      "sector": "Consumer Staples",
+      "industry": "Hypermarkets & Supercenters",
+      "country": "MX",
+      "currency": "MXN",
+      "sizeTier": "large",
+      "description": "Walmart's Mexican and Central American subsidiary, operating Walmart, Bodega Aurrera and Sam's Club stores.",
+      "foundedYear": null,
+      "listedSince": null,
+      "aliases": [
+        "Walmex",
+        "Walmart de Mexico"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "AMXB",
+      "mic": "XMEX",
+      "name": "América Movil, S.A.B. de C.V.",
+      "sector": "Communication & Media",
+      "industry": "Telecommunications",
+      "country": "MX",
+      "currency": "MXN",
+      "sizeTier": "large",
+      "description": "Provides mobile, fixed-line, broadband and pay-TV services across Latin America under brands such as Telcel and Claro.",
+      "foundedYear": 2000,
+      "listedSince": null,
+      "aliases": [
+        "America Movil",
+        "AMX",
+        "Telcel",
+        "Claro"
+      ],
+      "confidence": "check"
+    },
+    {
+      "ticker": "GFNORTEO",
+      "mic": "XMEX",
+      "name": "Grupo Financiero Banorte, S.A.B. de C.V.",
+      "sector": "Financials",
+      "industry": "Banks",
+      "country": "MX",
+      "currency": "MXN",
+      "sizeTier": "large",
+      "description": "Mexican financial group providing banking, insurance, pensions and brokerage through Banorte.",
+      "foundedYear": null,
+      "listedSince": null,
+      "aliases": [
+        "Banorte"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "FEMSAUBD",
+      "mic": "XMEX",
+      "name": "Fomento Económico Mexicano, S.A.B. de C.V.",
+      "sector": "Consumer Staples",
+      "industry": "Convenience Retail & Beverages",
+      "country": "MX",
+      "currency": "MXN",
+      "sizeTier": "large",
+      "description": "Operates OXXO convenience stores and holds a large stake in Coca-Cola bottler Coca-Cola FEMSA.",
+      "foundedYear": 1890,
+      "listedSince": null,
+      "aliases": [
+        "FEMSA",
+        "FMX",
+        "OXXO"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CEMEXCPO",
+      "mic": "XMEX",
+      "name": "CEMEX, S.A.B. de C.V.",
+      "sector": "Materials",
+      "industry": "Cement & Building Materials",
+      "country": "MX",
+      "currency": "MXN",
+      "sizeTier": "large",
+      "description": "Produces cement, ready-mix concrete and aggregates in the Americas, Europe, Middle East and Africa.",
+      "foundedYear": 1906,
+      "listedSince": null,
+      "aliases": [
+        "Cemex",
+        "CX"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "GMEXICOB",
+      "mic": "XMEX",
+      "name": "Grupo México, S.A.B. de C.V.",
+      "sector": "Materials",
+      "industry": "Copper Mining",
+      "country": "MX",
+      "currency": "MXN",
+      "sizeTier": "large",
+      "description": "Mining, rail and infrastructure group and majority owner of copper producer Southern Copper.",
+      "foundedYear": null,
+      "listedSince": null,
+      "aliases": [
+        "Grupo Mexico",
+        "Southern Copper"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "RY",
+      "mic": "XTSE",
+      "name": "Royal Bank of Canada",
+      "sector": "Financials",
+      "industry": "Banks",
+      "country": "CA",
+      "currency": "CAD",
+      "sizeTier": "mega",
+      "description": "Canada's largest bank, offering personal and commercial banking, wealth management, insurance and capital markets.",
+      "foundedYear": 1864,
+      "listedSince": null,
+      "aliases": [
+        "RBC",
+        "Royal Bank"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "TD",
+      "mic": "XTSE",
+      "name": "The Toronto-Dominion Bank",
+      "sector": "Financials",
+      "industry": "Banks",
+      "country": "CA",
+      "currency": "CAD",
+      "sizeTier": "large",
+      "description": "Canadian bank with retail banking in Canada and the US East Coast, plus wealth management and wholesale banking.",
+      "foundedYear": 1855,
+      "listedSince": null,
+      "aliases": [
+        "TD Bank",
+        "TD"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "SHOP",
+      "mic": "XTSE",
+      "name": "Shopify Inc.",
+      "sector": "Technology",
+      "industry": "Commerce Software",
+      "country": "CA",
+      "currency": "CAD",
+      "sizeTier": "mega",
+      "description": "Provides a commerce platform that merchants use to run online stores, point-of-sale and payments.",
+      "foundedYear": 2006,
+      "listedSince": null,
+      "aliases": [
+        "Shopify"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ENB",
+      "mic": "XTSE",
+      "name": "Enbridge Inc.",
+      "sector": "Energy",
+      "industry": "Oil & Gas Pipelines",
+      "country": "CA",
+      "currency": "CAD",
+      "sizeTier": "large",
+      "description": "Operates crude oil and natural gas pipelines in North America, plus gas utilities and renewable power.",
+      "foundedYear": 1949,
+      "listedSince": null,
+      "aliases": [
+        "Enbridge"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CP",
+      "mic": "XTSE",
+      "name": "Canadian Pacific Kansas City Limited",
+      "sector": "Industrials",
+      "industry": "Railroads",
+      "country": "CA",
+      "currency": "CAD",
+      "sizeTier": "large",
+      "description": "Operates a freight railroad network linking Canada, the United States and Mexico.",
+      "foundedYear": 1881,
+      "listedSince": null,
+      "aliases": [
+        "CPKC",
+        "Canadian Pacific",
+        "CP Rail"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "BN",
+      "mic": "XTSE",
+      "name": "Brookfield Corporation",
+      "sector": "Financials",
+      "industry": "Asset Management",
+      "country": "CA",
+      "currency": "CAD",
+      "sizeTier": "large",
+      "description": "Global investment firm focused on real estate, infrastructure, renewable power, private equity and insurance.",
+      "foundedYear": 1899,
+      "listedSince": null,
+      "aliases": [
+        "Brookfield",
+        "Brookfield Asset Management"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "ATD",
+      "mic": "XTSE",
+      "name": "Alimentation Couche-Tard Inc.",
+      "sector": "Consumer Staples",
+      "industry": "Convenience Stores",
+      "country": "CA",
+      "currency": "CAD",
+      "sizeTier": "large",
+      "description": "Operates convenience stores and fuel stations worldwide under brands including Circle K and Couche-Tard.",
+      "foundedYear": 1980,
+      "listedSince": null,
+      "aliases": [
+        "Couche-Tard",
+        "Circle K"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CSU",
+      "mic": "XTSE",
+      "name": "Constellation Software Inc.",
+      "sector": "Technology",
+      "industry": "Vertical Market Software",
+      "country": "CA",
+      "currency": "CAD",
+      "sizeTier": "large",
+      "description": "Acquires and manages software businesses serving specific public- and private-sector industries.",
+      "foundedYear": 1995,
+      "listedSince": null,
+      "aliases": [
+        "Constellation Software"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "CNQ",
+      "mic": "XTSE",
+      "name": "Canadian Natural Resources Limited",
+      "sector": "Energy",
+      "industry": "Oil & Gas Exploration & Production",
+      "country": "CA",
+      "currency": "CAD",
+      "sizeTier": "large",
+      "description": "Produces crude oil, natural gas and oil sands bitumen and synthetic crude, mainly in western Canada.",
+      "foundedYear": 1973,
+      "listedSince": null,
+      "aliases": [
+        "Canadian Natural",
+        "CNRL"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "MFC",
+      "mic": "XTSE",
+      "name": "Manulife Financial Corporation",
+      "sector": "Financials",
+      "industry": "Life Insurance",
+      "country": "CA",
+      "currency": "CAD",
+      "sizeTier": "large",
+      "description": "Provides life insurance, wealth and asset management in Canada, Asia and the US, where it operates as John Hancock.",
+      "foundedYear": 1887,
+      "listedSince": null,
+      "aliases": [
+        "Manulife",
+        "John Hancock"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ticker": "NTR",
+      "mic": "XTSE",
+      "name": "Nutrien Ltd.",
+      "sector": "Materials",
+      "industry": "Fertilizers",
+      "country": "CA",
+      "currency": "CAD",
+      "sizeTier": "large",
+      "description": "Produces potash, nitrogen and phosphate fertilizers and runs an agricultural retail network.",
+      "foundedYear": 2018,
+      "listedSince": "2018-01-02",
+      "aliases": [
+        "Nutrien",
+        "Potash Corp",
+        "Agrium"
+      ],
+      "confidence": "check"
+    },
+    {
+      "ticker": "AEM",
+      "mic": "XTSE",
+      "name": "Agnico Eagle Mines Limited",
+      "sector": "Materials",
+      "industry": "Gold Mining",
+      "country": "CA",
+      "currency": "CAD",
+      "sizeTier": "large",
+      "description": "Gold producer with mines in Canada, Australia, Finland and Mexico.",
+      "foundedYear": 1957,
+      "listedSince": null,
+      "aliases": [
+        "Agnico Eagle"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

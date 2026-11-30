@@ -55,6 +55,7 @@ import {
   loadIndexVersions,
   type VersionWithConstituents,
 } from "./compute";
+import { requestTime } from "./request-time";
 import { MAX_COMPARED_INDICES } from "./schemas";
 import type {
   ComparedIndex,
@@ -239,6 +240,7 @@ function summarizeVersions(
  * see it.
  */
 export async function getIndexDetail(slug: string, viewer: Viewer): Promise<IndexDetail | null> {
+  await requestTime();
   const visible = await findVisibleIndexBySlug(slug, viewer);
   if (!visible) return null;
   await refreshQuietly(visible.id);
@@ -610,6 +612,7 @@ export async function getIndexSeries(
   viewer: Viewer,
   options: IndexSeriesOptions = {},
 ): Promise<IndexSeries | null> {
+  await requestTime();
   const index = await findVisibleIndexBySlug(slug, viewer);
   if (!index) return null;
   await refreshQuietly(index.id);
@@ -690,6 +693,7 @@ export async function compareIndices(
   viewer: Viewer,
   options: { period?: PeriodKey; returnType?: ReturnType } = {},
 ): Promise<IndexComparison> {
+  await requestTime();
   const period = options.period ?? DEFAULT_PERIOD;
   const returnType = options.returnType ?? "total";
   const requested = [...new Set(slugs.map((slug) => slug.trim().toLowerCase()))];
@@ -837,6 +841,7 @@ export async function getIndexCsv(
   viewer: Viewer,
   kind: IndexCsvKind,
 ): Promise<IndexCsv | null> {
+  await requestTime();
   if (kind === "constituents") {
     const detail = await getIndexDetail(slug, viewer);
     if (!detail) return null;
@@ -935,6 +940,7 @@ export async function getIndexCsv(
  * and the current composition. `null` for anyone but the owner.
  */
 export async function getIndexForEdit(slug: string, userId: string): Promise<IndexEditData | null> {
+  await requestTime();
   const index = await findVisibleIndexBySlug(slug, { id: userId });
   if (!index || index.ownerId !== userId) return null;
   const versions = await loadIndexVersions(index.id);

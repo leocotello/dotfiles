@@ -1,0 +1,472 @@
+{
+  "slug": "brazils-hidden-champions",
+  "name": "Brazil's Hidden Champions",
+  "tagline": "Lesser-known Brazilian mid-caps on B3 that lead a niche in industry, software, health, agribusiness, logistics or consumer goods.",
+  "thesis": "Beyond the commodity producers and large banks that dominate the Ibovespa, Brazil has a group of smaller listed companies that lead a specific niche, at home or abroad: wheels, engine blocks, bus bodies, grain silos, enterprise software, pharmacies, diagnostics and branded foods. This index tracks those companies through their B3 listings.\n\nA company is included when it is headquartered in Brazil, has its primary listing on B3, is not one of the country's best-known mega-caps, and holds a leading position in a defined niche, shown by national market share or an export and international manufacturing footprint described in its own filings. The eighteen constituents are equally weighted and rebalanced quarterly.\n\nDeliberately excluded: the large, widely followed names such as Petrobras, Vale, Itaú Unibanco, Bradesco and Ambev; companies taken private or merged away in recent years, including Neogrid, Sinqia, Wilson Sons and Arezzo (now part of Azzas 2154); and Odontoprev, which became Bradsaúde in 2026 with Bradesco holding about 91% of the shares.",
+  "category": "geography",
+  "tags": [
+    "brazil",
+    "mid-caps",
+    "niche-leaders",
+    "b3",
+    "exporters"
+  ],
+  "icon": "trophy",
+  "color": "emerald",
+  "creator": "marina_alves",
+  "editorPick": true,
+  "weightingMethod": "equal",
+  "rebalanceFrequency": "quarterly",
+  "currency": "BRL",
+  "benchmark": "ibovespa",
+  "startDate": "2021-01-04",
+  "eligibility": {
+    "criteria": "Common or preferred stock of a company headquartered in Brazil with its primary listing on B3, excluding the country's largest and most widely followed companies, whose latest annual report or reference form (formulário de referência) describes a leading national market position or an international manufacturing and export footprint in a defined niche, and with no completed or pending take-private, merger or delisting as of the check date.",
+    "evidenceRequired": false,
+    "asOf": "2026-11-30",
+    "caveat": "\"Lesser-known\" and \"niche leader\" are curated judgments, not a market-cap or market-share screen, and WEG is considerably larger than the other constituents. Randoncorp (RAPT4) and Marcopolo (POMO4) are represented by their preferred shares, their most traded class. Fras-le is a listed subsidiary of Randoncorp, so the two share a controlling shareholder. Kepler Weber accepted and then saw the withdrawal of a combination proposal from GPT in March 2026; it remains listed but its status should be re-checked. Intelbras listed on 4 February 2021, a month after the index start date. Brazilian mid-caps are frequent targets of mergers and take-privates, so membership can change between rebalances."
+  },
+  "constituents": [
+    {
+      "ticker": "WEGE3",
+      "mic": "BVMF",
+      "weight": null,
+      "rationale": "Manufactures electric motors, generators, transformers and automation equipment in factories across several continents and exports to more than 100 countries.",
+      "evidence": null,
+      "security": {
+        "ticker": "WEGE3",
+        "mic": "BVMF",
+        "name": "WEG S.A.",
+        "sector": "Industrials",
+        "industry": "Electrical Equipment",
+        "country": "BR",
+        "currency": "BRL",
+        "sizeTier": "large",
+        "description": "Manufacturer of electric motors, generators, transformers, drives and automation equipment.",
+        "foundedYear": 1961,
+        "listedSince": null,
+        "aliases": [
+          "WEG",
+          "WEGZY"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "TOTS3",
+      "mic": "BVMF",
+      "weight": null,
+      "rationale": "Is Brazil's largest domestic provider of enterprise resource planning (ERP) software for small and mid-sized businesses.",
+      "evidence": null,
+      "security": {
+        "ticker": "TOTS3",
+        "mic": "BVMF",
+        "name": "TOTVS S.A.",
+        "sector": "Technology",
+        "industry": "Enterprise Software",
+        "country": "BR",
+        "currency": "BRL",
+        "sizeTier": "mid",
+        "description": "Brazilian developer of ERP, business-performance and financial-technology software for companies.",
+        "foundedYear": 1983,
+        "listedSince": null,
+        "aliases": [
+          "TOTVS"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "RADL3",
+      "mic": "BVMF",
+      "weight": null,
+      "rationale": "Operates Brazil's largest drugstore chain by number of stores and revenue, under the Droga Raia and Drogasil banners.",
+      "evidence": null,
+      "security": {
+        "ticker": "RADL3",
+        "mic": "BVMF",
+        "name": "Raia Drogasil S.A.",
+        "sector": "Consumer Staples",
+        "industry": "Drug Retail",
+        "country": "BR",
+        "currency": "BRL",
+        "sizeTier": "mid",
+        "description": "Operator of the Droga Raia and Drogasil pharmacy chains across Brazil.",
+        "foundedYear": null,
+        "listedSince": null,
+        "aliases": [
+          "RD Saúde",
+          "Droga Raia",
+          "Drogasil"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "TUPY3",
+      "mic": "BVMF",
+      "weight": null,
+      "rationale": "Produces cast-iron engine blocks and heads for commercial-vehicle and off-road engine makers, with foundries in Brazil and Mexico.",
+      "evidence": null,
+      "security": {
+        "ticker": "TUPY3",
+        "mic": "BVMF",
+        "name": "Tupy S.A.",
+        "sector": "Industrials",
+        "industry": "Metal Castings",
+        "country": "BR",
+        "currency": "BRL",
+        "sizeTier": "small",
+        "description": "Maker of cast-iron engine blocks, cylinder heads and structural castings for engine manufacturers.",
+        "foundedYear": 1938,
+        "listedSince": null,
+        "aliases": [
+          "Tupy"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "RAPT4",
+      "mic": "BVMF",
+      "weight": null,
+      "rationale": "Is Latin America's largest maker of road trailers and semi-trailers and also produces truck components.",
+      "evidence": null,
+      "security": {
+        "ticker": "RAPT4",
+        "mic": "BVMF",
+        "name": "Randon S.A. Implementos e Participações",
+        "sector": "Industrials",
+        "industry": "Trailers & Truck Components",
+        "country": "BR",
+        "currency": "BRL",
+        "sizeTier": "small",
+        "description": "Manufacturer of road trailers, semi-trailers, truck components and auto parts.",
+        "foundedYear": 1949,
+        "listedSince": null,
+        "aliases": [
+          "Randoncorp",
+          "Randon"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "FRAS3",
+      "mic": "BVMF",
+      "weight": null,
+      "rationale": "Makes brake pads, linings and other friction materials sold to vehicle makers and the aftermarket in many countries.",
+      "evidence": null,
+      "security": {
+        "ticker": "FRAS3",
+        "mic": "BVMF",
+        "name": "Fras-le S.A.",
+        "sector": "Consumer Discretionary",
+        "industry": "Auto Parts",
+        "country": "BR",
+        "currency": "BRL",
+        "sizeTier": "small",
+        "description": "Manufacturer of brake pads, linings and other friction materials and auto parts.",
+        "foundedYear": 1954,
+        "listedSince": null,
+        "aliases": [
+          "Fras-le"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "MYPK3",
+      "mic": "BVMF",
+      "weight": null,
+      "rationale": "Is one of the world's largest makers of automotive wheels, through Maxion Wheels, with plants on several continents.",
+      "evidence": null,
+      "security": {
+        "ticker": "MYPK3",
+        "mic": "BVMF",
+        "name": "Iochpe-Maxion S.A.",
+        "sector": "Consumer Discretionary",
+        "industry": "Auto Parts",
+        "country": "BR",
+        "currency": "BRL",
+        "sizeTier": "small",
+        "description": "Maker of steel and aluminium wheels and structural components for cars and commercial vehicles.",
+        "foundedYear": 1918,
+        "listedSince": null,
+        "aliases": [
+          "Maxion Wheels",
+          "Iochpe"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "POMO4",
+      "mic": "BVMF",
+      "weight": null,
+      "rationale": "Builds bus and coach bodies in Brazil and at plants abroad, and is Brazil's largest bus-body maker.",
+      "evidence": null,
+      "security": {
+        "ticker": "POMO4",
+        "mic": "BVMF",
+        "name": "Marcopolo S.A.",
+        "sector": "Industrials",
+        "industry": "Bus Bodies",
+        "country": "BR",
+        "currency": "BRL",
+        "sizeTier": "small",
+        "description": "Manufacturer of bus and coach bodies and complete buses.",
+        "foundedYear": 1949,
+        "listedSince": null,
+        "aliases": [
+          "Marcopolo"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "KEPL3",
+      "mic": "BVMF",
+      "weight": null,
+      "rationale": "Is Latin America's largest maker of grain-storage silos and post-harvest handling equipment.",
+      "evidence": null,
+      "security": {
+        "ticker": "KEPL3",
+        "mic": "BVMF",
+        "name": "Kepler Weber S.A.",
+        "sector": "Industrials",
+        "industry": "Agricultural Machinery",
+        "country": "BR",
+        "currency": "BRL",
+        "sizeTier": "small",
+        "description": "Manufacturer of grain-storage silos, dryers and post-harvest handling equipment.",
+        "foundedYear": 1925,
+        "listedSince": null,
+        "aliases": [
+          "Kepler Weber"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "SLCE3",
+      "mic": "BVMF",
+      "weight": null,
+      "rationale": "Is one of Brazil's largest listed farmland operators, growing cotton, soybeans and corn on its own and leased land.",
+      "evidence": null,
+      "security": {
+        "ticker": "SLCE3",
+        "mic": "BVMF",
+        "name": "SLC Agrícola S.A.",
+        "sector": "Consumer Staples",
+        "industry": "Agricultural Products",
+        "country": "BR",
+        "currency": "BRL",
+        "sizeTier": "small",
+        "description": "Farmland operator growing cotton, soybeans and corn in Brazil's Cerrado region.",
+        "foundedYear": 1977,
+        "listedSince": null,
+        "aliases": [
+          "SLC Agrícola"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "SMTO3",
+      "mic": "BVMF",
+      "weight": null,
+      "rationale": "Operates sugarcane mills in São Paulo and Goiás states that produce sugar, ethanol and bioelectricity.",
+      "evidence": null,
+      "security": {
+        "ticker": "SMTO3",
+        "mic": "BVMF",
+        "name": "São Martinho S.A.",
+        "sector": "Consumer Staples",
+        "industry": "Sugar & Ethanol",
+        "country": "BR",
+        "currency": "BRL",
+        "sizeTier": "small",
+        "description": "Sugar and ethanol producer operating sugarcane mills in São Paulo and Goiás.",
+        "foundedYear": null,
+        "listedSince": null,
+        "aliases": [
+          "São Martinho"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "FLRY3",
+      "mic": "BVMF",
+      "weight": null,
+      "rationale": "Runs one of Brazil's largest networks of diagnostic laboratories and imaging centres, expanded by its 2022 combination with Hermes Pardini.",
+      "evidence": null,
+      "security": {
+        "ticker": "FLRY3",
+        "mic": "BVMF",
+        "name": "Fleury S.A.",
+        "sector": "Healthcare",
+        "industry": "Diagnostic Laboratories",
+        "country": "BR",
+        "currency": "BRL",
+        "sizeTier": "small",
+        "description": "Operator of clinical laboratories and diagnostic imaging centres in Brazil.",
+        "foundedYear": 1926,
+        "listedSince": null,
+        "aliases": [
+          "Grupo Fleury",
+          "Hermes Pardini"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "INTB3",
+      "mic": "BVMF",
+      "weight": null,
+      "rationale": "Designs and makes security cameras, telecom and networking equipment and solar-energy products sold mainly in Brazil.",
+      "evidence": null,
+      "security": {
+        "ticker": "INTB3",
+        "mic": "BVMF",
+        "name": "Intelbras S.A. Indústria de Telecomunicação Eletrônica Brasileira",
+        "sector": "Technology",
+        "industry": "Communications Equipment",
+        "country": "BR",
+        "currency": "BRL",
+        "sizeTier": "small",
+        "description": "Brazilian maker of security, communications, networking and solar-energy equipment.",
+        "foundedYear": 1976,
+        "listedSince": "2021-02-04",
+        "aliases": [
+          "Intelbras"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "VIVA3",
+      "mic": "BVMF",
+      "weight": null,
+      "rationale": "Is Brazil's largest jewellery retailer, with its own manufacturing and the Vivara and Life store brands.",
+      "evidence": null,
+      "security": {
+        "ticker": "VIVA3",
+        "mic": "BVMF",
+        "name": "Vivara Participações S.A.",
+        "sector": "Consumer Discretionary",
+        "industry": "Jewellery Retail",
+        "country": "BR",
+        "currency": "BRL",
+        "sizeTier": "small",
+        "description": "Jewellery maker and retailer operating the Vivara and Life store chains in Brazil.",
+        "foundedYear": 1962,
+        "listedSince": "2019-10-10",
+        "aliases": [
+          "Vivara",
+          "Life by Vivara"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "GRND3",
+      "mic": "BVMF",
+      "weight": null,
+      "rationale": "Makes injected-plastic footwear under brands including Melissa, Ipanema, Rider and Grendha, and exports to many countries.",
+      "evidence": null,
+      "security": {
+        "ticker": "GRND3",
+        "mic": "BVMF",
+        "name": "Grendene S.A.",
+        "sector": "Consumer Discretionary",
+        "industry": "Footwear",
+        "country": "BR",
+        "currency": "BRL",
+        "sizeTier": "small",
+        "description": "Footwear maker known for injected-plastic sandals under the Melissa, Ipanema, Rider and Grendha brands.",
+        "foundedYear": 1971,
+        "listedSince": null,
+        "aliases": [
+          "Grendene",
+          "Melissa",
+          "Ipanema"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "TGMA3",
+      "mic": "BVMF",
+      "weight": null,
+      "rationale": "Is Brazil's largest specialised carrier of new vehicles from factories and ports to dealers.",
+      "evidence": null,
+      "security": {
+        "ticker": "TGMA3",
+        "mic": "BVMF",
+        "name": "Tegma Gestão Logística S.A.",
+        "sector": "Industrials",
+        "industry": "Vehicle Logistics",
+        "country": "BR",
+        "currency": "BRL",
+        "sizeTier": "small",
+        "description": "Logistics company transporting new vehicles and providing integrated logistics services.",
+        "foundedYear": null,
+        "listedSince": null,
+        "aliases": [
+          "Tegma"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "MDIA3",
+      "mic": "BVMF",
+      "weight": null,
+      "rationale": "Is Brazil's market leader in pasta and biscuits, with brands such as Vitarella, Piraquê, Adria and Richester.",
+      "evidence": null,
+      "security": {
+        "ticker": "MDIA3",
+        "mic": "BVMF",
+        "name": "M. Dias Branco S.A. Indústria e Comércio de Alimentos",
+        "sector": "Consumer Staples",
+        "industry": "Packaged Foods",
+        "country": "BR",
+        "currency": "BRL",
+        "sizeTier": "small",
+        "description": "Brazilian maker of pasta, biscuits, flour and margarine under brands such as Vitarella and Piraquê.",
+        "foundedYear": null,
+        "listedSince": null,
+        "aliases": [
+          "M. Dias Branco"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "CAML3",
+      "mic": "BVMF",
+      "weight": null,
+      "rationale": "Is one of the largest packers of rice, beans and sugar in Brazil and also operates in Uruguay, Chile, Peru and Ecuador.",
+      "evidence": null,
+      "security": {
+        "ticker": "CAML3",
+        "mic": "BVMF",
+        "name": "Camil Alimentos S.A.",
+        "sector": "Consumer Staples",
+        "industry": "Packaged Foods",
+        "country": "BR",
+        "currency": "BRL",
+        "sizeTier": "small",
+        "description": "Packer of rice, beans, sugar, pasta and canned fish in Brazil and other South American countries.",
+        "foundedYear": 1963,
+        "listedSince": null,
+        "aliases": [
+          "Camil"
+        ],
+        "confidence": "high"
+      }
+    }
+  ]
+}

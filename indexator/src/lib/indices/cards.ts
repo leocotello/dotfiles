@@ -38,8 +38,9 @@ import type { PeriodKey } from "@/lib/engine";
 import { getMarketData, type ProviderInfo } from "@/lib/market";
 import { addDays, toISODate } from "@/lib/utils/dates";
 
-import { publiclyVisible, visibleToViewer } from "./access";
-import { ensureListedIndicesFresh, liveFromOf } from "./compute";
+import { normalizeSlug, publiclyVisible, visibleToViewer } from "./access";
+import { ensureIndexFresh, ensureListedIndicesFresh, liveFromOf } from "./compute";
+import { requestTime } from "./request-time";
 import { DEFAULT_CARD_LIMIT, DEFAULT_CARD_PERIOD, MAX_CARD_LIMIT } from "./schemas";
 import type {
   CardListOptions,
@@ -317,6 +318,7 @@ async function selectPage(
   args: Omit<CardSelect, "limit" | "offset" | "period">,
   options: CardListOptions,
 ): Promise<IndexCardPage> {
+  await requestTime();
   await ensureListedIndicesFresh();
   const limit = clampLimit(options.limit);
   const offset = decodeCursor(options.cursor);
@@ -419,6 +421,7 @@ export async function listIndexCards(
   query: IndexListQuery,
   viewer: Viewer,
 ): Promise<IndexCardPage> {
+  await requestTime();
   const now = new Date();
   const period = query.period ?? DEFAULT_CARD_PERIOD;
   const sort = query.sort ?? (query.q?.trim() ? "relevance" : "trending");
@@ -430,6 +433,38 @@ export async function listIndexCards(
     },
     { period, limit: query.limit, cursor: query.cursor },
   );
+}
+
+/**
+ * One index as a card: for page metadata, the share image, pickers and anywhere else the full
+ * detail would be too much. Its figures are brought up to date first. `null` when the index does
+ * not exist or the viewer may not see it.
+ */
+export async function getIndexCard(
+  slug: string,
+  viewer: Viewer,
+  options: { period?: PeriodKey } = {},
+): Promise<IndexCardData | null> {
+  await requestTime();
+  const normalized = normalizeSlug(slug);
+  if (!normalized) return null;
+  const where = and(eq(indices.slug, normalized), visibleToViewer(viewer));
+  const [found] = await db.select({ id: indices.id }).from(indices).where(where).limit(1);
+  if (!found) return null;
+  try {
+    await ensureIndexFresh(found.id);
+  } catch (error) {
+    // The card falls back to what is cached, or to "no track record yet".
+    console.error(`[indices] Could not refresh index ${found.id}:`, error);
+  }
+  const [card] = await selectCards({
+    where,
+    orderBy: [asc(indices.id)],
+    limit: 1,
+    viewer,
+    period: options.period ?? DEFAULT_CARD_PERIOD,
+  });
+  return card ?? null;
 }
 
 /**
@@ -519,6 +554,7 @@ export async function getSimilarIndices(
   viewer: Viewer,
   limit = 4,
 ): Promise<IndexCardData[]> {
+  await requestTime();
   const shared = sql`(
     select count(*) from index_constituents theirs
     inner join index_constituents ours on ours.security_id = theirs.security_id
@@ -548,6 +584,7 @@ export async function getSecurityIndexMemberships(
   viewer: Viewer,
   options: { limit?: number; period?: PeriodKey } = {},
 ): Promise<SecurityIndexMembership[]> {
+  await requestTime();
   await ensureListedIndicesFresh();
   const holds = sql`exists (
     select 1 from ${indexConstituents}
@@ -604,6 +641,7 @@ const SUMMARY_DISCLAIMER =
  * of their returns. Explicitly an average of index returns, not the performance of a portfolio.
  */
 export async function getFollowedIndicesSummary(userId: string): Promise<FollowedIndicesSummary> {
+  await requestTime();
   await ensureListedIndicesFresh();
   const tracked = sql`${indexStats.effectiveStart} is not null`;
   const average = (column: AnyColumn) =>

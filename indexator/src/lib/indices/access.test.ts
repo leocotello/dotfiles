@@ -5,6 +5,7 @@ import { db, indices } from "@/lib/db";
 
 import { canEditIndex, canViewIndex, findVisibleIndexById, isPubliclyVisible } from "./access";
 import {
+  getIndexCard,
   getProfileFollowedIndices,
   getSecurityIndexMemberships,
   getUserIndices,
@@ -98,7 +99,7 @@ describe("access-control matrix", () => {
     ] as const;
   };
 
-  it("detail, series, CSV and id lookup return null for what the viewer may not see", async () => {
+  it("detail, card, series, CSV and id lookup return null for what the viewer may not see", async () => {
     for (const { who, viewer, kind, index, allowed } of cases()) {
       const label = `${who} / ${kind}`;
       const detail = await getIndexDetail(index.slug, viewer);
@@ -106,8 +107,13 @@ describe("access-control matrix", () => {
       const constituents = await getIndexCsv(index.slug, viewer, "constituents");
       const values = await getIndexCsv(index.slug, viewer, "values");
       const byId = await findVisibleIndexById(index.id, viewer);
-      for (const result of [detail, series, constituents, values, byId]) {
+      const card = await getIndexCard(index.slug, viewer);
+      for (const result of [detail, card, series, constituents, values, byId]) {
         expect(result !== null, label).toBe(allowed);
+      }
+      if (card) {
+        expect(card, label).toMatchObject({ id: index.id, viewer: { isOwner: who === "owner" } });
+        expect(card.stats?.asOf, label).toBe(detail?.performance?.asOf);
       }
       if (detail) {
         expect(detail.viewer.isOwner, label).toBe(who === "owner");

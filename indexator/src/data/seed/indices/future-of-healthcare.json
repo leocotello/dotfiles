@@ -1,0 +1,471 @@
+{
+  "slug": "future-of-healthcare",
+  "name": "Future of Healthcare",
+  "tagline": "Companies behind obesity drugs, gene editing, mRNA, robotic surgery, continuous monitoring, genomics, AI drug discovery and digital health.",
+  "thesis": "Several shifts are changing how disease is treated and detected: metabolic medicines for obesity and diabetes, therapies that edit genes or deliver messenger RNA, robots in the operating room, sensors that monitor patients continuously, sequencing-based diagnostics, computational drug discovery and care delivered online. This index tracks listed companies whose products or late-stage pipelines are built around one of those shifts, wherever they are listed.\n\nA company is included when its latest annual report shows a commercial product or a clinical-stage programme in one of eight areas: obesity and metabolic drugs, gene editing and cell therapy, mRNA, robotic surgery, continuous monitoring, genomics and diagnostics tools, AI-enabled drug discovery, or digital health. Weights are set in three tiers. Companies with scaled, approved products that define their area (Eli Lilly, Novo Nordisk, Intuitive Surgical and Vertex) carry 8% each. Established commercial platforms carry 6% each. Clinical-stage, earlier-commercial or smaller companies carry 4% each. Weights are reset to these targets every quarter.\n\nDeliberately excluded: diversified medical conglomerates where these areas are a small part of revenue, private companies, and companies that have agreed to be acquired, such as Exact Sciences (Abbott). Many constituents are clinical-stage businesses whose programmes may not reach approval.",
+  "category": "healthcare",
+  "tags": [
+    "healthcare",
+    "obesity",
+    "gene-editing",
+    "genomics",
+    "digital-health"
+  ],
+  "icon": "heart-pulse",
+  "color": "rose",
+  "creator": "helix_notes",
+  "editorPick": false,
+  "weightingMethod": "custom",
+  "rebalanceFrequency": "quarterly",
+  "currency": "USD",
+  "benchmark": "sp500",
+  "startDate": "2021-01-04",
+  "eligibility": {
+    "criteria": "Common stock (or primary-listed depositary shares) of a company whose latest annual report describes a commercial product or clinical-stage programme in obesity and metabolic drugs, gene editing or cell therapy, mRNA, robotic surgery, continuous monitoring, genomics or diagnostics tools, AI-enabled drug discovery or digital health, with its primary listing on a supported exchange and no announced or completed acquisition of the company as of the check date.",
+    "evidenceRequired": false,
+    "asOf": "2026-11-30",
+    "caveat": "Area assignment and tiers are curated judgments, not a revenue screen; Eli Lilly, Novo Nordisk and Vertex also sell medicines outside these areas. Several constituents are clinical-stage companies without approved products, and Intellia's lead programmes have faced clinical safety setbacks, so its status should be re-checked. Hims & Hers (January 2021), Recursion (April 2021), Doximity (June 2021) and Tempus AI (June 2024) listed after the index start date, so earlier backtest periods contain fewer constituents. Novo Nordisk and Zealand Pharma trade in Danish kroner and BioNTech through Nasdaq-listed American Depositary Shares."
+  },
+  "constituents": [
+    {
+      "ticker": "LLY",
+      "mic": "XNYS",
+      "weight": 0.08,
+      "rationale": "Sells the GLP-1/GIP medicines Mounjaro and Zepbound for type 2 diabetes and obesity and is developing oral and next-generation metabolic drugs.",
+      "evidence": null,
+      "security": {
+        "ticker": "LLY",
+        "mic": "XNYS",
+        "name": "Eli Lilly and Company",
+        "sector": "Healthcare",
+        "industry": "Pharmaceuticals",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mega",
+        "description": "Develops and sells medicines for diabetes, obesity, oncology and immunology, including Mounjaro and Zepbound.",
+        "foundedYear": 1876,
+        "listedSince": null,
+        "aliases": [
+          "Lilly",
+          "Eli Lilly"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "NOVO B",
+      "mic": "XCSE",
+      "weight": 0.08,
+      "rationale": "Sells the GLP-1 medicines Ozempic and Wegovy for type 2 diabetes and obesity, and its insulin franchise.",
+      "evidence": null,
+      "security": {
+        "ticker": "NOVO B",
+        "mic": "XCSE",
+        "name": "Novo Nordisk A/S",
+        "sector": "Healthcare",
+        "industry": "Pharmaceuticals",
+        "country": "DK",
+        "currency": "DKK",
+        "sizeTier": "large",
+        "description": "Danish maker of diabetes and obesity medicines, including Ozempic, Wegovy and insulins.",
+        "foundedYear": 1923,
+        "listedSince": null,
+        "aliases": [
+          "NVO",
+          "Novo Nordisk"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "ISRG",
+      "mic": "XNAS",
+      "weight": 0.08,
+      "rationale": "Makes the da Vinci robotic surgical systems, the most widely installed platform for robot-assisted surgery.",
+      "evidence": null,
+      "security": {
+        "ticker": "ISRG",
+        "mic": "XNAS",
+        "name": "Intuitive Surgical, Inc.",
+        "sector": "Healthcare",
+        "industry": "Medical Devices",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Makes the da Vinci robotic surgical systems and Ion endoluminal system, with related instruments and services.",
+        "foundedYear": 1995,
+        "listedSince": null,
+        "aliases": [
+          "Intuitive",
+          "da Vinci"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "VRTX",
+      "mic": "XNAS",
+      "weight": 0.08,
+      "rationale": "Co-developed and commercialises Casgevy, the first approved CRISPR-based gene-editing therapy, alongside its cystic fibrosis medicines.",
+      "evidence": null,
+      "security": {
+        "ticker": "VRTX",
+        "mic": "XNAS",
+        "name": "Vertex Pharmaceuticals Incorporated",
+        "sector": "Healthcare",
+        "industry": "Biotechnology",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Develops and sells medicines for cystic fibrosis, sickle cell disease and acute pain, including Trikafta and Casgevy.",
+        "foundedYear": 1989,
+        "listedSince": null,
+        "aliases": [
+          "Vertex"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "DXCM",
+      "mic": "XNAS",
+      "weight": 0.06,
+      "rationale": "Makes continuous glucose monitoring sensors, including the over-the-counter Stelo biosensor.",
+      "evidence": null,
+      "security": {
+        "ticker": "DXCM",
+        "mic": "XNAS",
+        "name": "DexCom, Inc.",
+        "sector": "Healthcare",
+        "industry": "Medical Devices",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Makes continuous glucose monitoring systems for people with diabetes, including the G7 and Stelo sensors.",
+        "foundedYear": 1999,
+        "listedSince": null,
+        "aliases": [
+          "Dexcom"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "ILMN",
+      "mic": "XNAS",
+      "weight": 0.06,
+      "rationale": "Supplies the DNA sequencing instruments and consumables used in most genomic research and clinical sequencing labs.",
+      "evidence": null,
+      "security": {
+        "ticker": "ILMN",
+        "mic": "XNAS",
+        "name": "Illumina, Inc.",
+        "sector": "Healthcare",
+        "industry": "Life Science Tools",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Makes DNA sequencing instruments, consumables and software used in genomic research and clinical testing.",
+        "foundedYear": 1998,
+        "listedSince": null,
+        "aliases": [
+          "Illumina"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "MRNA",
+      "mic": "XNAS",
+      "weight": 0.06,
+      "rationale": "Develops messenger RNA vaccines and therapeutics, including COVID-19 and RSV vaccines and an individualised cancer vaccine candidate.",
+      "evidence": null,
+      "security": {
+        "ticker": "MRNA",
+        "mic": "XNAS",
+        "name": "Moderna, Inc.",
+        "sector": "Healthcare",
+        "industry": "Biotechnology",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Develops messenger RNA (mRNA) vaccines and therapeutics, including COVID-19, RSV and personalized cancer vaccines.",
+        "foundedYear": 2010,
+        "listedSince": "2018-12-07",
+        "aliases": [
+          "Moderna"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "BNTX",
+      "mic": "XNAS",
+      "weight": 0.06,
+      "rationale": "Co-developed the Pfizer-BioNTech mRNA COVID-19 vaccine and develops mRNA cancer immunotherapies and antibody-based cancer drugs.",
+      "evidence": null,
+      "security": {
+        "ticker": "BNTX",
+        "mic": "XNAS",
+        "name": "BioNTech SE",
+        "sector": "Healthcare",
+        "industry": "Biotechnology",
+        "country": "DE",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "German developer of mRNA vaccines and cancer immunotherapies, listed through American Depositary Shares.",
+        "foundedYear": 2008,
+        "listedSince": "2019-10-10",
+        "aliases": [
+          "BioNTech"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "NTRA",
+      "mic": "XNAS",
+      "weight": 0.06,
+      "rationale": "Sells cell-free DNA tests, including Signatera for detecting cancer recurrence from a blood sample.",
+      "evidence": null,
+      "security": {
+        "ticker": "NTRA",
+        "mic": "XNAS",
+        "name": "Natera, Inc.",
+        "sector": "Healthcare",
+        "industry": "Diagnostics",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Provides cell-free DNA tests for prenatal screening, cancer recurrence monitoring and organ transplant health.",
+        "foundedYear": 2004,
+        "listedSince": null,
+        "aliases": [
+          "Natera",
+          "Signatera"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "CRSP",
+      "mic": "XNAS",
+      "weight": 0.06,
+      "rationale": "Develops CRISPR/Cas9 gene-editing therapies and co-developed Casgevy with Vertex.",
+      "evidence": null,
+      "security": {
+        "ticker": "CRSP",
+        "mic": "XNAS",
+        "name": "CRISPR Therapeutics AG",
+        "sector": "Healthcare",
+        "industry": "Biotechnology",
+        "country": "CH",
+        "currency": "USD",
+        "sizeTier": "mid",
+        "description": "Develops CRISPR/Cas9 gene-editing therapies; co-developed Casgevy for sickle cell disease with Vertex.",
+        "foundedYear": 2013,
+        "listedSince": null,
+        "aliases": [
+          "CRISPR",
+          "Casgevy"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "ZEAL",
+      "mic": "XCSE",
+      "weight": 0.04,
+      "rationale": "Develops peptide medicines for obesity, including petrelintide, which is partnered with Roche.",
+      "evidence": null,
+      "security": {
+        "ticker": "ZEAL",
+        "mic": "XCSE",
+        "name": "Zealand Pharma A/S",
+        "sector": "Healthcare",
+        "industry": "Biotechnology",
+        "country": "DK",
+        "currency": "DKK",
+        "sizeTier": "mid",
+        "description": "Danish biotech developing peptide-based medicines for obesity and rare metabolic diseases.",
+        "foundedYear": 1998,
+        "listedSince": null,
+        "aliases": [
+          "Zealand Pharma"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "BEAM",
+      "mic": "XNAS",
+      "weight": 0.04,
+      "rationale": "Develops base-editing therapies that change single DNA letters without cutting both DNA strands.",
+      "evidence": null,
+      "security": {
+        "ticker": "BEAM",
+        "mic": "XNAS",
+        "name": "Beam Therapeutics Inc.",
+        "sector": "Healthcare",
+        "industry": "Biotechnology",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mid",
+        "description": "Clinical-stage company developing base editing gene therapies for sickle cell disease and other genetic disorders.",
+        "foundedYear": 2017,
+        "listedSince": "2020-02-06",
+        "aliases": [
+          "Beam"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "NTLA",
+      "mic": "XNAS",
+      "weight": 0.04,
+      "rationale": "Develops in vivo CRISPR therapies that edit genes inside the body after a single infusion.",
+      "evidence": null,
+      "security": {
+        "ticker": "NTLA",
+        "mic": "XNAS",
+        "name": "Intellia Therapeutics, Inc.",
+        "sector": "Healthcare",
+        "industry": "Biotechnology",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "small",
+        "description": "Clinical-stage company developing in vivo CRISPR gene-editing therapies for hereditary angioedema and other diseases.",
+        "foundedYear": 2014,
+        "listedSince": null,
+        "aliases": [
+          "Intellia"
+        ],
+        "confidence": "check"
+      }
+    },
+    {
+      "ticker": "RXRX",
+      "mic": "XNAS",
+      "weight": 0.04,
+      "rationale": "Uses automated laboratories and machine-learning models to identify and develop drug candidates.",
+      "evidence": null,
+      "security": {
+        "ticker": "RXRX",
+        "mic": "XNAS",
+        "name": "Recursion Pharmaceuticals, Inc.",
+        "sector": "Healthcare",
+        "industry": "Biotechnology",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mid",
+        "description": "Clinical-stage company using AI and automated lab experiments to discover and develop new drugs.",
+        "foundedYear": 2013,
+        "listedSince": "2021-04-16",
+        "aliases": [
+          "Recursion",
+          "Exscientia"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "SDGR",
+      "mic": "XNAS",
+      "weight": 0.04,
+      "rationale": "Sells physics-based and machine-learning molecular-simulation software used in drug discovery and runs its own drug programmes.",
+      "evidence": null,
+      "security": {
+        "ticker": "SDGR",
+        "mic": "XNAS",
+        "name": "Schrödinger, Inc.",
+        "sector": "Healthcare",
+        "industry": "Drug Discovery Software",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "small",
+        "description": "Provider of computational chemistry software for drug and materials discovery, with its own drug pipeline.",
+        "foundedYear": 1990,
+        "listedSince": "2020-02-06",
+        "aliases": [
+          "Schrodinger"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "TEM",
+      "mic": "XNAS",
+      "weight": 0.04,
+      "rationale": "Combines genomic sequencing tests with a large clinical and molecular database and AI tools for oncology and other diseases.",
+      "evidence": null,
+      "security": {
+        "ticker": "TEM",
+        "mic": "XNAS",
+        "name": "Tempus AI, Inc.",
+        "sector": "Healthcare",
+        "industry": "Diagnostics",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "large",
+        "description": "Provides genomic sequencing tests and AI-driven clinical data services for oncology and other diseases.",
+        "foundedYear": 2015,
+        "listedSince": "2024-06-14",
+        "aliases": [
+          "Tempus"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "HIMS",
+      "mic": "XNYS",
+      "weight": 0.04,
+      "rationale": "Operates a direct-to-consumer telehealth platform that prescribes and delivers treatments, including weight-loss medicines.",
+      "evidence": null,
+      "security": {
+        "ticker": "HIMS",
+        "mic": "XNYS",
+        "name": "Hims & Hers Health, Inc.",
+        "sector": "Healthcare",
+        "industry": "Digital Health",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mid",
+        "description": "Telehealth platform selling prescription and wellness treatments for weight loss, hair, skin, sexual and mental health.",
+        "foundedYear": 2017,
+        "listedSince": "2021-01-21",
+        "aliases": [
+          "Hims",
+          "Hers",
+          "Hims and Hers"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "DOCS",
+      "mic": "XNYS",
+      "weight": 0.04,
+      "rationale": "Runs the most widely used professional network for U.S. physicians, with telehealth and AI documentation tools.",
+      "evidence": null,
+      "security": {
+        "ticker": "DOCS",
+        "mic": "XNYS",
+        "name": "Doximity, Inc.",
+        "sector": "Healthcare",
+        "industry": "Digital Health",
+        "country": "US",
+        "currency": "USD",
+        "sizeTier": "mid",
+        "description": "Operates a professional network with telehealth, scheduling and AI workflow tools for U.S. physicians.",
+        "foundedYear": 2010,
+        "listedSince": "2021-06-24",
+        "aliases": [
+          "Doximity"
+        ],
+        "confidence": "high"
+      }
+    }
+  ]
+}

@@ -59,6 +59,7 @@ import {
 } from "@/lib/market";
 import { addDays, parseISODate, toISODate } from "@/lib/utils/dates";
 
+import { requestTime } from "./request-time";
 import { fieldErrorsFrom, indexPreviewSchema, MIN_PUBLISH_CONSTITUENTS } from "./schemas";
 import type {
   IndexComputeResult,
@@ -69,8 +70,11 @@ import type {
 } from "./types";
 import { isForeignKeyViolation, writeBatch } from "./write-lock";
 
-/** Bump when a change to the engine or to this file alters computed values: every cache goes stale. */
-const CALCULATION_VERSION = 1;
+/**
+ * Bump when a change to the engine or to this file alters what is cached (values, statistics, or
+ * the wording of warnings and events): every cache goes stale and is rebuilt.
+ */
+const CALCULATION_VERSION = 2;
 
 const SPARKLINE_POINTS = 40;
 /** Rows per INSERT; five bound values each, well below SQLite's variable limit. */
@@ -211,6 +215,11 @@ interface EngineRun {
   securities: Map<string, SecurityListItem>;
 }
 
+/** How a constituent is named in warnings and in the event log: "Apple (AAPL)". */
+export function constituentLabel(item: Pick<SecurityListItem, "ticker" | "company">): string {
+  return `${item.company.name} (${item.ticker})`;
+}
+
 async function runEngine(
   spec: IndexSpec,
   market: MarketDataService,
@@ -229,7 +238,12 @@ async function runEngine(
     { from: spec.startDate, to: latest },
     spec.currency,
   );
-  return { result: computeIndexSeries({ ...spec, endDate: latest }, series), securities };
+  // The engine quotes this label in its warnings and events; without it they would show raw ids.
+  const labelled = series.map((entry) => {
+    const item = securities.get(entry.id);
+    return item ? { ...entry, label: constituentLabel(item) } : entry;
+  });
+  return { result: computeIndexSeries({ ...spec, endDate: latest }, labelled), securities };
 }
 
 /**
@@ -490,6 +504,7 @@ async function loadState(indexId: string) {
 }
 
 async function refresh(indexId: string, force: boolean): Promise<IndexComputeResult> {
+  await requestTime();
   return serialized(indexId, async () => {
     const market = getMarketData();
     // The specification can change while the engine runs (an edit in another process); when it
@@ -605,6 +620,7 @@ async function refreshMany(ids: readonly string[], force: boolean): Promise<Refr
 export async function refreshAllIndices(
   options: { onlyStale?: boolean } = {},
 ): Promise<RefreshReport> {
+  await requestTime();
   const rows = await db
     .select({ id: indices.id })
     .from(indices)
@@ -626,6 +642,7 @@ type DailyPassStore = Record<symbol, { date: ISODate; done: Promise<void> } | un
  * no scheduled refresh runs for it. List queries await it so rankings and cards never mix dates.
  */
 export async function ensureListedIndicesFresh(): Promise<void> {
+  await requestTime();
   const market = getMarketData();
   if (!market.info.isDemo) return;
   const latest = await market.latestTradingDate(new Date());
@@ -721,6 +738,7 @@ export async function previewIndex(
     };
   }
   const draft = parsed.data;
+  await requestTime();
   const ids = draft.constituents.map((item) => item.securityId);
   const items = await getSecuritiesByIds(ids);
   const problem = unselectableProblem(ids, items);

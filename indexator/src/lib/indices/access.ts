@@ -16,6 +16,7 @@ import { and, eq, or, type AnyColumn, type SQL } from "drizzle-orm";
 import { db, indices, type Index } from "@/lib/db";
 import { isValidSlug } from "@/lib/utils/slug";
 
+import { requestTime } from "./request-time";
 import type { Viewer } from "./types";
 
 export type { Viewer } from "./types";
@@ -66,6 +67,7 @@ export function normalizeSlug(slug: string): string | null {
 export async function findVisibleIndexBySlug(slug: string, viewer: Viewer): Promise<Index | null> {
   const normalized = normalizeSlug(slug);
   if (!normalized) return null;
+  await requestTime();
   const [row] = await db
     .select()
     .from(indices)
@@ -76,6 +78,7 @@ export async function findVisibleIndexBySlug(slug: string, viewer: Viewer): Prom
 
 /** The index with this id when the viewer may see it, otherwise `null`. */
 export async function findVisibleIndexById(id: string, viewer: Viewer): Promise<Index | null> {
+  await requestTime();
   const [row] = await db
     .select()
     .from(indices)

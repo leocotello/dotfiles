@@ -56,6 +56,7 @@ import {
   type IndexDraft,
   type IndexUpdate,
 } from "./schemas";
+import { requestTime } from "./request-time";
 import type { FieldErrors, MutationResult } from "./types";
 import {
   isForeignKeyViolation,
@@ -209,6 +210,7 @@ export async function checkSlugAvailability(input: unknown): Promise<SlugAvailab
   const { slug, indexId } = parsed.data;
   const check = checkSlug(slug);
   if (!check.ok) return { slug, available: false, reason: check.error };
+  await requestTime();
   if (await isSlugTaken(slug, indexId)) {
     return { slug, available: false, reason: "This address is already taken." };
   }
@@ -216,7 +218,8 @@ export async function checkSlugAvailability(input: unknown): Promise<SlugAvailab
 }
 
 /** A free, valid address suggested from an index name (for the publish step's default). */
-export function suggestIndexSlug(name: string): Promise<string> {
+export async function suggestIndexSlug(name: string): Promise<string> {
+  await requestTime();
   return availableSlug(name);
 }
 

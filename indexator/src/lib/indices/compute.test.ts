@@ -326,6 +326,39 @@ describe("computeIndex", () => {
     vi.setSystemTime(T0);
   });
 
+  it("stores a stale price as a labelled warning and shows it on the index page", async () => {
+    vi.setSystemTime(T0);
+    const market = getMarketData();
+    const jpm = f.sec("JPM.XNYS");
+    const original = market.getConstituentSeries.bind(market);
+    // JPM stops trading five weeks before the latest date; the engine carries its last price.
+    const spy = vi.spyOn(market, "getConstituentSeries").mockImplementation(async (...args) =>
+      (await original(...args)).map((entry) =>
+        entry.id === jpm
+          ? { ...entry, prices: entry.prices.filter((bar) => bar.date <= "2026-10-15") }
+          : entry,
+      ),
+    );
+    try {
+      const { id, slug } = await createPublished(f, f.alice, { name: "Stale Member" });
+      const stats = await statsOf(id);
+      const stale = stats.warnings.find((warning) => warning.code === "STALE_PRICE");
+      expect(stale).toMatchObject({ securityId: jpm });
+      expect(stale?.message).toContain("JPMorgan Chase (JPM)");
+      expect(stale?.message).not.toContain(jpm);
+      expect(stats.asOf).toBe("2026-11-19");
+
+      const detail = await getIndexDetail(slug, null);
+      expect(detail?.hasTrackRecord).toBe(true);
+      expect(detail?.warnings).toEqual(stats.warnings);
+      expect(detail?.constituents.find((row) => row.securityId === jpm)?.currentWeight).toBeGreaterThan(
+        0,
+      );
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
   it("computes drafts on demand and clears the cache of an emptied draft", async () => {
     vi.setSystemTime(T0);
     const draft = await createDraft(f, f.alice, { name: "Draft Cache" });
@@ -506,8 +539,19 @@ describe("previewIndex", () => {
     const { preview } = unwrap(
       await previewIndex(input({ constituents: members(f, ["AAPL.XNAS", "NEWCO.XNAS"]) })),
     );
-    expect(preview.warnings.some((warning) => warning.code === "LATE_ENTRY")).toBe(true);
+    const late = preview.warnings.find((warning) => warning.code === "LATE_ENTRY");
+    expect(late?.securityId).toBe(f.sec("NEWCO.XNAS"));
     expect(preview.hasTrackRecord).toBe(true);
+
+    // Warnings and events name the company; a raw security id never reaches the reader.
+    expect(late?.message).toContain("Newly Listed Co (NEWCO)");
+    const entry = preview.events.find((event) => event.note?.includes("NEWCO"));
+    expect(entry?.note).toContain("Newly Listed Co (NEWCO)");
+    const texts = [
+      ...preview.warnings.map((warning) => warning.message),
+      ...preview.events.map((event) => event.note ?? ""),
+    ].join("\n");
+    for (const symbol of ["AAPL.XNAS", "NEWCO.XNAS"]) expect(texts).not.toContain(f.sec(symbol));
   });
 
   it("says why there is no track record when there is not enough data", async () => {

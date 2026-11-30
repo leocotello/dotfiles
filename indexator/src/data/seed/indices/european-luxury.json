@@ -1,0 +1,380 @@
+{
+  "slug": "european-luxury",
+  "name": "European Luxury Houses",
+  "tagline": "Listed European luxury groups in fashion and leather goods, watches and jewellery, luxury cars, spirits and beauty, on their home exchanges.",
+  "thesis": "Europe is home to most of the world's best-known luxury houses, from Paris fashion and leather goods to Swiss watches, Italian outerwear and sports cars, and French cognac and champagne. This index tracks the listed groups behind those brands through their home-market listings.\n\nA company is included when it is headquartered in Europe, has its primary listing on a European exchange, and earns most of its revenue from luxury or prestige products in fashion and leather goods, watches and jewellery, luxury cars, spirits or beauty. The fourteen constituents are weighted by market capitalisation and reset once a year, so the largest groups carry most of the weight.\n\nDeliberately excluded: Christian Dior SE, whose main asset is its controlling stake in LVMH and would double-count it; companies taken private, such as Tod's; Prada, whose shares trade only in Hong Kong; premium and mass-market apparel and jewellery brands; and luxury groups listed outside Europe.",
+  "category": "consumer-goods",
+  "tags": [
+    "luxury",
+    "europe",
+    "fashion",
+    "watches",
+    "spirits"
+  ],
+  "icon": "gem",
+  "color": "amber",
+  "creator": "theo_lindqvist",
+  "editorPick": false,
+  "weightingMethod": "market_cap",
+  "rebalanceFrequency": "annual",
+  "currency": "EUR",
+  "benchmark": "europe",
+  "startDate": "2020-01-02",
+  "eligibility": {
+    "criteria": "Listed shares of a company headquartered in Europe, with its primary listing on a European exchange, whose latest annual report shows that most revenue comes from luxury or prestige fashion and leather goods, watches and jewellery, luxury cars, spirits or beauty, and with no announced or completed acquisition or take-private of the company as of the check date.",
+    "evidenceRequired": false,
+    "asOf": "2026-11-30",
+    "caveat": "\"Luxury\" is a curated judgment rather than a price-point screen: L'Oréal and Pernod Ricard also sell mass-market or mainstream brands. Market-cap weighting concentrates the index in LVMH, Hermès and L'Oréal. Porsche AG is represented by its listed preferred shares (P911), the only class traded on an exchange, and Swatch Group by its bearer shares. Constituents trade in euros, Swiss francs and pounds and are converted to euros. Porsche AG (September 2022) and Puig (May 2024) listed after the index start date, so earlier backtest periods contain fewer constituents."
+  },
+  "constituents": [
+    {
+      "ticker": "MC",
+      "mic": "XPAR",
+      "weight": null,
+      "rationale": "Owns Louis Vuitton, Christian Dior Couture, Tiffany, Moët & Chandon and Hennessy, and is the world's largest luxury group by revenue.",
+      "evidence": null,
+      "security": {
+        "ticker": "MC",
+        "mic": "XPAR",
+        "name": "LVMH Moët Hennessy Louis Vuitton SE",
+        "sector": "Consumer Discretionary",
+        "industry": "Luxury Goods",
+        "country": "FR",
+        "currency": "EUR",
+        "sizeTier": "mega",
+        "description": "Luxury group spanning fashion and leather goods, wines and spirits, perfumes, watches, jewellery and retail.",
+        "foundedYear": 1987,
+        "listedSince": null,
+        "aliases": [
+          "LVMH",
+          "LVMUY"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "RMS",
+      "mic": "XPAR",
+      "weight": null,
+      "rationale": "Makes leather goods, saddlery, silk and ready-to-wear, largely in its own workshops in France.",
+      "evidence": null,
+      "security": {
+        "ticker": "RMS",
+        "mic": "XPAR",
+        "name": "Hermès International SCA",
+        "sector": "Consumer Discretionary",
+        "industry": "Luxury Goods",
+        "country": "FR",
+        "currency": "EUR",
+        "sizeTier": "mega",
+        "description": "French maker of leather goods, silk, ready-to-wear, perfumes and watches.",
+        "foundedYear": 1837,
+        "listedSince": null,
+        "aliases": [
+          "Hermès",
+          "HESAY"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "OR",
+      "mic": "XPAR",
+      "weight": null,
+      "rationale": "Owns a luxury beauty division with brands such as Lancôme, Yves Saint Laurent Beauté and Kiehl's, and agreed in 2025 to acquire Kering's beauty business.",
+      "evidence": null,
+      "security": {
+        "ticker": "OR",
+        "mic": "XPAR",
+        "name": "L'Oréal S.A.",
+        "sector": "Consumer Staples",
+        "industry": "Cosmetics & Beauty",
+        "country": "FR",
+        "currency": "EUR",
+        "sizeTier": "mega",
+        "description": "World's largest cosmetics group, with luxury, consumer, dermatological and professional beauty divisions.",
+        "foundedYear": 1909,
+        "listedSince": null,
+        "aliases": [
+          "L'Oréal",
+          "LRLCY"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "CFR",
+      "mic": "XSWX",
+      "weight": null,
+      "rationale": "Owns jewellery and watch houses including Cartier, Van Cleef & Arpels, Buccellati, IWC and Jaeger-LeCoultre.",
+      "evidence": null,
+      "security": {
+        "ticker": "CFR",
+        "mic": "XSWX",
+        "name": "Compagnie Financière Richemont SA",
+        "sector": "Consumer Discretionary",
+        "industry": "Jewellery & Watches",
+        "country": "CH",
+        "currency": "CHF",
+        "sizeTier": "large",
+        "description": "Swiss luxury group owning Cartier, Van Cleef & Arpels, IWC and other jewellery and watch maisons.",
+        "foundedYear": 1988,
+        "listedSince": null,
+        "aliases": [
+          "Richemont",
+          "CFRUY"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "RACE",
+      "mic": "XMIL",
+      "weight": null,
+      "rationale": "Builds luxury sports and grand-touring cars in limited volumes at its Maranello plant.",
+      "evidence": null,
+      "security": {
+        "ticker": "RACE",
+        "mic": "XMIL",
+        "name": "Ferrari N.V.",
+        "sector": "Consumer Discretionary",
+        "industry": "Luxury Automobiles",
+        "country": "IT",
+        "currency": "EUR",
+        "sizeTier": "large",
+        "description": "Maker of luxury sports cars at Maranello, Italy, also listed on the New York Stock Exchange.",
+        "foundedYear": 1947,
+        "listedSince": null,
+        "aliases": [
+          "Ferrari",
+          "RACE (NYSE)"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "P911",
+      "mic": "XETR",
+      "weight": null,
+      "rationale": "Builds sports cars and luxury SUVs including the 911, Cayenne and Taycan.",
+      "evidence": null,
+      "security": {
+        "ticker": "P911",
+        "mic": "XETR",
+        "name": "Dr. Ing. h.c. F. Porsche AG",
+        "sector": "Consumer Discretionary",
+        "industry": "Luxury Automobiles",
+        "country": "DE",
+        "currency": "EUR",
+        "sizeTier": "large",
+        "description": "German maker of sports cars and luxury SUVs, majority-owned by Volkswagen and Porsche SE.",
+        "foundedYear": 1931,
+        "listedSince": "2022-09-29",
+        "aliases": [
+          "Porsche",
+          "Porsche AG"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "KER",
+      "mic": "XPAR",
+      "weight": null,
+      "rationale": "Owns fashion and leather-goods houses including Gucci, Saint Laurent, Bottega Veneta and Balenciaga.",
+      "evidence": null,
+      "security": {
+        "ticker": "KER",
+        "mic": "XPAR",
+        "name": "Kering SA",
+        "sector": "Consumer Discretionary",
+        "industry": "Luxury Goods",
+        "country": "FR",
+        "currency": "EUR",
+        "sizeTier": "large",
+        "description": "French luxury group owning Gucci, Saint Laurent, Bottega Veneta, Balenciaga and other houses.",
+        "foundedYear": 1963,
+        "listedSince": null,
+        "aliases": [
+          "Kering",
+          "PPRUY"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "RI",
+      "mic": "XPAR",
+      "weight": null,
+      "rationale": "Owns prestige spirits and champagne brands including Martell cognac, Chivas Regal, The Glenlivet and Perrier-Jouët.",
+      "evidence": null,
+      "security": {
+        "ticker": "RI",
+        "mic": "XPAR",
+        "name": "Pernod Ricard SA",
+        "sector": "Consumer Staples",
+        "industry": "Spirits",
+        "country": "FR",
+        "currency": "EUR",
+        "sizeTier": "large",
+        "description": "French spirits and wine group owning Absolut, Chivas Regal, Martell and Perrier-Jouët.",
+        "foundedYear": 1975,
+        "listedSince": null,
+        "aliases": [
+          "Pernod Ricard",
+          "PRNDY"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "MONC",
+      "mic": "XMIL",
+      "weight": null,
+      "rationale": "Designs and sells luxury down outerwear through its own Moncler and Stone Island stores.",
+      "evidence": null,
+      "security": {
+        "ticker": "MONC",
+        "mic": "XMIL",
+        "name": "Moncler S.p.A.",
+        "sector": "Consumer Discretionary",
+        "industry": "Luxury Apparel",
+        "country": "IT",
+        "currency": "EUR",
+        "sizeTier": "large",
+        "description": "Italian maker of luxury down jackets and outerwear under the Moncler and Stone Island brands.",
+        "foundedYear": 1952,
+        "listedSince": null,
+        "aliases": [
+          "Moncler",
+          "Stone Island"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "PUIG",
+      "mic": "XMAD",
+      "weight": null,
+      "rationale": "Owns prestige fragrance and fashion houses including Carolina Herrera, Rabanne, Jean Paul Gaultier and Byredo, and Charlotte Tilbury makeup.",
+      "evidence": null,
+      "security": {
+        "ticker": "PUIG",
+        "mic": "XMAD",
+        "name": "Puig Brands, S.A.",
+        "sector": "Consumer Staples",
+        "industry": "Fragrance & Beauty",
+        "country": "ES",
+        "currency": "EUR",
+        "sizeTier": "mid",
+        "description": "Spanish fragrance, fashion and beauty group owning Carolina Herrera, Paco Rabanne, Byredo and Charlotte Tilbury.",
+        "foundedYear": 1914,
+        "listedSince": "2024-05-03",
+        "aliases": [
+          "Puig"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "UHR",
+      "mic": "XSWX",
+      "weight": null,
+      "rationale": "Owns luxury watch brands including Breguet, Blancpain and Omega and makes most Swiss watch movements and components in-house.",
+      "evidence": null,
+      "security": {
+        "ticker": "UHR",
+        "mic": "XSWX",
+        "name": "The Swatch Group Ltd",
+        "sector": "Consumer Discretionary",
+        "industry": "Watches",
+        "country": "CH",
+        "currency": "CHF",
+        "sizeTier": "mid",
+        "description": "Swiss watch group owning Omega, Breguet, Blancpain, Longines, Tissot and Swatch.",
+        "foundedYear": 1983,
+        "listedSince": null,
+        "aliases": [
+          "Swatch Group",
+          "UHRN",
+          "SWGAY"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "BC",
+      "mic": "XMIL",
+      "weight": null,
+      "rationale": "Designs and makes luxury cashmere knitwear and ready-to-wear, largely produced in Italy.",
+      "evidence": null,
+      "security": {
+        "ticker": "BC",
+        "mic": "XMIL",
+        "name": "Brunello Cucinelli S.p.A.",
+        "sector": "Consumer Discretionary",
+        "industry": "Luxury Apparel",
+        "country": "IT",
+        "currency": "EUR",
+        "sizeTier": "mid",
+        "description": "Italian maker of luxury cashmere knitwear and ready-to-wear based in Solomeo, Umbria.",
+        "foundedYear": 1978,
+        "listedSince": null,
+        "aliases": [
+          "Brunello Cucinelli"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "BRBY",
+      "mic": "XLON",
+      "weight": null,
+      "rationale": "Designs and sells luxury outerwear, ready-to-wear and leather goods under the Burberry brand.",
+      "evidence": null,
+      "security": {
+        "ticker": "BRBY",
+        "mic": "XLON",
+        "name": "Burberry Group plc",
+        "sector": "Consumer Discretionary",
+        "industry": "Luxury Apparel",
+        "country": "GB",
+        "currency": "GBP",
+        "sizeTier": "mid",
+        "description": "British luxury fashion house known for its trench coats, check pattern and leather goods.",
+        "foundedYear": 1856,
+        "listedSince": null,
+        "aliases": [
+          "Burberry",
+          "BURBY"
+        ],
+        "confidence": "high"
+      }
+    },
+    {
+      "ticker": "RCO",
+      "mic": "XPAR",
+      "weight": null,
+      "rationale": "Owns premium cognac and spirits brands including Rémy Martin, Louis XIII and Cointreau.",
+      "evidence": null,
+      "security": {
+        "ticker": "RCO",
+        "mic": "XPAR",
+        "name": "Rémy Cointreau SA",
+        "sector": "Consumer Staples",
+        "industry": "Spirits",
+        "country": "FR",
+        "currency": "EUR",
+        "sizeTier": "mid",
+        "description": "French spirits group owning Rémy Martin and Louis XIII cognacs and Cointreau liqueur.",
+        "foundedYear": null,
+        "listedSince": null,
+        "aliases": [
+          "Rémy Cointreau",
+          "Remy Cointreau"
+        ],
+        "confidence": "high"
+      }
+    }
+  ]
+}

@@ -10,6 +10,12 @@
  * everyone else only when it is public AND published. Callers turn `null` into `notFound()`.
  * Every mutation takes the acting user's id and treats "not yours" as "not found".
  *
+ * REQUEST TIME — every read and every compute function depends on the clock and the database, so
+ * each one marks itself with Next's `io()` before touching either: nothing of it can end up in a
+ * static shell, a build or a prefetch. Call them inside `<Suspense>`; no `await connection()` is
+ * needed. Inside `'use cache'` they run (the marker is a no-op there), which is only safe for the
+ * guest view: pass `viewer = null`, tag with `./cache-tags`, never cache a signed-in viewer's read.
+ *
  * FIGURES — returns and weights are fractions; `null` means "cannot be shown honestly" (render
  * "—"). `stats: null` / `hasTrackRecord: false` mean "No verified track record yet". Every DTO
  * with figures carries a `provenance` (`isDemo`, `source`, `asOf`) and the backtest / live
@@ -62,6 +68,8 @@ export {
 export {
   /** `listIndexCards(query, viewer)` → `{ items, nextCursor }` with filters and sorts in SQL. */
   listIndexCards,
+  /** `getIndexCard(slug, viewer)` → one index as a card (metadata, share image, pickers), or `null`. */
+  getIndexCard,
   /** `getUserIndices(ownerId, viewer, "published" | "private" | "drafts")` → a creator's shelf. */
   getUserIndices,
   /** `getFollowedIndices(userId)` → the user's own Following shelf. */

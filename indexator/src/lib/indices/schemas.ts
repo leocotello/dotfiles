@@ -17,6 +17,8 @@ import {
   DEFAULT_RETURN_TYPE,
   DEFAULT_WEIGHTING_METHOD,
   isPeriodKey,
+  MAX_CONSTITUENTS,
+  MIN_CONSTITUENTS,
   type PeriodKey,
 } from "../domain/methodology";
 import {
@@ -47,9 +49,12 @@ import { isId } from "../utils/ids";
 
 import type { FieldErrors, IndexListQuery, IndexListSort } from "./types";
 
-/** A published index needs at least two companies; a draft may hold fewer while it is being built. */
-export const MIN_PUBLISH_CONSTITUENTS = 2;
-export const MAX_INDEX_CONSTITUENTS = 50;
+/**
+ * The limits of `domain/methodology` under the names this module's forms use. A published index
+ * needs at least `MIN_CONSTITUENTS` companies; a draft may hold fewer while it is being built.
+ */
+export const MIN_PUBLISH_CONSTITUENTS = MIN_CONSTITUENTS;
+export const MAX_INDEX_CONSTITUENTS = MAX_CONSTITUENTS;
 
 /** No market data is kept before this date, so no backtest can start earlier. */
 export const EARLIEST_START_DATE: ISODate = "2018-01-02";
