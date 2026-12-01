@@ -16,7 +16,7 @@
 
 import "server-only";
 
-import { and, asc, count, desc, eq, or, sql, type SQL } from "drizzle-orm";
+import { and, asc, count, desc, eq, inArray, or, sql, type SQL } from "drizzle-orm";
 import { alias } from "drizzle-orm/sqlite-core";
 
 import {
@@ -31,6 +31,7 @@ import {
   users,
 } from "@/lib/db";
 import { CATEGORIES } from "@/lib/domain/categories";
+import { exchangesMatchingQuery } from "@/lib/domain/exchanges";
 import { listIndexCards, publiclyVisible, visibleToViewer, type Viewer } from "@/lib/indices";
 import { requestTime } from "@/lib/indices/request-time";
 
@@ -156,10 +157,15 @@ function toCompany(row: CompanyRow, matchedAlias: string | null): SearchCompany 
 
 /**
  * 0 exact ticker or symbol · 1 exact name or alias · 2 ticker prefix · 3 name prefix · 4 word
- * prefix of the name, or alias prefix · 5 substring of name or alias · 6 exact exchange code / MIC.
- * `alias` is the alias to show when it matched better than the name.
+ * prefix of the name, or alias prefix · 5 substring of name or alias · 6 listed on an exchange the
+ * text names (`exchangeMics`: by code, MIC, name or alias). `alias` is the alias to show when it
+ * matched better than the name.
  */
-function companyRank(row: CompanyRow, q: string): { rank: number; alias: string | null } | null {
+function companyRank(
+  row: CompanyRow,
+  q: string,
+  exchangeMics: ReadonlySet<string>,
+): { rank: number; alias: string | null } | null {
   const ticker = row.ticker.toLowerCase();
   if (ticker === q || row.symbol.toLowerCase() === q) return { rank: 0, alias: null };
   const name = matchTier(foldText(row.name), q);
@@ -175,13 +181,14 @@ function companyRank(row: CompanyRow, q: string): { rank: number; alias: string 
   else if (name === 1) rank = 3;
   else if (name === 2 || aliasTier === 1) rank = 4;
   else if (minTier(name, aliasTier) !== null) rank = 5;
-  else if (row.exchangeCode.toLowerCase() === q || row.mic.toLowerCase() === q) rank = 6;
+  else if (exchangeMics.has(row.mic)) rank = 6;
   return rank === null ? null : { rank, alias: shownAlias };
 }
 
 async function searchCompanies(q: string, limit: number): Promise<SearchCompany[]> {
   const aliasContains = sql`exists (select 1 from json_each(${companies.aliases}) where ${containsSql(sql`json_each.value`, q)})`;
   const nonAscii = or(nonAsciiSql(companies.name), nonAsciiSql(companies.aliases)) as SQL;
+  const exchangeMics = exchangesMatchingQuery(q);
   const rows: CompanyRow[] = await db
     .select(companyColumns)
     .from(securities)
@@ -196,8 +203,7 @@ async function searchCompanies(q: string, limit: number): Promise<SearchCompany[
           sql`lower(${securities.symbol}) = ${q}`,
           containsSql(companies.name, q),
           aliasContains,
-          sql`lower(${exchanges.code}) = ${q}`,
-          sql`lower(${exchanges.mic}) = ${q}`,
+          exchangeMics.length > 0 ? inArray(securities.mic, exchangeMics) : undefined,
         ),
       ),
     )
@@ -210,7 +216,8 @@ async function searchCompanies(q: string, limit: number): Promise<SearchCompany[
     )
     .limit(CANDIDATE_CAP);
 
-  const ranks = new Map(rows.map((row) => [row.securityId, companyRank(row, q)]));
+  const named = new Set<string>(exchangeMics);
+  const ranks = new Map(rows.map((row) => [row.securityId, companyRank(row, q, named)]));
   return best(
     rows,
     (row) => ranks.get(row.securityId)?.rank ?? null,

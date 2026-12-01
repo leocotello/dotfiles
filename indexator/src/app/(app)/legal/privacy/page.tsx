@@ -163,7 +163,7 @@ export default function PrivacyPage() {
         <ul>
           <li>Change your profile details, preferences and notification settings in Settings.</li>
           <li>Make your profile private, or any of your indices private, at any time.</li>
-          <li>Download the composition and history of any index you can see as CSV.</li>
+          <li>Download the composition and history of any index you own as CSV.</li>
           <li>Delete your account and everything in it.</li>
         </ul>
         <p>

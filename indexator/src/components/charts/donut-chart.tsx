@@ -6,7 +6,7 @@ import { arc as d3arc, pie as d3pie, type PieArcDatum } from "d3-shape";
 import { cn } from "@/lib/utils/cn";
 
 import { chartColorVar, foldShares, type ResolvedShare, type ShareDatum } from "./colors";
-import { formatShare } from "./format";
+import { formatShare, roundSharesToTotal } from "./format";
 
 export interface DonutChartProps extends Omit<React.ComponentProps<"div">, "children"> {
   /** Slices as fractions of the whole. At most `maxSlices` are drawn; the rest fold into "Other". */
@@ -42,7 +42,7 @@ export function DonutChart({
   centerLabel,
   maxSlices = 8,
   keepOrder = false,
-  formatValue = (value) => formatShare(value, 1),
+  formatValue: customFormat,
   size = 168,
   className,
   ...props
@@ -50,6 +50,15 @@ export function DonutChart({
   const [activeKey, setActiveKey] = useState<string | null>(null);
   const slices = foldShares(data, { max: maxSlices, keepOrder });
   const total = slices.reduce((sum, slice) => sum + slice.value, 0);
+  const formatValue = customFormat ?? ((value: number) => formatShare(value, 1));
+  const rows = slices.flatMap((slice) =>
+    slice.members && slice.members.length > 0 ? slice.members : [slice],
+  );
+  // With the default one-decimal format, the legend and the table rows add up to the Total row.
+  const sliceShown = displayShares(slices, !customFormat);
+  const rowShown = displayShares(rows, !customFormat);
+  const sliceValue = (slice: ShareDatum) => formatValue(sliceShown.get(slice.key) ?? slice.value);
+  const rowValue = (row: ShareDatum) => formatValue(rowShown.get(row.key) ?? row.value);
   const outer = size / 2;
   const thickness = Math.max(12, Math.round(size * THICKNESS_RATIO));
   const inner = outer - thickness;
@@ -89,7 +98,7 @@ export function DonutChart({
                   }
                   fill={chartColorVar(datum.data.color)}
                   opacity={activeKey && !isActive ? 0.28 : 1}
-                  className="duration-fast transition-opacity"
+                  className="transition-opacity duration-fast"
                   onPointerEnter={() => setActiveKey(datum.data.key)}
                   onPointerLeave={() => setActiveKey(null)}
                 />
@@ -104,20 +113,20 @@ export function DonutChart({
         >
           {active ? (
             <>
-              <span className="text-ink text-xl font-semibold tabular-nums">
-                {formatValue(active.value)}
+              <span className="text-xl font-semibold text-ink tabular-nums">
+                {sliceValue(active)}
               </span>
-              <span className="text-ink-secondary line-clamp-2 max-w-full text-xs break-words">
+              <span className="line-clamp-2 max-w-full text-xs break-words text-ink-secondary">
                 {active.label}
               </span>
             </>
           ) : (
             <>
-              <span className="text-ink text-xl font-semibold tabular-nums">
+              <span className="text-xl font-semibold text-ink tabular-nums">
                 {centerValue ?? (slices.length === 0 ? "—" : String(countMembers(slices)))}
               </span>
               {centerLabel ? (
-                <span className="text-ink-secondary text-xs">{centerLabel}</span>
+                <span className="text-xs text-ink-secondary">{centerLabel}</span>
               ) : null}
             </>
           )}
@@ -132,14 +141,14 @@ export function DonutChart({
             <li
               key={slice.key}
               tabIndex={0}
-              aria-label={`${slice.label}${members ? ` (${members.length})` : ""}: ${formatValue(slice.value)}`}
+              aria-label={`${slice.label}${members ? ` (${members.length})` : ""}: ${sliceValue(slice)}`}
               title={members ? members.map((member) => member.label).join(", ") : undefined}
               onPointerEnter={() => setActiveKey(slice.key)}
               onPointerLeave={() => setActiveKey(null)}
               onFocus={() => setActiveKey(slice.key)}
               onBlur={() => setActiveKey(null)}
               className={cn(
-                "focus-ring duration-fast flex min-h-8 items-center gap-2.5 rounded-md px-2 text-sm transition-[background-color,opacity] pointer-coarse:min-h-10",
+                "flex min-h-8 items-center gap-2.5 rounded-md px-2 text-sm focus-ring transition-[background-color,opacity] duration-fast pointer-coarse:min-h-10",
                 isActive && "bg-fill",
                 activeKey && !isActive && "opacity-60",
               )}
@@ -149,11 +158,11 @@ export function DonutChart({
                 className="size-2.5 shrink-0 rounded-[3px]"
                 style={{ background: chartColorVar(slice.color) }}
               />
-              <span className="text-ink min-w-0 flex-1 truncate">
+              <span className="min-w-0 flex-1 truncate text-ink">
                 {slice.label}
                 {members ? <span className="text-ink-tertiary"> · {members.length}</span> : null}
               </span>
-              <span className="text-ink-secondary tabular-nums">{formatValue(slice.value)}</span>
+              <span className="text-ink-secondary tabular-nums">{sliceValue(slice)}</span>
             </li>
           );
         })}
@@ -168,14 +177,12 @@ export function DonutChart({
           </tr>
         </thead>
         <tbody>
-          {slices.flatMap((slice) =>
-            (slice.members && slice.members.length > 0 ? slice.members : [slice]).map((row) => (
-              <tr key={row.key}>
-                <th scope="row">{row.label}</th>
-                <td>{formatValue(row.value)}</td>
-              </tr>
-            )),
-          )}
+          {rows.map((row) => (
+            <tr key={row.key}>
+              <th scope="row">{row.label}</th>
+              <td>{rowValue(row)}</td>
+            </tr>
+          ))}
           {total > 0 ? (
             <tr>
               <th scope="row">Total</th>
@@ -186,6 +193,12 @@ export function DonutChart({
       </table>
     </div>
   );
+}
+
+function displayShares(items: readonly ShareDatum[], round: boolean): Map<string, number> {
+  if (!round) return new Map();
+  const rounded = roundSharesToTotal(items.map((item) => item.value));
+  return new Map(items.map((item, index) => [item.key, rounded[index]]));
 }
 
 function countMembers(slices: readonly ResolvedShare[]): number {

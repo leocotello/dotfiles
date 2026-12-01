@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Plus, SearchX } from "lucide-react";
 
+import { authHref } from "@/components/index";
 import { Button, Disclaimer, EmptyState, Skeleton } from "@/components/ui";
 import { getViewer } from "@/lib/auth";
 import type { CategorySlug } from "@/lib/domain/categories";
@@ -17,8 +18,12 @@ import {
   browseHref,
   browseQuery,
   clearFilters,
+  periodOf,
+  sortOf,
   toSearchParams,
 } from "./browse-params";
+import { rankingCaption } from "./as-of";
+import { AsOfNote } from "./as-of-note";
 import { BrowseResults } from "./browse-results";
 import { DiscoveryGridSkeleton } from "./discovery-card";
 
@@ -59,6 +64,13 @@ export async function BrowseView({ searchParams, category }: BrowseViewProps) {
     >
       {page.items.length ? (
         <div className="flex flex-col gap-8">
+          {sortOf(query) === "performance" ? (
+            <p className="-mb-4 text-xs text-ink-tertiary">
+              {rankingCaption(periodOf(query), page.items)}
+            </p>
+          ) : (
+            <AsOfNote items={page.items} className="-mb-4" />
+          )}
           <BrowseResults
             key={search}
             items={page.items}
@@ -99,7 +111,9 @@ async function NoResults({
         action={
           <div className="flex flex-wrap justify-center gap-2">
             <Button asChild leadingIcon={<Plus aria-hidden />}>
-              <Link href="/create">Create an index</Link>
+              <Link href={viewer ? "/create" : authHref("/sign-up", "/create")}>
+                Create an index
+              </Link>
             </Button>
             <Button asChild variant="outline">
               <Link href={BROWSE_PATH}>Browse all indices</Link>
@@ -153,8 +167,8 @@ async function NoResults({
 
 export function BrowseViewSkeleton() {
   return (
-    <div className="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start lg:gap-10">
-      <div aria-hidden className="hidden flex-col gap-6 lg:flex">
+    <div className="xl:grid xl:grid-cols-[15rem_minmax(0,1fr)] xl:items-start xl:gap-10">
+      <div aria-hidden className="hidden flex-col gap-6 xl:flex">
         <Skeleton className="h-5 w-16" />
         <div className="flex flex-wrap gap-1.5">
           {Array.from({ length: 9 }, (_, i) => (
@@ -168,7 +182,7 @@ export function BrowseViewSkeleton() {
       </div>
       <div className="flex min-w-0 flex-col gap-4">
         <div aria-hidden className="flex items-center gap-2">
-          <Skeleton className="h-10 w-28 lg:hidden" />
+          <Skeleton className="h-10 w-28 xl:hidden" />
           <Skeleton className="mr-auto h-4 w-20" />
           <Skeleton className="h-10 w-40" />
           <Skeleton className="h-10 w-24" />

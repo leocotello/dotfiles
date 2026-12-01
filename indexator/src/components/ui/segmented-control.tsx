@@ -23,7 +23,7 @@ export const segmentedItem = cva(
   {
     variants: {
       size: {
-        sm: "h-7 min-w-9 px-2.5 text-xs pointer-coarse:h-9 pointer-coarse:min-w-11",
+        sm: "h-7 min-w-9 px-2.5 text-xs pointer-coarse:h-11 pointer-coarse:min-w-11",
         md: "h-9 min-w-10 px-3 text-sm pointer-coarse:h-11 pointer-coarse:min-w-11",
       },
       /** Segments share the track's width equally and may get narrower than their usual minimum. */

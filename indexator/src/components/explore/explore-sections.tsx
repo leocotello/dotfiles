@@ -2,9 +2,9 @@ import Link from "next/link";
 import { Plus, TrendingUp } from "lucide-react";
 
 import {
+  authHref,
   IndexCard,
   IndexCardSkeleton,
-  IndexRankList,
   IndexRankListSkeleton,
   includesBacktest,
 } from "@/components/index";
@@ -18,10 +18,16 @@ import { BROWSE_PERIODS, browseHref, DEFAULT_RANKING_PERIOD } from "./browse-par
 import { CategoryTiles } from "./category-tiles";
 import { DiscoveryCarousel, DiscoveryGrid, DiscoveryGridSkeleton } from "./discovery-card";
 import { PeriodRanking } from "./explore-controls";
+import { TopPerformingList } from "./top-performing-list";
 
 const CAROUSEL_SIZE = 8;
 
-function NothingYet({ title }: { title: string }) {
+/** Guests go through sign-up first, then straight on to the builder. */
+function createHref(signedIn: boolean): string {
+  return signedIn ? "/create" : authHref("/sign-up", "/create");
+}
+
+function NothingYet({ title, signedIn }: { title: string; signedIn: boolean }) {
   return (
     <EmptyState
       framed
@@ -31,7 +37,7 @@ function NothingYet({ title }: { title: string }) {
       body="Publish an index of your own and it can appear here."
       action={
         <Button asChild size="sm" leadingIcon={<Plus aria-hidden />}>
-          <Link href="/create">Create an index</Link>
+          <Link href={createHref(signedIn)}>Create an index</Link>
         </Button>
       }
     />
@@ -53,7 +59,7 @@ export async function IndexCarouselSection({
       items={items}
       signedIn={viewer !== null}
       aria-label={label}
-      empty={<NothingYet title={`No ${label.toLowerCase()} yet`} />}
+      empty={<NothingYet title={`No ${label.toLowerCase()} yet`} signedIn={viewer !== null} />}
     />
   );
 }
@@ -62,7 +68,8 @@ export async function IndexCarouselSection({
 export async function EditorsPicksSection() {
   const viewer = await getViewer();
   const { items } = await listIndexCards({ isEditorPick: true, limit: 4 }, viewer);
-  if (items.length === 0) return <NothingYet title="No editor's picks yet" />;
+  if (items.length === 0)
+    return <NothingYet title="No editor's picks yet" signedIn={viewer !== null} />;
   const [lead, ...rest] = items;
   const detail = await getIndexDetail(lead.slug, viewer);
   const signedIn = viewer !== null;
@@ -105,10 +112,11 @@ export async function TopPerformingSection({
   return (
     <PeriodRanking value={period}>
       <div className="flex flex-col gap-3">
-        <IndexRankList
-          items={items}
-          empty={<NothingYet title="No track records to rank yet" />}
-        />
+        {items.length ? (
+          <TopPerformingList items={items} period={period} />
+        ) : (
+          <NothingYet title="No track records to rank yet" signedIn={viewer !== null} />
+        )}
         <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
           {backtest ? <Disclaimer preset="backtest" className="max-w-xl" /> : <span />}
           <Link
@@ -136,6 +144,8 @@ export function TopPerformingSkeleton() {
 export async function CategoriesSection() {
   const { categories } = await getSearchSuggestions(null, { scope: "categories", limit: 20 });
   return (
-    <CategoryTiles counts={new Map(categories.map((category) => [category.slug, category.indexCount]))} />
+    <CategoryTiles
+      counts={new Map(categories.map((category) => [category.slug, category.indexCount]))}
+    />
   );
 }

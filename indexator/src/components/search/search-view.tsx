@@ -1,8 +1,16 @@
 import Link from "next/link";
 import { ArrowRight, Plus, Search, SearchX } from "lucide-react";
 
+import { HOME_CURRENCY } from "@/components/explore/as-of";
+import { AsOfNote } from "@/components/explore/as-of-note";
 import { CategoryIcon } from "@/components/explore/category-tiles";
-import { createWithCompanyHref, IndexCover, IndexDataBadges, indexHref } from "@/components/index";
+import {
+  authHref,
+  createWithCompanyHref,
+  IndexCover,
+  IndexDataBadges,
+  indexHref,
+} from "@/components/index";
 import { UserListItem } from "@/components/social";
 import {
   Button,
@@ -164,7 +172,8 @@ export async function SearchView({ searchParams }: { searchParams: Promise<RawSe
                   </li>
                 ))}
               </ul>
-              <Disclaimer preset="standing" className="mt-3" />
+              <AsOfNote items={cards} className="mt-3" />
+              <Disclaimer preset="standing" className="mt-1" />
             </ResultGroup>
           ) : null}
 
@@ -303,7 +312,12 @@ function IndexResult({ index, query }: { index: IndexCardData; query: string }) 
       <div className="flex w-full items-center justify-between gap-2 pl-14 sm:w-auto sm:shrink-0 sm:flex-col sm:items-end sm:gap-1 sm:pl-0">
         {stats ? (
           <>
-            <Delta value={stats.periodReturn} suffix={stats.period} size="sm" />
+            <span className="flex items-baseline gap-1.5">
+              <Delta value={stats.periodReturn} suffix={stats.period} size="sm" />
+              {index.currency !== HOME_CURRENCY ? (
+                <span className="text-2xs text-ink-tertiary">{index.currency}</span>
+              ) : null}
+            </span>
             <IndexDataBadges index={index} className="relative z-10" />
           </>
         ) : (
@@ -409,7 +423,8 @@ function Suggestions({
               </li>
             ))}
           </ul>
-          <Disclaimer preset="standing" className="mt-3" />
+          <AsOfNote items={cards} className="mt-3" />
+          <Disclaimer preset="standing" className="mt-1" />
         </ResultGroup>
       ) : null}
       {suggestions.categories.length ? (
@@ -473,7 +488,9 @@ async function NoResults({
               <Link href="/explore/all">Browse all indices</Link>
             </Button>
             <Button asChild variant="outline" leadingIcon={<Plus aria-hidden />}>
-              <Link href="/create">Create an index</Link>
+              <Link href={viewer ? "/create" : authHref("/sign-up", "/create")}>
+                Create an index
+              </Link>
             </Button>
           </div>
         }

@@ -2,6 +2,7 @@ import { LayoutGrid, Share2 } from "lucide-react";
 
 import { Sparkline } from "@/components/charts";
 import {
+  CardReturns,
   IndexCover,
   IndexDataBadges,
   IndexStatusBadges,
@@ -12,7 +13,6 @@ import { CreatorChip, FollowIndexButton, SaveButton } from "@/components/social"
 import {
   Card,
   CardLink,
-  Delta,
   EmptyState,
   HorizontalScroller,
   IconButton,
@@ -21,6 +21,8 @@ import {
 import type { IndexCardData } from "@/lib/indices/types";
 import { cn } from "@/lib/utils/cn";
 import { formatCompactCount, formatIndexLevel, pluralize } from "@/lib/utils/format";
+
+import { sinceLabel } from "./as-of";
 
 const above = "relative z-10";
 
@@ -46,6 +48,7 @@ export function DiscoveryCard({
   const Heading = headingLevel;
   const { stats } = index;
   const actionable = index.status !== "draft";
+  const since = stats?.period === "ALL" ? sinceLabel(index.effectiveStart) : null;
   return (
     <Card
       interactive
@@ -57,7 +60,7 @@ export function DiscoveryCard({
       <div className="flex items-start gap-3 px-4 pt-4">
         <IndexCover icon={index.icon} color={index.color} size="md" />
         <div className="min-w-0 flex-1">
-          <Heading className="display-xs text-ink line-clamp-2 break-words">
+          <Heading className="line-clamp-2 display-xs break-words text-ink">
             <CardLink href={indexHref(index)}>{index.name}</CardLink>
           </Heading>
           <CreatorChip
@@ -79,21 +82,23 @@ export function DiscoveryCard({
       </div>
 
       {index.tagline ? (
-        <p className="text-ink-secondary mt-3 line-clamp-2 px-4 text-sm text-pretty">
+        <p className="mt-3 line-clamp-2 px-4 text-sm text-pretty text-ink-secondary">
           {index.tagline}
         </p>
       ) : null}
       <IndexStatusBadges index={index} className={cn(above, "mt-3 px-4")} />
       <div aria-hidden className="min-h-4 flex-1" />
 
-      <div className="border-line flex flex-col gap-2 border-t px-4 pt-3 pb-3">
+      <div className="flex flex-col gap-2 border-t border-line px-4 pt-3 pb-3">
         {stats ? (
           <div className="flex items-end justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-ink text-lg leading-tight font-medium tabular-nums">
-                {formatIndexLevel(stats.value)}
+              <p className="text-lg leading-tight font-medium text-ink tabular-nums">
+                {formatIndexLevel(stats.value)}{" "}
+                <span className="text-xs font-normal text-ink-tertiary">{index.currency}</span>
               </p>
-              <Delta value={stats.periodReturn} suffix={stats.period} size="sm" />
+              <CardReturns stats={stats} />
+              {since ? <p className="text-xs text-ink-tertiary">{since}</p> : null}
             </div>
             <Sparkline
               values={index.sparkline}
@@ -104,10 +109,10 @@ export function DiscoveryCard({
             />
           </div>
         ) : (
-          <p className="text-ink-tertiary py-2 text-sm">No track record yet</p>
+          <p className="py-2 text-sm text-ink-tertiary">No track record yet</p>
         )}
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-          <p className="text-ink-tertiary flex flex-wrap items-center gap-x-1.5 text-xs">
+          <p className="flex flex-wrap items-center gap-x-1.5 text-xs text-ink-tertiary">
             <span>{pluralize(index.constituentsCount, "company", "companies")}</span>
             <span aria-hidden>·</span>
             <span>
@@ -120,7 +125,7 @@ export function DiscoveryCard({
       </div>
 
       {actionable ? (
-        <div className={cn(above, "border-line flex items-center gap-2 border-t px-4 py-2.5")}>
+        <div className={cn(above, "flex items-center gap-2 border-t border-line px-4 py-2.5")}>
           <FollowIndexButton
             indexId={index.id}
             following={index.viewer.following}
@@ -153,7 +158,7 @@ export function DiscoveryCardSkeleton({ className }: { className?: string }) {
   return (
     <div
       aria-hidden
-      className={cn("border-line bg-surface flex h-full flex-col rounded-xl border", className)}
+      className={cn("flex h-full flex-col rounded-xl border border-line bg-surface", className)}
     >
       <div className="flex items-start gap-3 px-4 pt-4">
         <Skeleton className="size-11 rounded-lg" />
@@ -166,7 +171,7 @@ export function DiscoveryCardSkeleton({ className }: { className?: string }) {
         <Skeleton className="h-3.5 w-full" />
         <Skeleton className="h-3.5 w-4/5" />
       </div>
-      <div className="border-line mt-4 flex flex-col gap-2 border-t px-4 pt-3 pb-3">
+      <div className="mt-4 flex flex-col gap-2 border-t border-line px-4 pt-3 pb-3">
         <div className="flex items-end justify-between gap-3">
           <div className="flex flex-col gap-1.5">
             <Skeleton className="h-5 w-20" />
@@ -176,7 +181,7 @@ export function DiscoveryCardSkeleton({ className }: { className?: string }) {
         </div>
         <Skeleton className="h-4 w-1/2" />
       </div>
-      <div className="border-line flex items-center justify-between border-t px-4 py-2.5">
+      <div className="flex items-center justify-between border-t border-line px-4 py-2.5">
         <Skeleton className="h-8 w-20" />
         <Skeleton className="size-8" />
       </div>

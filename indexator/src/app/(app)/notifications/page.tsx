@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function NotificationsPage() {
   return (
-    <PageContainer width="narrow" className="gap-6 lg:gap-8">
+    <PageContainer className="gap-6 *:max-w-2xl lg:gap-8">
       <PageHeader
         title="Notifications"
         description="Activity around you and your indices."

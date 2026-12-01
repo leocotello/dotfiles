@@ -6,6 +6,10 @@
  * roadmap honestly and so gating a feature later is a one-line change: set its `enforced` flag to
  * `true` and `can()` (see `entitlements.ts`) starts requiring the plan.
  *
+ * The Plans page prints every label and description under "Free for everyone today", so each one
+ * must describe something the app really does now. When a feature grows, extend its description
+ * then; never describe what is only planned.
+ *
  * Pure constants: safe to import from client code and from the database schema.
  */
 
@@ -65,7 +69,7 @@ export const FEATURES = {
   /* ------------------------------------- Pro ------------------------------------ */
   advanced_historical_analysis: {
     label: "Advanced historical analysis",
-    description: "Volatility, drawdowns, best and worst days and longer look-back periods.",
+    description: "Volatility, maximum drawdown and returns over periods of up to five years.",
     plan: "pro",
     enforced: false,
   },
@@ -84,7 +88,7 @@ export const FEATURES = {
   },
   advanced_weighting: {
     label: "Advanced weighting methods",
-    description: "Additional weighting schemes beyond equal, custom and market-cap weights.",
+    description: "Set your own weight for every company or weight by market capitalisation.",
     plan: "pro",
     enforced: false,
   },
@@ -102,13 +106,13 @@ export const FEATURES = {
   },
   export: {
     label: "Export",
-    description: "Download index composition and history as CSV.",
+    description: "Download the composition and daily history of the indices you own as CSV.",
     plan: "pro",
     enforced: false,
   },
   advanced_alerts: {
-    label: "Advanced alerts",
-    description: "Finer-grained alerts about the indices and creators you follow.",
+    label: "Alert preferences",
+    description: "Choose, type by type, which activity on your indices and follows notifies you.",
     plan: "pro",
     enforced: false,
   },
@@ -128,7 +132,7 @@ export const FEATURES = {
   },
   audience_analytics: {
     label: "Advanced audience analytics",
-    description: "Understand who views, follows and saves your indices.",
+    description: "See how many people view, follow, like and save each of your indices.",
     plan: "creator",
     enforced: false,
   },

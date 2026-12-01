@@ -251,6 +251,8 @@ export function CompaniesStep({ state, dispatch, reference }: StepProps) {
             aria-controls="company-results"
             autoComplete="off"
             enterKeyHint="search"
+            // The custom clear button replaces the browser's own, which would sit beside it.
+            inputClassName="[&::-webkit-search-cancel-button]:appearance-none"
             leading={<Search aria-hidden />}
             trailing={
               query.q ? (

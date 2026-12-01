@@ -26,11 +26,7 @@ import { pluralize } from "@/lib/utils/format";
 
 import { CategoryIcon } from "../explore/category-tiles";
 import { Highlight } from "./highlight";
-import {
-  markReturningFocus,
-  OPEN_PALETTE_EVENT,
-  type OpenPaletteDetail,
-} from "./palette-events";
+import { markReturningFocus, OPEN_PALETTE_EVENT, type OpenPaletteDetail } from "./palette-events";
 import { addRecentSearch, readRecentSearches, writeRecentSearches } from "./recent-searches";
 
 const DEBOUNCE_MS = 150;
@@ -68,8 +64,9 @@ function isSearchLinkClick(event: MouseEvent): boolean {
   return Boolean(target?.closest('header a[href="/search"]'));
 }
 
+// Tertiary meta text is too faint on the selected row's fill (< 4.5:1); it steps up to secondary there.
 const itemClass =
-  "flex min-h-12 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-base text-ink outline-none select-none data-[selected=true]:bg-fill-hover data-[disabled=true]:cursor-default data-[disabled=true]:opacity-60";
+  "flex min-h-12 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-base text-ink outline-none select-none data-[selected=true]:bg-fill-hover data-[selected=true]:[&_.text-ink-tertiary]:text-ink-secondary data-[disabled=true]:cursor-default data-[disabled=true]:opacity-60";
 
 const groupClass =
   "px-2 pb-2 [&_[cmdk-group-heading]]:eyebrow [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-ink-tertiary";
@@ -213,7 +210,7 @@ export function CommandPalette() {
         aria-keyshortcuts="Meta+K Control+K"
         aria-haspopup="dialog"
         data-slot="search-trigger"
-        className="focus-ring group border-line bg-surface text-ink-tertiary duration-fast hover:border-line-strong flex h-10 w-full max-w-md items-center gap-2.5 rounded-lg border px-3 text-left text-base shadow-xs transition-colors"
+        className="group flex h-10 w-full max-w-md items-center gap-2.5 rounded-lg border border-line bg-surface px-3 text-left text-base text-ink-tertiary shadow-xs focus-ring transition-colors duration-fast hover:border-line-strong"
       >
         <Search aria-hidden className="size-[1.125rem] shrink-0" />
         <span className="flex-1 truncate">Search indices, companies and people</span>
@@ -240,10 +237,10 @@ export function CommandPalette() {
               target.focus({ preventScroll: true });
             }}
             className={cn(
-              "z-modal bg-raised text-ink fixed inset-0 flex flex-col outline-none",
-              "pt-safe animate-fade-in sm:pt-0",
-              "sm:border-line sm:inset-x-4 sm:top-[10vh] sm:bottom-auto sm:mx-auto sm:max-h-[min(36rem,80vh)] sm:w-auto sm:max-w-xl sm:rounded-2xl sm:border sm:shadow-lg",
-              "sm:animate-pop-in data-[state=closed]:animate-fade-out",
+              "fixed inset-0 z-modal flex flex-col bg-raised text-ink outline-none",
+              "animate-fade-in pt-safe sm:pt-0",
+              "sm:inset-x-4 sm:top-[10vh] sm:bottom-auto sm:mx-auto sm:max-h-[min(36rem,80vh)] sm:w-auto sm:max-w-xl sm:rounded-2xl sm:border sm:border-line sm:shadow-lg",
+              "data-[state=closed]:animate-fade-out sm:animate-pop-in",
             )}
           >
             <DialogPrimitive.Title className="sr-only">Search Indexator</DialogPrimitive.Title>
@@ -253,15 +250,15 @@ export function CommandPalette() {
               label="Search indices, companies, creators and categories"
               className="flex min-h-0 flex-1 flex-col"
             >
-              <div className="border-line flex h-14 shrink-0 items-center gap-2 border-b px-4">
-                <Search aria-hidden className="text-ink-tertiary size-5 shrink-0" />
+              <div className="flex h-14 shrink-0 items-center gap-2 border-b border-line px-4">
+                <Search aria-hidden className="size-5 shrink-0 text-ink-tertiary" />
                 <Command.Input
                   value={query}
                   onValueChange={setQuery}
                   placeholder="Search indices, companies and people"
                   aria-label="Search"
                   maxLength={200}
-                  className="text-ink placeholder:text-ink-tertiary h-full min-w-0 flex-1 bg-transparent text-base outline-none pointer-coarse:text-[1rem]"
+                  className="h-full min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-ink-tertiary pointer-coarse:text-[1rem]"
                 />
                 {status === "loading" ? <Spinner size="sm" label="Searching" /> : null}
                 {query ? (
@@ -269,12 +266,12 @@ export function CommandPalette() {
                     type="button"
                     onClick={() => setQuery("")}
                     aria-label="Clear search"
-                    className="focus-ring hit-area text-ink-tertiary hover:text-ink inline-flex size-8 items-center justify-center rounded-full"
+                    className="hit-area inline-flex size-8 items-center justify-center rounded-full text-ink-tertiary focus-ring hover:text-ink"
                   >
                     <X aria-hidden className="size-4" />
                   </button>
                 ) : null}
-                <DialogPrimitive.Close className="focus-ring text-accent-ink inline-flex min-h-11 items-center rounded-md px-2 text-base font-medium sm:hidden">
+                <DialogPrimitive.Close className="inline-flex min-h-11 items-center rounded-md px-2 text-base font-medium text-accent-ink focus-ring sm:hidden">
                   Cancel
                 </DialogPrimitive.Close>
               </div>
@@ -290,15 +287,17 @@ export function CommandPalette() {
                 )}
               >
                 {status === "error" ? (
-                  <div className="text-ink-secondary flex items-start gap-2 px-5 pt-4 pb-2 text-sm">
-                    <TriangleAlert aria-hidden className="text-warning mt-0.5 size-4 shrink-0" />
-                    <span>Search is not responding right now. You can still open the full results page.</span>
+                  <div className="flex items-start gap-2 px-5 pt-4 pb-2 text-sm text-ink-secondary">
+                    <TriangleAlert aria-hidden className="mt-0.5 size-4 shrink-0 text-warning" />
+                    <span>
+                      Search is not responding right now. You can still open the full results page.
+                    </span>
                   </div>
                 ) : null}
                 {noMatches ? (
                   <div className="px-5 pt-4 pb-2 text-sm">
-                    <p className="text-ink font-medium">No matches for “{typed}”</p>
-                    <p className="text-ink-secondary mt-1">
+                    <p className="font-medium text-ink">No matches for “{typed}”</p>
+                    <p className="mt-1 text-ink-secondary">
                       Try a company name, a ticker such as NVDA, or a theme like energy.
                     </p>
                   </div>
@@ -313,14 +312,14 @@ export function CommandPalette() {
                         onSelect={() => setQuery(entry)}
                         className={itemClass}
                       >
-                        <Clock aria-hidden className="text-ink-tertiary size-4 shrink-0" />
+                        <Clock aria-hidden className="size-4 shrink-0 text-ink-tertiary" />
                         <span className="min-w-0 flex-1 truncate">{entry}</span>
                       </Command.Item>
                     ))}
                     <Command.Item
                       value="recent:clear"
                       onSelect={clearRecent}
-                      className={cn(itemClass, "text-ink-secondary min-h-11 text-sm")}
+                      className={cn(itemClass, "min-h-11 text-sm text-ink-secondary")}
                     >
                       <X aria-hidden className="size-4 shrink-0" />
                       Clear recent searches
@@ -351,7 +350,7 @@ export function CommandPalette() {
                           <span className="block truncate font-medium">
                             <Highlight text={index.name} query={matchQuery} />
                           </span>
-                          <span className="text-ink-tertiary block truncate text-xs">
+                          <span className="block truncate text-xs text-ink-tertiary">
                             {index.creator.displayName} ·{" "}
                             {isCategorySlug(index.category)
                               ? categoryName(index.category)
@@ -359,9 +358,9 @@ export function CommandPalette() {
                           </span>
                         </span>
                         {index.status === "draft" ? (
-                          <span className="text-warning text-xs font-medium">Draft</span>
+                          <span className="text-xs font-medium text-warning">Draft</span>
                         ) : index.visibility === "private" ? (
-                          <span className="text-ink-tertiary text-xs font-medium">Private</span>
+                          <span className="text-xs font-medium text-ink-tertiary">Private</span>
                         ) : null}
                       </Command.Item>
                     ))}
@@ -380,14 +379,14 @@ export function CommandPalette() {
                         onSelect={() => go(`/stocks/${encodeURIComponent(company.symbol)}`)}
                         className={itemClass}
                       >
-                        <span className="border-line bg-sunken text-ink inline-flex h-8 min-w-14 shrink-0 items-center justify-center rounded-md border px-1.5 font-mono text-xs font-medium">
+                        <span className="inline-flex h-8 min-w-14 shrink-0 items-center justify-center rounded-md border border-line bg-sunken px-1.5 font-mono text-xs font-medium text-ink">
                           <Highlight text={company.ticker} query={matchQuery} />
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block truncate font-medium">
                             <Highlight text={company.name} query={matchQuery} />
                           </span>
-                          <span className="text-ink-tertiary block truncate text-xs">
+                          <span className="block truncate text-xs text-ink-tertiary">
                             {company.matchedAlias ? `Also known as ${company.matchedAlias} · ` : ""}
                             {company.exchange.code} · {countryName(company.country)} ·{" "}
                             {company.sector}
@@ -418,7 +417,7 @@ export function CommandPalette() {
                           <span className="block truncate font-medium">
                             <Highlight text={creator.displayName} query={matchQuery} />
                           </span>
-                          <span className="text-ink-tertiary block truncate text-xs">
+                          <span className="block truncate text-xs text-ink-tertiary">
                             @<Highlight text={creator.username} query={matchQuery} />
                           </span>
                         </span>
@@ -442,7 +441,7 @@ export function CommandPalette() {
                         <span className="min-w-0 flex-1 truncate font-medium">
                           <Highlight text={category.name} query={matchQuery} />
                         </span>
-                        <span className="text-ink-tertiary text-xs tabular-nums">
+                        <span className="text-xs text-ink-tertiary tabular-nums">
                           {pluralize(category.indexCount, "index", "indices")}
                         </span>
                       </Command.Item>
@@ -457,11 +456,9 @@ export function CommandPalette() {
                       onSelect={() => go(searchHref(typed))}
                       className={itemClass}
                     >
-                      <Search aria-hidden className="text-ink-tertiary size-4 shrink-0" />
-                      <span className="min-w-0 flex-1 truncate">
-                        See all results for “{typed}”
-                      </span>
-                      <ArrowRight aria-hidden className="text-ink-tertiary size-4 shrink-0" />
+                      <Search aria-hidden className="size-4 shrink-0 text-ink-tertiary" />
+                      <span className="min-w-0 flex-1 truncate">See all results for “{typed}”</span>
+                      <ArrowRight aria-hidden className="size-4 shrink-0 text-ink-tertiary" />
                     </Command.Item>
                   </Command.Group>
                 ) : (
@@ -473,7 +470,7 @@ export function CommandPalette() {
                         onSelect={() => go(action.href, false)}
                         className={itemClass}
                       >
-                        <action.icon aria-hidden className="text-ink-tertiary size-4 shrink-0" />
+                        <action.icon aria-hidden className="size-4 shrink-0 text-ink-tertiary" />
                         <span className="min-w-0 flex-1 truncate">{action.label}</span>
                       </Command.Item>
                     ))}
@@ -481,7 +478,7 @@ export function CommandPalette() {
                 )}
               </Command.List>
 
-              <div className="border-line text-ink-tertiary hidden shrink-0 items-center gap-4 border-t px-4 py-2.5 text-xs sm:flex">
+              <div className="hidden shrink-0 items-center gap-4 border-t border-line px-4 py-2.5 text-xs text-ink-tertiary sm:flex">
                 <span className="flex items-center gap-1">
                   <Kbd>↑</Kbd>
                   <Kbd>↓</Kbd> to move
@@ -500,4 +497,3 @@ export function CommandPalette() {
     </>
   );
 }
-

@@ -135,6 +135,10 @@ function IndexCard({ card }: { card: IndexCardData }) {
   const lineColour = rising ? C.gain : C.loss;
   const name = card.name.length > 60 ? `${card.name.slice(0, 58)}…` : card.name;
   const tagline = card.tagline.length > 120 ? `${card.tagline.slice(0, 118)}…` : card.tagline;
+  // Names have no per-word limit: a long unbroken word gets a smaller size, and anything longer
+  // still breaks inside the column instead of running under the figures.
+  const longestWord = Math.max(...name.split(/\s+/).map((word) => word.length));
+  const titleSize = longestWord > 16 ? 52 : name.length > 34 || longestWord > 12 ? 68 : 84;
 
   return (
     <div
@@ -154,6 +158,8 @@ function IndexCard({ card }: { card: IndexCardData }) {
             display: "flex",
             flexDirection: "column",
             flex: 1,
+            minWidth: 0,
+            overflow: "hidden",
             justifyContent: "space-between",
           }}
         >
@@ -164,9 +170,10 @@ function IndexCard({ card }: { card: IndexCardData }) {
             <span
               style={{
                 fontFamily: "Instrument Serif",
-                fontSize: name.length > 34 ? 68 : 84,
+                fontSize: titleSize,
                 lineHeight: 1.02,
                 color: C.ink,
+                wordBreak: "break-word",
               }}
             >
               {name}
@@ -213,7 +220,7 @@ function IndexCard({ card }: { card: IndexCardData }) {
                 {formatSignedPercent(figure, 1)}
               </span>
               <span style={{ fontSize: 22, color: C.inkTertiary }}>
-                {`Level ${formatIndexLevel(stats.value)} · as of ${formatDate(stats.asOf)}`}
+                {`Level ${formatIndexLevel(stats.value)} ${card.currency} · as of ${formatDate(stats.asOf)}`}
               </span>
             </div>
           ) : (

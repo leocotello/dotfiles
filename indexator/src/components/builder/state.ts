@@ -4,7 +4,7 @@
  * state and the client wizard runs it in a `useReducer`.
  */
 
-import { getCategory, DEFAULT_CATEGORY_SLUG, type CategorySlug } from "@/lib/domain/categories";
+import { getCategory, type CategorySlug } from "@/lib/domain/categories";
 import { DEFAULT_INDEX_COLOR, type IndexColor } from "@/lib/domain/colors";
 import { DEFAULT_INDEX_CURRENCY, type IndexCurrency } from "@/lib/domain/currencies";
 import { DEFAULT_BENCHMARK_ID, isBenchmarkId, type BenchmarkId } from "@/lib/domain/benchmarks";
@@ -536,7 +536,8 @@ function metadataPayload(state: BuilderState) {
     name: state.name,
     tagline: state.tagline,
     thesis: state.thesis,
-    category: state.category ?? DEFAULT_CATEGORY_SLUG,
+    // `null` until the user chooses one: a draft may be saved without it, publishing may not.
+    category: state.category,
     tags: state.tags,
     icon: state.icon,
     color: state.color,

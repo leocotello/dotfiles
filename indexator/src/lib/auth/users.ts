@@ -228,11 +228,10 @@ export async function createUser(
     passwordHash = await hashPassword(password.data);
   }
 
-  if (await findUserByEmail(email.data, executor)) {
-    return { ok: false, field: "email", error: "An account with these details cannot be created." };
-  }
-
-  let username: string;
+  // The username is judged before the e-mail address: usernames are public anyway, and a taken
+  // one must be refused the same way whether or not the address is registered. Otherwise the
+  // difference would reveal registered addresses without ever creating an account.
+  let requestedUsername: string | null = null;
   if (input.username !== undefined) {
     const parsed = newUsernameSchema.safeParse(input.username);
     if (!parsed.success) {
@@ -241,10 +240,15 @@ export async function createUser(
     if (await isUsernameTaken(parsed.data, executor)) {
       return { ok: false, field: "username", error: "This username is already taken." };
     }
-    username = parsed.data;
-  } else {
-    username = await suggestUsername(displayName.data || email.data, executor);
+    requestedUsername = parsed.data;
   }
+
+  if (await findUserByEmail(email.data, executor)) {
+    return { ok: false, field: "email", error: "An account with these details cannot be created." };
+  }
+
+  const username =
+    requestedUsername ?? (await suggestUsername(displayName.data || email.data, executor));
 
   try {
     const [user] = await withWriteLock(() =>

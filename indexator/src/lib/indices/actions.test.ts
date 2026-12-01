@@ -83,6 +83,7 @@ describe("index actions", () => {
       visibility: await actions.setVisibilityAction({ id: privateIndex.id, visibility: "public" }),
       update: await actions.updatePublishedIndexAction({
         ...draftInput(f),
+        category: "technology",
         id: privateIndex.id,
         constituents: draftInput(f).constituents ?? [],
         weightingMethod: "equal",

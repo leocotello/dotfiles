@@ -96,6 +96,35 @@ describe("searchAll", () => {
     expect(app.companies.map((item) => item.ticker)).toEqual(["APPN", "AAPL"]);
   });
 
+  it("finds companies by the name of their exchange, below name and ticker matches", async () => {
+    const tickers = async (query: string) =>
+      (await searchAll(query, null, { scope: "companies", limit: 20 })).companies.map(
+        (item) => `${item.ticker}.${item.exchange.mic}`,
+      );
+    // A group name lists every venue of the group; a city or the full name lists that venue.
+    const euronext = await tickers("Euronext");
+    expect(euronext.length).toBeGreaterThan(0);
+    expect(euronext.every((symbol) => /\.(XPAR|XAMS|XBRU|XLIS|XMIL|XDUB|XOSL)$/.test(symbol))).toBe(
+      true,
+    );
+    expect(euronext).toContain("GLE.XPAR");
+    expect(euronext).toContain("ASML.XAMS");
+    for (const query of ["Paris", "Euronext Paris", "euronext  PARIS"]) {
+      const paris = await tickers(query);
+      expect(paris, query).toContain("GLE.XPAR");
+      expect(
+        paris.every((symbol) => symbol.endsWith(".XPAR")),
+        query,
+      ).toBe(true);
+    }
+    expect(await tickers("London Stock Exchange")).toContain("SHEL.XLON");
+    // Codes and MICs still work, and generic words alone name no exchange.
+    expect(await tickers("xpar")).toContain("GLE.XPAR");
+    expect(await tickers("stock exchange")).toEqual([]);
+    // A real name match outranks the exchange match.
+    expect((await tickers("Shell"))[0]).toBe("SHEL.XLON");
+  });
+
   it("is accent- and case-insensitive, also on aliases", async () => {
     expect(
       (await searchAll("SOCIETE generale", null)).companies.map((item) => item.ticker),

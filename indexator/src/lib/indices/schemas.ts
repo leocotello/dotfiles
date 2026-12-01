@@ -142,11 +142,15 @@ const metadataShape = {
   eligibility: eligibilitySchema.nullish(),
 };
 
-/** `saveDraft`: omit `id` to create a draft, pass it to update one. */
+/**
+ * `saveDraft`: omit `id` to create a draft, pass it to update one. `category: null` = not chosen
+ * yet; such a draft can be saved but not published.
+ */
 export const indexDraftSchema = z
   .object({
     id: idSchema.optional(),
     ...metadataShape,
+    category: categorySlugSchema.nullable(),
     constituents: constituentsSchema.default([]),
     weightingMethod: weightingMethodSchema.default(DEFAULT_WEIGHTING_METHOD),
     rebalanceFrequency: rebalanceFrequencySchema.default(DEFAULT_REBALANCE_FREQUENCY),
@@ -175,6 +179,12 @@ export const indexUpdateSchema = z
   .object({
     id: idSchema,
     ...metadataShape,
+    // The builder's state allows "not chosen" (drafts); a published index always has a category.
+    category: categorySlugSchema.nullable().transform((value, ctx) => {
+      if (value !== null) return value;
+      ctx.issues.push({ code: "custom", message: "Choose a category.", input: value });
+      return z.NEVER;
+    }),
     constituents: constituentsSchema.min(
       MIN_PUBLISH_CONSTITUENTS,
       `A published index needs at least ${MIN_PUBLISH_CONSTITUENTS} companies.`,

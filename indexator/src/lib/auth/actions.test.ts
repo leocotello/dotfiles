@@ -4,7 +4,7 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { db, outboxEmails, rateLimits, sessions, users } from "@/lib/db";
 import { prepareDefaultTestDb } from "@/lib/db/testing";
 
-import { rateLimit } from "./rate-limit";
+import { hashedKey, rateLimit } from "./rate-limit";
 import { sha256Hex } from "./tokens";
 import { createUser } from "./users";
 
@@ -18,6 +18,7 @@ const request = vi.hoisted(() => ({
   ip: "198.51.100.1",
   cookie: null as string | null,
   theme: null as string | null,
+  resetToken: null as string | null,
   afterTasks: [] as (() => unknown)[],
 }));
 
@@ -34,6 +35,10 @@ vi.mock("./cookies", () => ({
   setThemeCookie: async (stored: { theme?: string } | null) => {
     request.theme = stored?.theme ?? "default";
   },
+  readPasswordResetToken: async () => request.resetToken,
+  deletePasswordResetCookie: async () => {
+    request.resetToken = null;
+  },
   tryCookieWrite: async (write: () => Promise<void>) => write(),
 }));
 vi.mock("next/navigation", () => ({
@@ -47,7 +52,7 @@ vi.mock("next/server", () => ({
 }));
 vi.mock("next/cache", async (importOriginal) => ({
   ...(await importOriginal<typeof import("next/cache")>()),
-  revalidatePath: vi.fn(),
+  updateTag: vi.fn(),
 }));
 
 import * as actions from "./actions";
@@ -91,6 +96,7 @@ beforeEach(async () => {
   request.ip = "198.51.100.1";
   request.cookie = null;
   request.theme = null;
+  request.resetToken = null;
   request.afterTasks.length = 0;
   await db.delete(rateLimits);
   await db.delete(sessions);
@@ -154,7 +160,7 @@ describe("signInAction", () => {
     expect(stored.some((row) => row.id === request.cookie)).toBe(false);
   });
 
-  it("locks an address after 8 failed attempts, even for the right password", async () => {
+  it("throttles guessing per address and network without locking the owner out", async () => {
     const attempt = (password: string, email = "member@test.example") =>
       outcome(actions.signInAction(null, form({ email, password })));
     for (let n = 0; n < 8; n += 1) {
@@ -162,12 +168,13 @@ describe("signInAction", () => {
         error: "Incorrect email or password.",
       });
     }
+    // The guessing network is stopped for this address, even with the right password…
     const locked = await attempt(PASSWORD);
     expect(locked).toMatchObject({ ok: false });
     expect((locked as { error: string }).error).toMatch(/Too many attempts/);
     expect(request.cookie).toBeNull();
 
-    // The lock is per address (other accounts still work from the same network)…
+    // …but other accounts still work from it…
     const other = await createUser({
       email: "other@test.example",
       displayName: "Other",
@@ -176,7 +183,12 @@ describe("signInAction", () => {
     expect(other.ok).toBe(true);
     expect(await attempt(PASSWORD, "other@test.example")).toEqual({ redirectedTo: "/" });
 
-    // …and a network that keeps guessing across addresses is stopped as a whole (30 per 15 min).
+    // …and the owner, on their own connection, still gets in.
+    request.cookie = null;
+    request.ip = "203.0.113.50";
+    expect(await attempt(PASSWORD)).toEqual({ redirectedTo: "/" });
+
+    // A network that keeps guessing across addresses is stopped as a whole (30 per 15 min).
     request.ip = "198.51.100.77";
     for (let n = 0; n < 30; n += 1) {
       await rateLimit("sign-in:ip:198.51.100.77", { limit: 30, windowSeconds: 15 * 60 });
@@ -185,6 +197,59 @@ describe("signInAction", () => {
       /Too many attempts/,
     );
   }, 30_000);
+
+  it("caps attempts per account across networks, far above a handful of wrong passwords", async () => {
+    const attempt = (password: string) =>
+      outcome(actions.signInAction(null, form({ email: "member@test.example", password })));
+    // Guesses spread over many networks: none of them reaches its own limit.
+    const emailKey = hashedKey("sign-in:email", "member@test.example");
+    for (let n = 0; n < 99; n += 1) {
+      await rateLimit(emailKey, { limit: 100, windowSeconds: 15 * 60 });
+    }
+    request.ip = "203.0.113.60";
+    expect(await attempt(PASSWORD)).toEqual({ redirectedTo: "/" });
+    request.cookie = null;
+    expect(((await attempt(PASSWORD)) as { error: string }).error).toMatch(/Too many attempts/);
+  });
+
+  it("without a known network address, eight wrong passwords lock nobody out", async () => {
+    request.ip = "unknown";
+    const attempt = (password: string) =>
+      outcome(actions.signInAction(null, form({ email: "member@test.example", password })));
+    for (let n = 0; n < 9; n += 1) {
+      expect(await attempt("guess number one")).toMatchObject({
+        error: "Incorrect email or password.",
+      });
+    }
+    expect(await attempt(PASSWORD)).toEqual({ redirectedTo: "/" });
+  }, 30_000);
+});
+
+describe("signUpAction", () => {
+  it("refuses a taken username the same way whether or not the e-mail is registered", async () => {
+    const taken = await createUser({
+      email: "taken-name@test.example",
+      displayName: "Taken",
+      username: "taken_name",
+      password: PASSWORD,
+    });
+    expect(taken.ok).toBe(true);
+    const signUp = (email: string) =>
+      outcome(
+        actions.signUpAction(
+          null,
+          form({ email, password: PASSWORD, displayName: "Probe", username: "taken_name" }),
+        ),
+      );
+    const registered = await signUp("member@test.example");
+    const unregistered = await signUp("nobody-here@test.example");
+    expect(registered).toEqual(unregistered);
+    expect(registered).toMatchObject({
+      ok: false,
+      fieldErrors: { username: ["This username is already taken."] },
+    });
+    expect(request.cookie).toBeNull();
+  });
 });
 
 describe("password recovery", () => {
@@ -210,16 +275,24 @@ describe("password recovery", () => {
       actions.signInAction(null, form({ email: "member@test.example", password: PASSWORD })),
     );
     const before = request.cookie;
-    const fields = { token, password: "brand new secret 7", confirmPassword: "brand new secret 7" };
+    const fields = { password: "brand new secret 7", confirmPassword: "brand new secret 7" };
+    // Without the cookie the mailed link sets, nothing can be reset: a token in the form is ignored.
+    expect(
+      await outcome(actions.resetPasswordAction(null, form({ ...fields, token }))),
+    ).toMatchObject({ ok: false, error: expect.stringMatching(/invalid or has expired/) });
+    request.resetToken = token;
     expect(await outcome(actions.resetPasswordAction(null, form(fields)))).toEqual({
       redirectedTo: "/",
     });
+    expect(request.resetToken).toBeNull();
     expect(request.cookie).not.toBe(before);
     const live = await db.select({ id: sessions.id }).from(sessions);
     expect(live.map((row) => row.id)).toEqual([sha256Hex(request.cookie ?? "")]);
 
+    request.resetToken = token;
     const again = await outcome(actions.resetPasswordAction(null, form(fields)));
     expect(again).toMatchObject({ ok: false });
+    expect(request.resetToken).toBeNull();
     expect((again as { error: string }).error).toMatch(/invalid or has expired/);
 
     const [row] = await db.select().from(users).where(eq(users.id, userId));
@@ -232,11 +305,9 @@ describe("password recovery", () => {
     await flushAfter();
     const [mail] = await db.select().from(outboxEmails);
     const fresh = mail.bodyText.match(/\/reset-password\/([A-Za-z0-9_-]+)/)?.[1] ?? "";
+    request.resetToken = fresh;
     await outcome(
-      actions.resetPasswordAction(
-        null,
-        form({ token: fresh, password: PASSWORD, confirmPassword: PASSWORD }),
-      ),
+      actions.resetPasswordAction(null, form({ password: PASSWORD, confirmPassword: PASSWORD })),
     );
   });
 

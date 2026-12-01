@@ -162,6 +162,17 @@ describe("listSecurities", () => {
     expect((await listSecurities({ q: "100%" }, t.db)).total).toBe(0);
   });
 
+  it("lists an exchange's securities when the text names it, after text matches", async () => {
+    expect(symbols(await listSecurities({ q: "Euronext Paris" }, t.db))).toEqual(["MC.XPAR"]);
+    expect(symbols(await listSecurities({ q: "euronext" }, t.db))).toEqual(["MC.XPAR"]);
+    expect(symbols(await listSecurities({ q: "London Stock Exchange" }, t.db))).toContain(
+      "SHEL.XLON",
+    );
+    expect((await listSecurities({ q: "stock exchange" }, t.db)).total).toBe(0);
+    // A text match still comes first: "dutch" is Shell's alias, not an exchange.
+    expect(symbols(await listSecurities({ q: "dutch" }, t.db))).toEqual(["SHEL.XLON"]);
+  });
+
   it("filters by sector, country, exchange, tier and type", async () => {
     expect(symbols(await listSecurities({ sector: "Energy" }, t.db))).toEqual([
       "SHEL.XLON",

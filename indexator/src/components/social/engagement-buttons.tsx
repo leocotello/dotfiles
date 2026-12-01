@@ -29,15 +29,24 @@ export interface FollowIndexButtonProps extends IndexReactionProps {
   showCount?: boolean;
   /** Owners cannot follow their own index: the button renders nothing. */
   isOwner?: boolean;
+  /**
+   * Shows the short "Follow" / "Following" where space is tight and no creator Follow button sits
+   * next to it (the phone action bar). The accessible name still says "index".
+   */
+  compact?: boolean;
 }
 
-/** Follow / Following toggle for an index. Renders nothing for the owner. */
+/**
+ * "Follow index" / "Following index" toggle. It says "index" because the creator's Follow button
+ * often sits next to it. Renders nothing for the owner.
+ */
 export function FollowIndexButton({
   indexId,
   following,
   followersCount = 0,
   showCount = false,
   isOwner = false,
+  compact = false,
   signedIn,
   size = "md",
   className,
@@ -48,6 +57,7 @@ export function FollowIndexButton({
     send: async (active) => setIndexFollowAction({ indexId, active }),
   });
   if (isOwner) return null;
+  const label = reaction.active ? "Following index" : "Follow index";
   return (
     <>
       <Button
@@ -56,9 +66,10 @@ export function FollowIndexButton({
         aria-pressed={reaction.active}
         onClick={reaction.toggle}
         leadingIcon={reaction.active ? <Check aria-hidden /> : <Plus aria-hidden />}
+        aria-label={compact ? label : undefined}
         className={className}
       >
-        {reaction.active ? "Following" : "Follow"}
+        {compact ? label.replace(" index", "") : label}
         {showCount ? (
           <span className="text-current/70 tabular-nums">{formatCompactCount(reaction.count)}</span>
         ) : null}
@@ -110,7 +121,7 @@ export function LikeButton({
 export interface FollowUserButtonProps {
   userId: string;
   following: boolean;
-  /** For the accessible name: "Follow Marina Alves". */
+  /** For the accessible name: "Follow Marina Alves" / "Following Marina Alves". */
   displayName?: string;
   followersCount?: number;
   signedIn?: boolean;
@@ -148,7 +159,9 @@ export function FollowUserButton({
         variant={reaction.active ? "secondary" : "outline"}
         size={size}
         aria-pressed={reaction.active}
-        aria-label={displayName ? `Follow ${displayName}` : undefined}
+        aria-label={
+          displayName ? `${reaction.active ? "Following" : "Follow"} ${displayName}` : undefined
+        }
         onClick={reaction.toggle}
         leadingIcon={reaction.active ? <UserCheck aria-hidden /> : <UserPlus aria-hidden />}
         className={className}

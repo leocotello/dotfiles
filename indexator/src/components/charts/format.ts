@@ -44,6 +44,30 @@ export function formatShare(value: number, decimals = 2): string {
   return formatPercent(value, decimals);
 }
 
+/**
+ * Rounds shares (fractions) to `decimals` percent decimals so that the rounded rows add up to the
+ * rounded total, as a legend or table with a Total row must (largest-remainder method: every share
+ * is rounded down, then the units still missing go to the largest remainders). 1/3 × 3 at one
+ * decimal gives 33.4% + 33.3% + 33.3% = 100.0%, not 99.9%.
+ */
+export function roundSharesToTotal(values: readonly number[], decimals = 1): number[] {
+  const scale = 10 ** (decimals + 2);
+  const scaled = values.map((value) => (Number.isFinite(value) ? value * scale : 0));
+  // A share like 0.335 is 33.499999… in binary; nudge before flooring so it counts as 33.5.
+  const floors = scaled.map((value) => Math.floor(value + 1e-6));
+  const target = Math.round(scaled.reduce((sum, value) => sum + value, 0));
+  let missing = target - floors.reduce((sum, value) => sum + value, 0);
+  const order = scaled
+    .map((value, index) => ({ index, remainder: value - floors[index] }))
+    .sort((a, b) => b.remainder - a.remainder || a.index - b.index);
+  for (const { index } of order) {
+    if (missing <= 0) break;
+    floors[index] += 1;
+    missing -= 1;
+  }
+  return floors.map((value) => value / scale);
+}
+
 const timeFormats = new Map<string, Intl.DateTimeFormat>();
 
 function timeFormat(timeZone: string): Intl.DateTimeFormat {

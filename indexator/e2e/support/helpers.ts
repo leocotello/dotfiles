@@ -80,7 +80,7 @@ export function parseFormatted(text: string): number {
 
 /** Splits a CSV body (with `# ` preamble lines) into header + rows. Handles quoted fields. */
 export function parseCsv(body: string): { header: string[]; rows: Record<string, string>[] } {
-  const lines = body.split(/\r?\n/).filter((line) => line.length > 0 && !line.startsWith("#"));
+  const lines = body.split(/\r?\n/).filter((line) => line.length > 0 && !/^"?# /.test(line));
   const split = (line: string): string[] => {
     const out: string[] = [];
     let field = "";

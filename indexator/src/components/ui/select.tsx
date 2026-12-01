@@ -22,14 +22,14 @@ export function SelectTrigger({ size = "md", className, children, ...props }: Se
       data-slot="select-trigger"
       className={cn(
         fieldControlVariants({ size }),
-        "data-[placeholder]:text-ink-tertiary inline-flex items-center justify-between gap-2 text-left [&>span]:truncate",
+        "inline-flex items-center justify-between gap-2 text-left data-[placeholder]:text-ink-tertiary [&>span]:truncate",
         className,
       )}
       {...props}
     >
       {children}
       <SelectPrimitive.Icon asChild>
-        <ChevronDown aria-hidden className="text-ink-tertiary size-4 shrink-0" />
+        <ChevronDown aria-hidden className="size-4 shrink-0 text-ink-tertiary" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );
@@ -40,6 +40,7 @@ export function SelectContent({
   children,
   position = "popper",
   sideOffset = 6,
+  collisionPadding = 16,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Content>) {
   return (
@@ -47,9 +48,11 @@ export function SelectContent({
       <SelectPrimitive.Content
         position={position}
         sideOffset={sideOffset}
+        collisionPadding={collisionPadding}
         className={cn(
           floatingSurface,
-          "max-h-(--radix-select-content-available-height) min-w-(--radix-select-trigger-width) overflow-hidden",
+          // Never wider than the screen minus its gutters: long option descriptions wrap instead.
+          "max-h-(--radix-select-content-available-height) max-w-[calc(100vw-2rem)] min-w-(--radix-select-trigger-width) overflow-hidden",
           className,
         )}
         {...props}
@@ -70,7 +73,9 @@ export function SelectItem({ className, children, description, ...props }: Selec
     <SelectPrimitive.Item className={cn(menuRow, "pr-8", className)} {...props}>
       <span className="flex min-w-0 flex-col">
         <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
-        {description ? <span className="text-ink-tertiary text-xs">{description}</span> : null}
+        {description ? (
+          <span className="text-xs text-pretty text-ink-tertiary">{description}</span>
+        ) : null}
       </span>
       <SelectPrimitive.ItemIndicator className="absolute right-2.5 inline-flex">
         <Check aria-hidden className="text-accent-ink!" />
@@ -85,7 +90,7 @@ export function SelectLabel({
 }: React.ComponentProps<typeof SelectPrimitive.Label>) {
   return (
     <SelectPrimitive.Label
-      className={cn("eyebrow text-ink-tertiary px-2.5 pt-2 pb-1", className)}
+      className={cn("px-2.5 pt-2 pb-1 eyebrow text-ink-tertiary", className)}
       {...props}
     />
   );
@@ -96,7 +101,7 @@ export function SelectSeparator({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Separator>) {
   return (
-    <SelectPrimitive.Separator className={cn("bg-line -mx-1 my-1 h-px", className)} {...props} />
+    <SelectPrimitive.Separator className={cn("-mx-1 my-1 h-px bg-line", className)} {...props} />
   );
 }
 

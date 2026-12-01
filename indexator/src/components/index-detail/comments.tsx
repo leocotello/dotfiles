@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { MessageSquare, Reply, Trash2 } from "lucide-react";
-import { useId, useOptimistic, useState, useTransition } from "react";
+import { useId, useOptimistic, useRef, useState, useTransition } from "react";
 
 import { AuthPrompt, formatRelativeTime } from "@/components/social";
 import {
@@ -43,6 +43,17 @@ function mergeById<T extends { id: string }>(...lists: readonly (readonly T[])[]
   const seen = new Map<string, T>();
   for (const list of lists) for (const item of list) seen.set(item.id, item);
   return [...seen.values()];
+}
+
+const UNREACHABLE = "Could not reach the server. Check your connection and try again.";
+
+/** Runs a server action; a network failure (a rejected call) comes back as `null`. */
+async function reach<T>(call: () => Promise<T>): Promise<T | null> {
+  try {
+    return await call();
+  } catch {
+    return null;
+  }
 }
 
 function byDate(a: CommentItem, b: CommentItem): number {
@@ -93,7 +104,11 @@ export function Comments({ indexId, initialPage, viewer, now }: CommentsProps) {
   function loadMore() {
     if (!nextCursor) return;
     startLoading(async () => {
-      const result = await loadCommentsAction({ indexId, cursor: nextCursor });
+      const result = await reach(() => loadCommentsAction({ indexId, cursor: nextCursor }));
+      if (!result) {
+        toast.error(UNREACHABLE);
+        return;
+      }
       if (!result.ok) {
         toast.error("More comments could not be loaded. Try again.");
         return;
@@ -121,7 +136,13 @@ export function Comments({ indexId, initialPage, viewer, now }: CommentsProps) {
       canDelete: false,
       pending: true,
     });
-    const result = await addCommentAction({ indexId, body, parentId: parentId ?? undefined });
+    const result = await reach(() =>
+      addCommentAction({ indexId, body, parentId: parentId ?? undefined }),
+    );
+    if (!result) {
+      toast.error(`${UNREACHABLE} Your comment is still in the box.`);
+      return false;
+    }
     if (!result.ok) {
       toast.error(result.error);
       return false;
@@ -132,7 +153,11 @@ export function Comments({ indexId, initialPage, viewer, now }: CommentsProps) {
   }
 
   async function remove(comment: CommentItem): Promise<boolean> {
-    const result = await deleteCommentAction({ commentId: comment.id });
+    const result = await reach(() => deleteCommentAction({ commentId: comment.id }));
+    if (!result) {
+      toast.error(UNREACHABLE);
+      return false;
+    }
     if (!result.ok) {
       toast.error(result.error);
       return false;
@@ -214,6 +239,7 @@ function ThreadItem({
   onSignIn: () => void;
 }) {
   const [replying, setReplying] = useState(false);
+  const replyButtonRef = useRef<HTMLButtonElement>(null);
   const author = thread.author?.displayName ?? "this comment";
   const canReply = !thread.isDeleted && !(thread as ShownComment).pending;
   return (
@@ -226,6 +252,7 @@ function ThreadItem({
         action={
           canReply ? (
             <Button
+              ref={replyButtonRef}
               variant="ghost"
               size="sm"
               leadingIcon={<Reply aria-hidden />}
@@ -260,7 +287,11 @@ function ThreadItem({
             placeholder={`Reply to ${author}…`}
             submitLabel="Post reply"
             autoFocus
-            onCancel={() => setReplying(false)}
+            onCancel={() => {
+              setReplying(false);
+              // The composer unmounts; focus goes back to the control that opened it.
+              requestAnimationFrame(() => replyButtonRef.current?.focus());
+            }}
           />
         </div>
       ) : null}
@@ -389,6 +420,7 @@ function Composer({
   onCancel?: () => void;
 }) {
   const id = useId();
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [body, setBody] = useState("");
   const [pending, startTransition] = useTransition();
   const trimmed = body.trim();
@@ -412,6 +444,9 @@ function Composer({
         if (!trimmed || pending) return;
         const text = body;
         setBody("");
+        // The submit button disables while the box is empty; keep focus in the composer rather
+        // than letting it fall back to the page.
+        textareaRef.current?.focus();
         startTransition(async () => {
           const ok = await onSubmit(text);
           if (!ok) setBody(text);
@@ -423,6 +458,7 @@ function Composer({
         {label}
       </label>
       <Textarea
+        ref={textareaRef}
         id={id}
         value={body}
         onChange={(event) => setBody(event.target.value)}

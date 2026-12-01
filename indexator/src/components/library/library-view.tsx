@@ -4,7 +4,7 @@ import { Plus } from "lucide-react";
 import { DemoSignIn } from "@/components/auth/demo-sign-in";
 import { IndexCard, IndexCardSkeleton, authHref } from "@/components/index";
 import { PageContainer, StatusScreen } from "@/components/layout";
-import { Button, EmptyState, LinkTabs, PageHeader, Skeleton } from "@/components/ui";
+import { Button, EmptyState, PageHeader, Skeleton } from "@/components/ui";
 import { getCurrentUser, isDemoLoginEnabled } from "@/lib/auth";
 import {
   getFollowedIndices,
@@ -19,6 +19,7 @@ import type { CollectionSummary } from "@/lib/social/types";
 import { CardActions, type CardActionsKind } from "./card-actions";
 import { CollectionCard } from "./collection-card";
 import { FollowedSummary } from "./followed-summary";
+import { LibraryTabs } from "./library-tabs";
 import { NewCollectionDialog } from "./new-collection-dialog";
 import {
   LIBRARY_TAB_LABELS,
@@ -229,7 +230,7 @@ export async function LibraryView({ searchParams }: { searchParams: Promise<Para
         }
       />
 
-      <LinkTabs tabs={tabs} param="tab" aria-label="Library sections" />
+      <LibraryTabs tabs={tabs} param="tab" aria-label="Library sections" active={tab} />
 
       <section aria-labelledby="library-section" className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-3">

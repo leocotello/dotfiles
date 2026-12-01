@@ -198,7 +198,10 @@ export interface IndexListQuery {
   isExample?: boolean;
   /** Default `trending`, or `relevance` when `q` is given. */
   sort?: IndexListSort;
-  /** Period of the `performance` sort and of each card's `stats.periodReturn`. Default `1Y`. */
+  /**
+   * Period of the `performance` sort and of each card's `stats.periodReturn`. Default `1Y`. The
+   * `performance` sort lists only indices whose history covers the whole period.
+   */
   period?: PeriodKey;
   /** Default 24, at most 60. */
   limit?: number;
@@ -297,10 +300,29 @@ export interface IndexConstituentRow {
   price: number | null;
   /** Latest close against the previous close, as a fraction. */
   change1d: number | null;
+  /** In the trading `currency`; for display. */
   marketCap: number | null;
+  /**
+   * `marketCap` converted to the index currency with the latest FX rate on or before the price
+   * date (the conversion market-cap weighting uses), so companies listed in different currencies
+   * can be sorted and compared. `null` when the market cap or the rate is unknown.
+   */
+  marketCapInIndexCurrency: number | null;
   priceAsOf: ISODate | null;
   rationale: string | null;
   evidence: ConstituentEvidence | null;
+}
+
+/** The version an index is currently calculated with, while an edited one is pending. */
+export interface IndexInForceVersion {
+  weightingMethod: WeightingMethod;
+  rebalanceFrequency: RebalanceFrequency;
+  methodology: MethodologyDescription;
+  constituentCount: number;
+  /** The date this version applies from. */
+  effectiveFrom: ISODate;
+  /** Its members with their target and drifted weights, in display order. */
+  constituents: IndexConstituentRow[];
 }
 
 export interface IndexExposures {
@@ -400,15 +422,36 @@ export interface IndexDetail {
   trackRecordReason: string | null;
   performance: IndexPerformance | null;
   provenance: DataProvenance;
+  /**
+   * Which version each field describes. `weightingMethod`, `rebalanceFrequency`, `constituents`,
+   * `methodology`, `compositionPending` and `compositionEffectiveFrom` describe the **newest**
+   * version (what the creator last saved). The level, `performance`, `exposures` and `events` are
+   * always those of the version **in force**. The two are the same version unless
+   * `compositionPending` is true; then `inForce` describes the one the figures belong to.
+   */
   weightingMethod: WeightingMethod;
   rebalanceFrequency: RebalanceFrequency;
-  /** The current version's members in display order. */
+  /**
+   * The newest version's members in display order. While `compositionPending`, their
+   * `currentWeight` is `null` (they have no drifted weight yet); see `inForce.constituents`.
+   */
   constituents: IndexConstituentRow[];
   /** `true` while the listed composition has not taken effect yet. */
   compositionPending: boolean;
   /** The date the listed composition applies from. */
   compositionEffectiveFrom: ISODate | null;
+  /**
+   * The version the level, returns and `exposures` were calculated with, while a newer one waits
+   * for its effective date. Non-null exactly when `compositionPending` is true and an earlier
+   * version is in force (a first version that has not started yet has no predecessor).
+   */
+  inForce: IndexInForceVersion | null;
+  /**
+   * Weights of the version in force: its drifted weights on `performance.asOf` once computed
+   * ("Current weights · as of <date>"), otherwise its targets. Never the pending version's.
+   */
   exposures: IndexExposures;
+  /** Describes the newest version; `inForce.methodology` describes the one in force. */
   methodology: MethodologyDescription;
   warnings: EngineWarning[];
   /** Newest first. */
@@ -525,7 +568,10 @@ export type IndexCsvKind = "constituents" | "values";
 
 export interface IndexCsv {
   filename: string;
-  /** UTF-8 text with a header row. */
+  /**
+   * UTF-8 text: `# ` note lines (what the file is, its data source, what the columns mean), then
+   * a header row, then the data. Every note line is a single cell.
+   */
   content: string;
 }
 
@@ -558,7 +604,8 @@ export interface IndexEditData {
   name: string;
   tagline: string;
   thesis: string;
-  category: CategorySlug;
+  /** `null` = a draft whose creator has not chosen a category yet. */
+  category: CategorySlug | null;
   tags: string[];
   icon: IndexIconName;
   color: IndexColor;
@@ -605,7 +652,10 @@ export interface IndexPreview {
   /** `false` = show "No verified track record yet" with `trackRecordReason`; `points` is then empty. */
   hasTrackRecord: boolean;
   trackRecordReason: string | null;
-  /** Daily levels, thinned to a few hundred points for long histories (first and last kept). */
+  /**
+   * Every daily level, exactly as a published index stores them. Never thinned: period returns
+   * are read from this series, so a missing look-back date would change them.
+   */
   points: IndexPoint[];
   effectiveStart: ISODate | null;
   asOf: ISODate | null;

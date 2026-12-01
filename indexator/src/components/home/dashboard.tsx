@@ -3,6 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { ArrowRight, FilePenLine, Heart, LayoutGrid, Plus, Sparkles, Users } from "lucide-react";
 
+import { AsOfNote } from "@/components/explore/as-of-note";
 import {
   IndexCard,
   IndexCarousel,
@@ -28,7 +29,12 @@ import {
   StatGroup,
 } from "@/components/ui";
 import type { SessionUser } from "@/lib/auth/types";
-import { getFollowedIndices, getFollowedIndicesSummary, getUserIndices, listIndexCards } from "@/lib/indices";
+import {
+  getFollowedIndices,
+  getFollowedIndicesSummary,
+  getUserIndices,
+  listIndexCards,
+} from "@/lib/indices";
 import { getActivityFeed, getRecommendedIndices, isFollowingUser } from "@/lib/social";
 import type { ActivityItem } from "@/lib/social/types";
 import { formatCount, formatDate, pluralize } from "@/lib/utils/format";
@@ -54,7 +60,7 @@ export function Dashboard({ user }: { user: SessionUser }) {
       <section aria-labelledby="home-welcome" className="flex flex-col gap-5">
         <div className="flex flex-col gap-2" id="home-welcome">
           <Greeting firstName={firstName} serverDayPart={dayPartOf(new Date().getUTCHours())} />
-          <p className="text-ink-secondary text-base text-pretty">
+          <p className="text-base text-pretty text-ink-secondary">
             Here is how the ideas you follow are moving, and what is new on Indexator.
           </p>
         </div>
@@ -76,12 +82,12 @@ export function Dashboard({ user }: { user: SessionUser }) {
       </section>
 
       {/* At lg the carousels stop bleeding to the page gutter: their right edge would run under the market column. */}
-      <div className="gap-section flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr] lg:gap-x-8 xl:grid-cols-[minmax(0,1fr)_22rem]">
+      <div className="flex flex-col gap-section lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr] lg:gap-x-8 xl:grid-cols-[minmax(0,1fr)_22rem]">
         <YourIndices userId={viewerId} />
         <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <MarketOverviewSection className="lg:sticky lg:top-[calc(var(--topbar-h)+1.5rem)]" />
         </div>
-        <div className="gap-section flex min-w-0 flex-col lg:col-start-1 lg:row-start-2 lg:[--gutter:0px]">
+        <div className="flex min-w-0 flex-col gap-section lg:col-start-1 lg:row-start-2 lg:[--gutter:0px]">
           <IndexOfTheDaySection viewerId={viewerId} />
           <RecommendedSection userId={viewerId} />
           <TrendingSection viewerId={viewerId} />
@@ -103,7 +109,7 @@ async function ContinueDraft({ userId }: { userId: string }) {
       <Button asChild variant="outline" leadingIcon={<FilePenLine aria-hidden />}>
         <Link href={indexHref(draft)}>Continue your draft</Link>
       </Button>
-      <span className="text-ink-tertiary min-w-0 truncate text-sm">{draft.name}</span>
+      <span className="min-w-0 truncate text-sm text-ink-tertiary">{draft.name}</span>
     </div>
   );
 }
@@ -117,7 +123,7 @@ async function FollowedSummary({ userId }: { userId: string }) {
       <Card padding="none" className={SUMMARY_CARD}>
         <div className="flex flex-col gap-1">
           <h2 className="heading-md text-ink">Indices you follow</h2>
-          <p className="text-ink-secondary text-sm text-pretty">
+          <p className="text-sm text-pretty text-ink-secondary">
             Follow a few indices and you will see how they moved today, on average, right here.
           </p>
         </div>
@@ -135,7 +141,7 @@ async function FollowedSummary({ userId }: { userId: string }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
           <h2 className="heading-md text-ink">Indices you follow</h2>
-          <p className="text-ink-secondary text-sm">
+          <p className="text-sm text-ink-secondary">
             An average of index returns, not a portfolio
             {summary.asOf ? ` · as of ${formatDate(summary.asOf, "medium")}` : ""}
           </p>
@@ -146,7 +152,11 @@ async function FollowedSummary({ userId }: { userId: string }) {
         </span>
       </div>
       <StatGroup>
-        <Stat label="Following" value={formatCount(summary.count)} sub={pluralize(summary.count, "index", "indices")} />
+        <Stat
+          label="Following"
+          value={formatCount(summary.count)}
+          sub={pluralize(summary.count, "index", "indices")}
+        />
         <Stat
           label="Average 1D"
           value={<Delta value={average.change1d} />}
@@ -169,7 +179,7 @@ async function FollowedSummary({ userId }: { userId: string }) {
         </Disclaimer>
         <Link
           href="/library?tab=following"
-          className="focus-ring hit-area text-accent-ink inline-flex shrink-0 items-center gap-1 rounded-md text-sm font-medium"
+          className="hit-area inline-flex shrink-0 items-center gap-1 rounded-md text-sm font-medium text-accent-ink focus-ring"
         >
           See followed indices
           <ArrowRight aria-hidden className="size-4" />
@@ -181,7 +191,7 @@ async function FollowedSummary({ userId }: { userId: string }) {
 
 function FollowedSummarySkeleton() {
   return (
-    <div aria-hidden className={`${SUMMARY_CARD} border-line bg-surface rounded-xl border`}>
+    <div aria-hidden className={`${SUMMARY_CARD} rounded-xl border border-line bg-surface`}>
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-col gap-2">
           <Skeleton className="h-5 w-40" />
@@ -207,8 +217,16 @@ function FollowedSummarySkeleton() {
 
 function YourIndices({ userId }: { userId: string }) {
   return (
-    <PageSection aria-labelledby="home-yours" className="min-w-0 lg:col-start-1 lg:row-start-1 lg:[--gutter:0px]">
-      <SectionHeader headingId="home-yours" title="Your indices" href="/library" linkLabel="Open your library" />
+    <PageSection
+      aria-labelledby="home-yours"
+      className="min-w-0 lg:col-start-1 lg:row-start-1 lg:[--gutter:0px]"
+    >
+      <SectionHeader
+        headingId="home-yours"
+        title="Your indices"
+        href="/library"
+        linkLabel="Open your library"
+      />
       <div className="flex flex-col gap-3">
         <h3 className="heading-sm text-ink-secondary">Created by you</h3>
         <SectionBoundary what="the indices you created">
@@ -231,54 +249,63 @@ function YourIndices({ userId }: { userId: string }) {
 
 async function CreatedIndices({ userId }: { userId: string }) {
   const viewer = { id: userId };
-  const { items } = await listIndexCards({ scope: "visible", ownerId: userId, sort: "recent", limit: 10 }, viewer);
+  const { items } = await listIndexCards(
+    { scope: "visible", ownerId: userId, sort: "recent", limit: 10 },
+    viewer,
+  );
   return (
-    <IndexCarousel
-      items={items}
-      aria-label="Indices you created"
-      signedIn
-      bleed
-      empty={
-        <EmptyState
-          framed
-          size="sm"
-          icon={<LayoutGrid aria-hidden />}
-          title="You have not created an index yet"
-          body="Name an idea, pick a few companies and weight them. Drafts stay private until you publish."
-          action={
-            <Button asChild leadingIcon={<Plus aria-hidden />}>
-              <Link href="/create">Create an index</Link>
-            </Button>
-          }
-        />
-      }
-    />
+    <>
+      <IndexCarousel
+        items={items}
+        aria-label="Indices you created"
+        signedIn
+        bleed
+        empty={
+          <EmptyState
+            framed
+            size="sm"
+            icon={<LayoutGrid aria-hidden />}
+            title="You have not created an index yet"
+            body="Name an idea, pick a few companies and weight them. Drafts stay private until you publish."
+            action={
+              <Button asChild leadingIcon={<Plus aria-hidden />}>
+                <Link href="/create">Create an index</Link>
+              </Button>
+            }
+          />
+        }
+      />
+      <AsOfNote items={items} className="mt-2" />
+    </>
   );
 }
 
 async function FollowedIndices({ userId }: { userId: string }) {
   const { items } = await getFollowedIndices(userId, { limit: 10 });
   return (
-    <IndexCarousel
-      items={items}
-      aria-label="Indices you follow"
-      signedIn
-      bleed
-      empty={
-        <EmptyState
-          framed
-          size="sm"
-          icon={<Heart aria-hidden />}
-          title="You are not following any indices yet"
-          body="Follow an index to keep it here and see it in your daily average."
-          action={
-            <Button asChild variant="outline">
-              <Link href="/explore">Explore indices</Link>
-            </Button>
-          }
-        />
-      }
-    />
+    <>
+      <IndexCarousel
+        items={items}
+        aria-label="Indices you follow"
+        signedIn
+        bleed
+        empty={
+          <EmptyState
+            framed
+            size="sm"
+            icon={<Heart aria-hidden />}
+            title="You are not following any indices yet"
+            body="Follow an index to keep it here and see it in your daily average."
+            action={
+              <Button asChild variant="outline">
+                <Link href="/explore">Explore indices</Link>
+              </Button>
+            }
+          />
+        }
+      />
+      <AsOfNote items={items} className="mt-2" />
+    </>
   );
 }
 
@@ -320,8 +347,11 @@ async function RecommendedContent({ userId }: { userId: string }) {
     <HorizontalScroller aria-label="Recommended indices" bleed trackClassName="items-stretch">
       {recommendations.map(({ index, reason }) => (
         <div key={index.id} className={`${CAROUSEL_ITEM} flex flex-col gap-2`}>
-          <p className="text-ink-secondary flex min-h-5 items-center gap-1.5 text-sm" data-slot="reason">
-            <Sparkles aria-hidden className="text-accent-ink size-3.5 shrink-0" />
+          <p
+            className="flex min-h-5 items-center gap-1.5 text-sm text-ink-secondary"
+            data-slot="reason"
+          >
+            <Sparkles aria-hidden className="size-3.5 shrink-0 text-accent-ink" />
             <span className="truncate">{reason.text}</span>
           </p>
           <div className="flex-1">
@@ -370,7 +400,7 @@ async function ActivityContent({ userId }: { userId: string }) {
   if (feed.items.length > 0) {
     return (
       <Card padding="none">
-        <ul className="divide-line flex flex-col divide-y" aria-label="Recent activity">
+        <ul className="flex flex-col divide-y divide-line" aria-label="Recent activity">
           {feed.items.map((item) => (
             <ActivityRow key={item.id} item={item} now={now} />
           ))}
@@ -385,9 +415,15 @@ function ActivityRow({ item, now }: { item: ActivityItem; now: Date }) {
   const { actor, index, source } = item;
   return (
     <li className="flex items-start gap-3 px-4 py-3">
-      <Avatar name={actor.displayName} src={actor.avatarUrl} color={actor.avatarColor} size="sm" decorative />
+      <Avatar
+        name={actor.displayName}
+        src={actor.avatarUrl}
+        color={actor.avatarColor}
+        size="sm"
+        decorative
+      />
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <p className="text-ink text-sm text-pretty">
+        <p className="text-sm text-pretty text-ink">
           <Link href={`/u/${actor.username}`} className="link font-medium">
             {actor.displayName}
           </Link>{" "}
@@ -404,7 +440,7 @@ function ActivityRow({ item, now }: { item: ActivityItem; now: Date }) {
             </>
           ) : null}
         </p>
-        <time dateTime={item.at.toISOString()} className="text-ink-tertiary text-xs">
+        <time dateTime={item.at.toISOString()} className="text-xs text-ink-tertiary">
           {formatRelativeTime(item.at, now)}
         </time>
       </div>
@@ -422,7 +458,9 @@ async function SuggestedCreators({ userId }: { userId: string }) {
     seen.add(index.creator.id);
     return [index.creator];
   });
-  const following = await Promise.all(creators.map((creator) => isFollowingUser(viewer, creator.id)));
+  const following = await Promise.all(
+    creators.map((creator) => isFollowingUser(viewer, creator.id)),
+  );
   const suggestions: PersonData[] = creators
     .filter((_, position) => !following[position])
     .slice(0, 3)
@@ -462,9 +500,12 @@ async function SuggestedCreators({ userId }: { userId: string }) {
 
 function ActivitySkeleton() {
   return (
-    <div aria-hidden className="border-line bg-surface rounded-xl border">
+    <div aria-hidden className="rounded-xl border border-line bg-surface">
       {[0, 1, 2].map((key) => (
-        <div key={key} className="border-line flex items-start gap-3 border-b px-4 py-3 last:border-b-0">
+        <div
+          key={key}
+          className="flex items-start gap-3 border-b border-line px-4 py-3 last:border-b-0"
+        >
           <Skeleton className="size-8 rounded-full" />
           <div className="flex flex-1 flex-col gap-1.5">
             <Skeleton className="h-3.5 w-4/5" />

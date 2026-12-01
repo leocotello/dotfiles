@@ -3,6 +3,7 @@ import "server-only";
 import { notFound, redirect } from "next/navigation";
 
 import { requireUser } from "@/lib/auth";
+import type { UserPreferences } from "@/lib/domain/preferences";
 import { findVisibleIndexById, getIndexCard, getIndexForEdit } from "@/lib/indices";
 import type { IndexEditData } from "@/lib/indices/types";
 
@@ -10,7 +11,6 @@ import { Builder, BuilderHost } from "./builder";
 import { DuplicateStarter } from "./duplicate-starter";
 import { loadBuilderCompanies, loadBuilderCompanyBySymbol, loadBuilderReference } from "./server";
 import { blankState, builderReducer, stateFromEditData } from "./state";
-import { PublishSuccess } from "./success";
 
 type RawParams = Record<string, string | string[] | undefined>;
 
@@ -29,14 +29,26 @@ function currentPath(path: string, params: RawParams): string {
   return text ? `${path}?${text}` : path;
 }
 
-async function wizardFor(data: IndexEditData | null, addSymbol: string | null = null) {
+/** The creator's own defaults from Settings; they apply to a brand-new index only. */
+type NewIndexDefaults = Pick<UserPreferences, "displayCurrency" | "defaultReturnType">;
+
+async function wizardFor(
+  data: IndexEditData | null,
+  addSymbol: string | null = null,
+  defaults: NewIndexDefaults | null = null,
+) {
   const [reference, companies, added] = await Promise.all([
     loadBuilderReference(),
     loadBuilderCompanies(data?.constituents.map((member) => member.securityId) ?? []),
     !data && addSymbol ? loadBuilderCompanyBySymbol(addSymbol) : null,
   ]);
   if (!data) {
-    const blank = blankState(reference.today);
+    const blank = {
+      ...blankState(reference.today),
+      ...(defaults
+        ? { currency: defaults.displayCurrency, defaultReturnType: defaults.defaultReturnType }
+        : null),
+    };
     // The reducer ignores a company that cannot be added (an ETF or one no longer trading).
     const initial = added ? builderReducer(blank, { type: "addCompany", company: added }) : blank;
     return { reference, initial, dropped: [] as string[] };
@@ -76,10 +88,11 @@ export async function CreateBuilderLoader({ searchParams }: { searchParams: Prom
     const row = await findVisibleIndexById(draftId, viewer);
     if (!row || row.ownerId !== user.id) notFound();
     if (row.status === "published") {
-      // Reached right after publishing (the page refreshes) or from an old link to the draft.
+      // Reached right after publishing (the page refreshes) or from an old link to the draft. The
+      // host keeps the success screen the wizard already shows, rather than remounting it.
       return (
-        <PublishSuccess
-          index={{
+        <BuilderHost
+          published={{
             id: row.id,
             slug: row.slug,
             name: row.name,
@@ -95,7 +108,11 @@ export async function CreateBuilderLoader({ searchParams }: { searchParams: Prom
     if (!data) notFound();
   }
 
-  const { reference, initial, dropped } = await wizardFor(data, single(params.add));
+  const { reference, initial, dropped } = await wizardFor(
+    data,
+    single(params.add),
+    user.preferences,
+  );
   return (
     <BuilderHost initialState={initial} original={null} reference={reference} dropped={dropped} />
   );

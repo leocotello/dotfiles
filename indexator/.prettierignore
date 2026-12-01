@@ -5,3 +5,7 @@ drizzle
 node_modules
 package-lock.json
 src/data/seed/**/*.json
+tsconfig.json
+next-env.d.ts
+test-results
+playwright-report

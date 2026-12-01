@@ -16,7 +16,8 @@
  * - `rateLimit(key, { limit, windowSeconds })` — DB-backed fixed-window limiter (comments, …)
  * - `getEnabledOAuthProviders()` — sign-in buttons to show; `isDemoLoginEnabled()`
  * - `listOutboxEmails()`, `devToolsEnabled()` — for the dev mailbox page
- * - `isPasswordResetTokenValid(token)` — for the reset-password page
+ * - `isPasswordResetTokenValid(token)` — for the reset link handler (`/reset-password/<token>`,
+ *   which moves the token into an httpOnly cookie) and the form at `/reset-password`
  * - `checkUsernameAvailability`, `suggestUsername`, `findUserByUsername`, `toSessionUser`
  */
 

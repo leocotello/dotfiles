@@ -116,7 +116,7 @@ export default function TermsPage() {
           </Link>
           . While Indexator runs on demo data, they are simulated. Data from a licensed provider is
           shown for your personal use only and may not be copied or redistributed beyond what the
-          service itself offers, such as the CSV export of an index you can see.
+          service itself offers, such as the CSV export of an index you own.
         </p>
       </LongformSection>
 

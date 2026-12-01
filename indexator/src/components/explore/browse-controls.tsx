@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useId, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { SlidersHorizontal } from "lucide-react";
 
@@ -8,6 +8,7 @@ import {
   Button,
   Chip,
   FilterChip,
+  Label,
   Select,
   Sheet,
   SheetBody,
@@ -87,7 +88,6 @@ export function BrowseControls({
     startTransition(() => router.push(browseHref(browseQuery(next), path), { scroll: false }));
   }
 
-
   function openSheet(open: boolean) {
     if (open) setDraft(query);
     setSheetOpen(open);
@@ -100,9 +100,9 @@ export function BrowseControls({
   ];
 
   return (
-    <div className="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start lg:gap-10">
-      <aside aria-labelledby="filters-title" className="hidden lg:sticky lg:top-24 lg:block">
-        <h2 id="filters-title" className="heading-sm text-ink mb-4">
+    <div className="xl:grid xl:grid-cols-[15rem_minmax(0,1fr)] xl:items-start xl:gap-10">
+      <aside aria-labelledby="filters-title" className="hidden xl:sticky xl:top-24 xl:block">
+        <h2 id="filters-title" className="mb-4 heading-sm text-ink">
           Filters
         </h2>
         <FilterForm
@@ -122,19 +122,19 @@ export function BrowseControls({
               leadingIcon={<SlidersHorizontal aria-hidden />}
               onClick={() => openSheet(true)}
               aria-label={chips.length ? `Filters, ${chips.length} applied` : "Filters"}
-              className="lg:hidden"
+              className="xl:hidden"
             >
               Filters
               {chips.length ? (
                 <span
                   aria-hidden
-                  className="bg-accent text-on-accent ml-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-xs font-semibold tabular-nums"
+                  className="ml-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1.5 text-xs font-semibold text-on-accent tabular-nums"
                 >
                   {chips.length}
                 </span>
               ) : null}
             </Button>
-            <SheetContent side="bottom" className="lg:hidden">
+            <SheetContent side="bottom" className="xl:hidden">
               <SheetHeader>
                 <SheetTitle>Filters</SheetTitle>
                 <SheetDescription>Narrow the list by what the indices hold.</SheetDescription>
@@ -148,14 +148,11 @@ export function BrowseControls({
                 />
               </SheetBody>
               <SheetFooter className="flex-row gap-2">
-                <Button
-                  variant="ghost"
-                  onClick={() => setDraft(clearFilters(draft))}
-                >
+                <Button variant="ghost" onClick={() => setDraft(clearFilters(draft))}>
                   Reset
                 </Button>
                 <Button
-                  fullWidth
+                  className="min-w-0 flex-1"
                   onClick={() => {
                     setSheetOpen(false);
                     navigate(draft);
@@ -167,7 +164,7 @@ export function BrowseControls({
             </SheetContent>
           </Sheet>
 
-          <p aria-live="polite" className="text-ink-secondary mr-auto text-sm tabular-nums">
+          <p aria-live="polite" className="mr-auto text-sm text-ink-secondary tabular-nums">
             {pending ? "Updating…" : pluralize(total, "index", "indices")}
           </p>
 
@@ -193,7 +190,11 @@ export function BrowseControls({
         </div>
 
         {chips.length ? (
-          <div className="flex flex-wrap items-center gap-2" aria-label="Active filters" role="group">
+          <div
+            className="flex flex-wrap items-center gap-2"
+            aria-label="Active filters"
+            role="group"
+          >
             {chips.map((chip) => (
               <Chip
                 key={chip.id}
@@ -212,7 +213,7 @@ export function BrowseControls({
 
         <div
           aria-busy={pending}
-          className={cn("duration-fast transition-opacity", pending && "opacity-60")}
+          className={cn("transition-opacity duration-fast", pending && "opacity-60")}
         >
           {children}
         </div>
@@ -239,7 +240,7 @@ function FilterGroup({
 }) {
   return (
     <fieldset aria-labelledby={id} className="flex flex-col gap-2.5">
-      <legend id={id} className="text-ink mb-0.5 text-sm font-medium">
+      <legend id={id} className="mb-0.5 text-sm font-medium text-ink">
         {title}
       </legend>
       {children}
@@ -269,11 +270,12 @@ function marketLabel(mic: string): string {
 
 /** The narrowing filters, shared by the desktop rail (applies at once) and the phone sheet (a draft). */
 function FilterForm({ value, onChange, facets, fixedCategory }: FilterFormProps) {
+  // The rail and the phone sheet each render a form: ids must not collide.
+  const fieldId = useId();
   const categories = valuesOf(value, "category");
   const single = (key: "country" | "market" | "sector" | "industry") => valuesOf(value, key)[0];
-  const setSingle =
-    (key: "country" | "market" | "sector" | "industry") => (next: string) =>
-      onChange({ ...value, [key]: next === ANY ? undefined : [next] });
+  const setSingle = (key: "country" | "market" | "sector" | "industry") => (next: string) =>
+    onChange({ ...value, [key]: next === ANY ? undefined : [next] });
   const range = constituentRangeOf(value);
   const customRange =
     range === undefined &&
@@ -308,33 +310,53 @@ function FilterForm({ value, onChange, facets, fixedCategory }: FilterFormProps)
       )}
 
       <FilterGroup title="Holds a company" id="filter-holdings">
-        <p className="text-ink-tertiary -mt-1 text-xs">
+        <p className="-mt-1 text-xs text-ink-tertiary">
           At least one constituent matches everything you pick here.
         </p>
-        <Select
-          aria-label="Country of a constituent"
-          options={facetOptions(facets.countries, single("country"), countryName)}
-          value={single("country") ?? ANY}
-          onValueChange={setSingle("country")}
-        />
-        <Select
-          aria-label="Market a constituent is listed on"
-          options={facetOptions(facets.markets, single("market"), marketLabel)}
-          value={single("market") ?? ANY}
-          onValueChange={setSingle("market")}
-        />
-        <Select
-          aria-label="Sector of a constituent"
-          options={facetOptions(facets.sectors, single("sector"), (sector) => sector)}
-          value={single("sector") ?? ANY}
-          onValueChange={setSingle("sector")}
-        />
-        <Select
-          aria-label="Industry of a constituent"
-          options={facetOptions(facets.industries, single("industry"), (industry) => industry)}
-          value={single("industry") ?? ANY}
-          onValueChange={setSingle("industry")}
-        />
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor={`${fieldId}-country`} className="font-normal text-ink-secondary">
+            Country
+          </Label>
+          <Select
+            id={`${fieldId}-country`}
+            options={facetOptions(facets.countries, single("country"), countryName)}
+            value={single("country") ?? ANY}
+            onValueChange={setSingle("country")}
+          />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor={`${fieldId}-market`} className="font-normal text-ink-secondary">
+            Market
+          </Label>
+          <Select
+            id={`${fieldId}-market`}
+            options={facetOptions(facets.markets, single("market"), marketLabel)}
+            value={single("market") ?? ANY}
+            onValueChange={setSingle("market")}
+          />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor={`${fieldId}-sector`} className="font-normal text-ink-secondary">
+            Sector
+          </Label>
+          <Select
+            id={`${fieldId}-sector`}
+            options={facetOptions(facets.sectors, single("sector"), (sector) => sector)}
+            value={single("sector") ?? ANY}
+            onValueChange={setSingle("sector")}
+          />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor={`${fieldId}-industry`} className="font-normal text-ink-secondary">
+            Industry
+          </Label>
+          <Select
+            id={`${fieldId}-industry`}
+            options={facetOptions(facets.industries, single("industry"), (industry) => industry)}
+            value={single("industry") ?? ANY}
+            onValueChange={setSingle("industry")}
+          />
+        </div>
       </FilterGroup>
 
       <FilterGroup title="Number of companies" id="filter-size">

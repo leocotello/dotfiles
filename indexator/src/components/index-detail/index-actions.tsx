@@ -175,7 +175,8 @@ export function IndexActions({ index, counts, viewer, layout, className }: Index
           following={viewer.following}
           followersCount={counts.followers}
           signedIn={signedIn}
-          className={cn(bar && "flex-1")}
+          compact={bar}
+          className={cn(bar && "min-w-0 flex-1")}
         />
       )}
 

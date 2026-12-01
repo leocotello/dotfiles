@@ -568,8 +568,7 @@ describe("previewIndex", () => {
 
     expect(preview.hasTrackRecord).toBe(true);
     expect(preview.trackRecordReason).toBeNull();
-    expect(preview.points.length).toBeGreaterThan(500);
-    expect(preview.points.length).toBeLessThanOrEqual(520);
+    expect(preview.points.length).toBeGreaterThan(520);
     expect(preview.points[0]).toMatchObject({ date: "2023-01-03", pr: 1000, tr: 1000 });
     expect(preview.points[preview.points.length - 1].date).toBe("2026-11-19");
     expect(preview.asOf).toBe("2026-11-19");
@@ -592,6 +591,53 @@ describe("previewIndex", () => {
       "Apple",
       "Microsoft",
     ]);
+  });
+
+  it("gives the same daily series and period returns as the published index (never thinned)", async () => {
+    vi.setSystemTime(T0);
+    // 3.9 years of trading days: far more than a chart needs, and every one of them is returned.
+    const spec = {
+      constituents: members(f, ["AAPL.XNAS", "MSFT.XNAS", "ASML.XAMS"], [0.5, 0.3, 0.2]),
+      weightingMethod: "custom" as const,
+      rebalanceFrequency: "quarterly" as const,
+      startDate: "2023-01-03",
+    };
+    const { preview } = unwrap(await previewIndex(input(spec)));
+    const published = await createPublished(f, f.alice, { name: "Preview Twin", ...spec });
+    await ensureIndexFresh(published.id);
+    const stored = await valuesOf(published.id);
+    expect(stored.length).toBeGreaterThan(520);
+
+    // Day for day the same levels, so every look-back date a period needs is present.
+    expect(preview.points.map((point) => point.date)).toEqual(stored.map((row) => row.date));
+    preview.points.forEach((point, i) => {
+      expect(point.tr).toBeCloseTo(stored[i].tr, 8);
+      expect(point.pr).toBeCloseTo(stored[i].pr, 8);
+    });
+
+    // Returns read from the preview's series (what the builder chart does) equal the published ones.
+    const fromPreview = computePerformanceStats(preview.points, {
+      returnType: "total",
+      liveFrom: null,
+    }).returns;
+    const stats = await statsOf(published.id);
+    const publishedReturns = {
+      "1W": stats.ret1w,
+      "1M": stats.ret1m,
+      "3M": stats.ret3m,
+      "6M": stats.ret6m,
+      YTD: stats.retYtd,
+      "1Y": stats.ret1y,
+      ALL: stats.retAll,
+    };
+    for (const [period, value] of Object.entries(publishedReturns)) {
+      expect(value, period).not.toBeNull();
+      expect(fromPreview[period as keyof typeof publishedReturns], period).toBeCloseTo(
+        value ?? Number.NaN,
+        10,
+      );
+    }
+    expect(preview.stats?.total.returns).toEqual(fromPreview);
   });
 
   it("derives market-cap target weights that total 100%", async () => {

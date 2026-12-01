@@ -11,6 +11,9 @@ import { isMic, parseSymbol } from "@/lib/domain/exchanges";
  * streams the 404 screen with status 200 (plus noindex). Anything decided here happens before
  * that. Only public, constant facts are checked: an index, profile or collection slug is never
  * judged here, so a private resource stays indistinguishable from a missing one.
+ *
+ * Prefetch requests cannot be judged here: the framework removes the router's request headers
+ * before the proxy sees a request. Whole-route prefetches are refused in `next.config.ts`.
  */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;

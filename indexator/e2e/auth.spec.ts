@@ -79,6 +79,9 @@ test("forgot password: mailbox link, reset, then sign in with the new password",
   await expect(
     visible(page.getByRole("heading", { level: 1, name: "Choose a new password" })),
   ).toBeVisible();
+  // The token left the address before the form rendered (it travels in an httpOnly cookie).
+  expect(new URL(page.url()).pathname).toBe("/reset-password");
+  expect(await page.content()).not.toContain(resetHref!.split("/reset-password/")[1]);
 
   await visible(page.getByLabel("New password", { exact: true })).fill(newPassword);
   await visible(page.getByLabel("Confirm new password")).fill(`${newPassword}x`);

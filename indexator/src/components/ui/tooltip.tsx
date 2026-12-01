@@ -34,7 +34,7 @@ export function TooltipContent({
         sideOffset={sideOffset}
         collisionPadding={8}
         className={cn(
-          "z-tooltip bg-ink text-ink-inverse max-w-64 rounded-md px-2.5 py-1.5 text-xs font-medium shadow-md",
+          "z-tooltip max-w-64 rounded-md bg-ink px-2.5 py-1.5 text-xs font-medium text-ink-inverse shadow-md",
           "animate-fade-in data-[state=closed]:animate-fade-out",
           className,
         )}

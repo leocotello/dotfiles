@@ -317,6 +317,67 @@ export function exchangeCode(mic: string): string {
   return getExchange(mic)?.code ?? mic;
 }
 
+/** Other names people search an exchange by, beyond its code, MIC and the words of its name. */
+const EXCHANGE_ALIASES: Partial<Record<Mic, readonly string[]>> = {
+  XETR: ["Frankfurt", "Deutsche Börse"],
+  BVMF: ["Bovespa", "São Paulo", "Brazil"],
+  XSWX: ["Zurich"],
+  XKRX: ["Seoul"],
+  XNSE: ["Mumbai"],
+};
+
+/** Words that appear in many exchange names and say nothing about which one is meant. */
+const GENERIC_EXCHANGE_WORDS = new Set([
+  "stock",
+  "stocks",
+  "exchange",
+  "securities",
+  "national",
+  "new",
+  "of",
+  "de",
+  "the",
+]);
+
+function searchWords(value: string): string[] {
+  return value
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+}
+
+const EXCHANGE_SEARCH_WORDS: ReadonlyMap<Mic, readonly ReadonlySet<string>[]> = new Map(
+  EXCHANGES.map((exchange) => [
+    exchange.mic,
+    [exchange.name, ...(EXCHANGE_ALIASES[exchange.mic] ?? [])].map(
+      (name) => new Set(searchWords(name)),
+    ),
+  ]),
+);
+
+/**
+ * The exchanges a search text names: by code or MIC (`lse`, `xpar`), or by whole words of the
+ * name or an alias (`euronext` → every Euronext venue, `paris`, `euronext paris`,
+ * `london stock exchange`, `tokyo`, `frankfurt`). Every word of the text has to be a word of one
+ * name, and at least one of them has to be distinctive, so `stock exchange` names none.
+ */
+export function exchangesMatchingQuery(query: string): Mic[] {
+  const words = searchWords(query);
+  if (words.length === 0) return [];
+  const joined = words.join("");
+  const distinctive = words.some((word) => word.length >= 3 && !GENERIC_EXCHANGE_WORDS.has(word));
+  return EXCHANGES.filter((exchange) => {
+    if (exchange.code.toLowerCase() === joined || exchange.mic.toLowerCase() === joined)
+      return true;
+    if (!distinctive) return false;
+    return (EXCHANGE_SEARCH_WORDS.get(exchange.mic) ?? []).some((name) =>
+      words.every((word) => name.has(word)),
+    );
+  }).map((exchange) => exchange.mic);
+}
+
 const SYMBOL_PATTERN = /^([A-Z0-9][A-Z0-9.-]*)\.([A-Z0-9]{4})$/;
 
 /**

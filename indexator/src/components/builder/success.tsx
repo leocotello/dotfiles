@@ -2,7 +2,7 @@
 
 import { ArrowRight, Plus } from "lucide-react";
 import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 
 import { IndexCover, ShareDialog } from "@/components/index";
 import { Button, CopyButton, toast } from "@/components/ui";
@@ -33,6 +33,14 @@ export function PublishSuccess({ index }: { index: PublishedIndex }) {
   const path = `/i/${index.slug}`;
   const url = `${origin}${path}`;
   const isPublic = visibility === "public";
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const statusId = useId();
+
+  // Every builder step moves focus to its heading; so does the last one, which also tells a screen
+  // reader that publishing worked.
+  useEffect(() => {
+    headingRef.current?.focus({ preventScroll: true });
+  }, []);
 
   async function makePublic() {
     const result = await setVisibilityAction({ id: index.id, visibility: "public" });
@@ -48,8 +56,17 @@ export function PublishSuccess({ index }: { index: PublishedIndex }) {
     <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-6 py-10 text-center lg:py-16">
       <IndexCover icon={index.icon} color={index.color} size="xl" />
       <div className="flex flex-col gap-2">
-        <p className="eyebrow text-accent-ink">{isPublic ? "Published" : "Published privately"}</p>
-        <h1 className="display-md text-ink">{index.name}</h1>
+        <p id={statusId} className="eyebrow text-accent-ink">
+          {isPublic ? "Published" : "Published privately"}
+        </p>
+        <h1
+          ref={headingRef}
+          tabIndex={-1}
+          aria-describedby={statusId}
+          className="display-md text-ink outline-none"
+        >
+          {index.name}
+        </h1>
         <p className="text-base text-ink-secondary">
           {isPublic
             ? "Your index is live. Anyone with the link can view, follow and share it."

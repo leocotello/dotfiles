@@ -8,6 +8,7 @@ import type { ExposureSlice } from "@/lib/engine/types";
 import type { IndexPreview } from "@/lib/indices/types";
 import { formatDate } from "@/lib/utils/format";
 
+import { targetExposures } from "./exposures";
 import type { BuilderState } from "./state";
 import type { RemoteState } from "./use-remote";
 
@@ -68,6 +69,12 @@ function PreviewBody({ state, preview }: { state: BuilderState; preview: IndexPr
   const returnType = state.defaultReturnType;
   const name = state.name.trim() || "Your index";
   const isDemo = preview.provenance.isDemo;
+  // The server's exposures are the drifted weights at the end of the backtest; this step describes
+  // the targets the user set, so every chart here is drawn from them.
+  const exposures = targetExposures(
+    preview.constituents,
+    new Map(state.constituents.map((item) => [item.id, item.company])),
+  );
   return (
     <>
       <Section
@@ -153,7 +160,7 @@ function PreviewBody({ state, preview }: { state: BuilderState; preview: IndexPr
         title="Composition"
         description={`${preview.constituents.length} companies and their target weights.`}
       >
-        <AllocationBar data={shares(preview.exposures.company)} label="Weight distribution" />
+        <AllocationBar data={shares(exposures.company)} label="Target weight distribution" />
         <WeightBars
           label="Target weights"
           subMono
@@ -167,23 +174,27 @@ function PreviewBody({ state, preview }: { state: BuilderState; preview: IndexPr
       </Section>
 
       <div className="grid gap-10 sm:grid-cols-2">
-        <Section id="preview-sectors" title="Sector exposure">
-          {preview.exposures.sector.length > 0 ? (
+        <Section id="preview-sectors" title="Sector exposure" description="By target weight.">
+          {exposures.sector.length > 0 ? (
             <DonutChart
-              data={shares(preview.exposures.sector)}
-              label="Sector exposure"
-              centerLabel={preview.exposures.sector.length === 1 ? "sector" : "sectors"}
+              data={shares(exposures.sector)}
+              label="Sector exposure by target weight"
+              centerLabel={exposures.sector.length === 1 ? "sector" : "sectors"}
             />
           ) : (
             <p className="text-sm text-ink-secondary">No sectors to show yet.</p>
           )}
         </Section>
-        <Section id="preview-countries" title="Geographic exposure">
-          {preview.exposures.country.length > 0 ? (
+        <Section
+          id="preview-countries"
+          title="Geographic exposure"
+          description="By target weight, by headquarters."
+        >
+          {exposures.country.length > 0 ? (
             <DonutChart
-              data={shares(preview.exposures.country)}
-              label="Geographic exposure"
-              centerLabel={preview.exposures.country.length === 1 ? "country" : "countries"}
+              data={shares(exposures.country)}
+              label="Geographic exposure by target weight"
+              centerLabel={exposures.country.length === 1 ? "country" : "countries"}
             />
           ) : (
             <p className="text-sm text-ink-secondary">No countries to show yet.</p>

@@ -25,14 +25,17 @@ import {
   getSecurityIndexMemberships,
   listIndexCards,
 } from "./cards";
-import { refreshAllIndices } from "./compute";
+import { ensureIndexFresh, refreshAllIndices } from "./compute";
+import { updatePublishedIndex } from "./mutations";
 import { compareIndices, getIndexCsv, getIndexDetail, getIndexSeries } from "./queries";
 import { parseIndexListParams } from "./schemas";
 import {
   createDraft,
   createPublished,
+  draftInput,
   members,
   seedIndexFixtures,
+  unwrap,
   type IndexFixtures,
 } from "./testing";
 import type { IndexListQuery, Viewer } from "./types";
@@ -228,7 +231,7 @@ describe("listIndexCards sorts", () => {
     expect(await names({})).toEqual(await names({ sort: "trending" }));
   });
 
-  it("performance: best first for the chosen period, missing figures last", async () => {
+  it("performance: best first for the chosen period; too little history is not ranked", async () => {
     const stats = await db
       .select()
       .from(indexStats)
@@ -249,11 +252,8 @@ describe("listIndexCards sorts", () => {
       (typeof columns)[keyof typeof columns],
     ][]) {
       const expected = [...stats]
-        .sort((a, b) => {
-          const [x, y] = [a[column], b[column]];
-          if (x === null || y === null) return x === y ? 0 : x === null ? 1 : -1;
-          return y - x;
-        })
+        .filter((row) => row[column] !== null)
+        .sort((a, b) => (b[column] ?? 0) - (a[column] ?? 0))
         .map((row) => slugOf(row.indexId));
       const page = await listIndexCards({ sort: "performance", period }, null);
       expect(
@@ -265,11 +265,31 @@ describe("listIndexCards sorts", () => {
         expect(card.stats, period).toMatchObject({ period, periodReturn: row?.[column] ?? null });
       }
     }
-    // brazil-duo started in June 2026: it has no 1Y or YTD figure and sorts last for both.
+    // brazil-duo started in June 2026: it has no 1Y or YTD figure, so neither ranking lists it
+    // (nor counts it), while shorter periods and "since start" do. Its start date stays on the card.
     const brazil = stats.find((row) => row.indexId === ids["brazil-duo"]);
-    expect(brazil).toMatchObject({ ret1y: null, retYtd: null });
+    expect(brazil).toMatchObject({ ret1y: null, retYtd: null, effectiveStart: "2026-06-01" });
     expect(brazil?.ret3m).not.toBeNull();
-    expect((await names({ sort: "performance", period: "1Y" })).at(-1)).toBe("brazil-duo");
+    for (const period of ["1Y", "YTD"] as const) {
+      expect(await names({ sort: "performance", period }), period).not.toContain("brazil-duo");
+      expect(await countIndexCards({ sort: "performance", period }, null), period).toBe(
+        stats.length - 1,
+      );
+    }
+    for (const period of ["3M", "ALL"] as const) {
+      const page = await listIndexCards({ sort: "performance", period }, null);
+      const card = page.items.find((item) => item.slug === "brazil-duo");
+      expect(card?.effectiveStart, period).toBe("2026-06-01");
+      expect(await countIndexCards({ sort: "performance", period }, null), period).toBe(
+        stats.length,
+      );
+    }
+    // Other sorts are unaffected: the card is listed, with an empty figure for the period.
+    const trending = await listIndexCards({ sort: "mostFollowed", period: "1Y" }, null);
+    expect(trending.items.find((item) => item.slug === "brazil-duo")?.stats).toMatchObject({
+      period: "1Y",
+      periodReturn: null,
+    });
   });
 
   it("relevance: name matches first when searching", async () => {
@@ -449,7 +469,8 @@ describe("countIndexCards and getIndexListFacets", () => {
     expect(facets.countries.find((c) => c.value === "NL")?.count).toBe(1);
     expect(facets.markets.find((m) => m.value === "XLON")?.count).toBe(2);
     expect(facets.industries).toContainEqual({ value: "Semiconductors", count: 2 });
-    for (const { value, count } of facets.countries) expect(count).toBe(await all({ country: value }));
+    for (const { value, count } of facets.countries)
+      expect(count).toBe(await all({ country: value }));
     for (const { value, count } of facets.markets) expect(count).toBe(await all({ market: value }));
     for (const { value, count } of facets.sectors) expect(count).toBe(await all({ sector: value }));
     for (const { value, count } of facets.industries) {
@@ -590,6 +611,33 @@ describe("cards", () => {
       "broad-five",
       "us-tech",
     ]);
+  });
+});
+
+describe("getIndexDetail market caps", () => {
+  it("converts market caps to the index currency so listings in different currencies compare", async () => {
+    const detail = await getIndexDetail("global-energy", null);
+    if (!detail) throw new Error("expected the index to be visible");
+    expect(detail.currency).toBe("USD");
+    const bySymbol = new Map(detail.constituents.map((row) => [row.symbol, row]));
+    const usd = bySymbol.get("XOM.XNYS");
+    const brl = bySymbol.get("PETR4.BVMF");
+    const gbp = bySymbol.get("SHEL.XLON");
+    if (!usd || !brl || !gbp) throw new Error("expected three constituents");
+    // Same currency: unchanged. Others: converted, in the direction the currency implies.
+    expect(usd.marketCapInIndexCurrency).toBeCloseTo(usd.marketCap ?? Number.NaN, 2);
+    expect(brl.currency).toBe("BRL");
+    expect(brl.marketCapInIndexCurrency).toBeGreaterThan(0);
+    expect(brl.marketCapInIndexCurrency).toBeLessThan((brl.marketCap ?? 0) / 2);
+    expect(gbp.marketCapInIndexCurrency).toBeGreaterThan(gbp.marketCap ?? Number.POSITIVE_INFINITY);
+    // The display fields are untouched.
+    expect(brl.marketCap).toBeGreaterThan(0);
+
+    // In the listing currency itself nothing is converted.
+    const local = await getIndexDetail("brazil-duo", null);
+    for (const row of local?.constituents ?? []) {
+      expect(row.marketCapInIndexCurrency).toBeCloseTo(row.marketCap ?? Number.NaN, 2);
+    }
   });
 });
 
@@ -825,6 +873,36 @@ describe("getIndexSeries", () => {
   });
 });
 
+/** Splits an export into its `# ` note lines and the table (header first). */
+function csvParts(content: string): { notes: string[]; lines: string[] } {
+  const all = content.trimEnd().split("\r\n");
+  const isNote = (line: string) => line.startsWith("# ") || line.startsWith('"# ');
+  return { notes: all.filter(isNote), lines: all.filter((line) => !isNote(line)) };
+}
+
+/** Every cell of an RFC 4180 CSV text. */
+function csvCells(content: string): string[][] {
+  const rows: string[][] = [[""]];
+  let quoted = false;
+  for (let i = 0; i < content.length; i += 1) {
+    const char = content[i];
+    const row = rows[rows.length - 1];
+    if (quoted) {
+      if (char === '"' && content[i + 1] === '"') {
+        row[row.length - 1] += '"';
+        i += 1;
+      } else if (char === '"') quoted = false;
+      else row[row.length - 1] += char;
+    } else if (char === '"') quoted = true;
+    else if (char === ",") row.push("");
+    else if (char === "\r" && content[i + 1] === "\n") {
+      rows.push([""]);
+      i += 1;
+    } else row[row.length - 1] += char;
+  }
+  return rows.filter((row) => row.length > 1 || row[0] !== "");
+}
+
 describe("getIndexCsv", () => {
   it("exports constituents with weights, prices and the data label", async () => {
     await db
@@ -838,7 +916,11 @@ describe("getIndexCsv", () => {
       .where(eq(companies.name, '=Nvidia, "the" GPU maker'));
     if (!csv) throw new Error("expected a file");
     expect(csv.filename).toBe("us-tech-constituents-2026-11-19.csv");
-    const lines = csv.content.trimEnd().split("\r\n");
+    const { notes, lines } = csvParts(csv.content);
+    expect(notes[0]).toBe("# US Tech Leaders: companies and weights (as of 2026-11-19)");
+    expect(notes[1]).toMatch(/^# Data source: .+\(DEMO DATA: simulated prices/);
+    expect(notes.join("\n")).toMatch(/current_weight_pct is where prices have moved it since/);
+    expect(notes.at(-1)).toMatch(/not a fund or an investable product/);
     expect(lines).toHaveLength(4);
     expect(lines[0]).toBe(
       "company,ticker,exchange,symbol,sector,industry,country,target_weight_pct,current_weight_pct,price,price_currency,change_1d_pct,market_cap,prices_as_of,rationale,data_source,demo_data",
@@ -847,6 +929,8 @@ describe("getIndexCsv", () => {
       /^Apple,AAPL,NASDAQ,AAPL\.XNAS,Technology,,United States,33\.3333,\d+\.\d+,\d/,
     );
     expect(lines[1]).toMatch(/,2026-11-19,,[^,]+,yes$/);
+    // Market caps are whole currency units (shares x price carries float noise).
+    for (const line of lines.slice(1, 3)) expect(line.split(",")[12]).toMatch(/^\d+$/);
     // A name that looks like a formula is neutralised, and quotes and commas are escaped.
     expect(lines[3].startsWith(`"'=Nvidia, ""the"" GPU maker",NVDA,`)).toBe(true);
   });
@@ -855,7 +939,9 @@ describe("getIndexCsv", () => {
     const csv = await getIndexCsv("us-tech", { id: f.bob }, "values");
     if (!csv) throw new Error("expected a file");
     expect(csv.filename).toBe("us-tech-values-2026-11-19.csv");
-    const lines = csv.content.trimEnd().split("\r\n");
+    const { notes, lines } = csvParts(csv.content);
+    expect(notes[0]).toBe("# US Tech Leaders: daily index values (as of 2026-11-19)");
+    expect(notes.join("\n")).toMatch(/Base value 1000 on the start date/);
     const stored = await db
       .select()
       .from(indexValues)
@@ -889,7 +975,7 @@ describe("provenance of mixed data", () => {
       const cached = await getIndexSeries("us-tech", null, { period: "1Y" });
       expect(cached?.provenance.isDemo).toBe(false);
       const values = await getIndexCsv("us-tech", null, "values");
-      expect(values?.content.trimEnd().split("\r\n")[1]).toMatch(/,Licensed Feed,no$/);
+      expect(csvParts(values?.content ?? "").lines[1]).toMatch(/,Licensed Feed,no$/);
 
       // Anything that adds prices of the current (demo) provider is demo data.
       const detail = await getIndexDetail("us-tech", null);
@@ -906,7 +992,7 @@ describe("provenance of mixed data", () => {
       expect(intraday?.intraday).not.toBeNull();
       expect(intraday?.provenance.isDemo).toBe(true);
       const constituents = await getIndexCsv("us-tech", null, "constituents");
-      expect(constituents?.content.trimEnd().split("\r\n")[1]).toMatch(/,yes$/);
+      expect(csvParts(constituents?.content ?? "").lines[1]).toMatch(/,yes$/);
     } finally {
       await db
         .update(indexStats)
@@ -1031,5 +1117,124 @@ describe("performance", () => {
     expect(filtered).toBeLessThan(150);
     expect(detail).toBeLessThan(150);
     expect(series).toBeLessThan(150);
+  });
+});
+
+// These create further indices, so they run after everything that counts the fixtures.
+describe("getIndexDetail while an edited version is pending", () => {
+  it("says which version the figures belong to and never mixes the two", async () => {
+    const index = await createPublished(f, f.alice, {
+      name: "Pending Detail",
+      weightingMethod: "custom",
+      rebalanceFrequency: "none",
+      constituents: members(f, ["AAPL.XNAS", "MSFT.XNAS", "XOM.XNYS"], [0.6, 0.3, 0.1]),
+    });
+    await ensureIndexFresh(index.id);
+    const before = await getIndexDetail(index.slug, null);
+    if (!before) throw new Error("expected the index to be visible");
+    expect(before.compositionPending).toBe(false);
+    expect(before.inForce).toBeNull();
+    expect(before.constituents.every((row) => row.currentWeight !== null)).toBe(true);
+
+    // Same companies, new method: the member set alone cannot tell the versions apart.
+    unwrap(
+      await updatePublishedIndex(f.alice, {
+        ...draftInput(f, { name: "Pending Detail" }),
+        category: "technology",
+        id: index.id,
+        weightingMethod: "equal",
+        rebalanceFrequency: "monthly",
+        constituents: members(f, ["AAPL.XNAS", "MSFT.XNAS", "XOM.XNYS", "JPM.XNYS"]),
+      }),
+    );
+    const detail = await getIndexDetail(index.slug, null);
+    if (!detail) throw new Error("expected the index to be visible");
+
+    // The newest version is what the listed composition and top-level method describe…
+    expect(detail).toMatchObject({
+      compositionPending: true,
+      compositionEffectiveFrom: "2026-11-20",
+      weightingMethod: "equal",
+      rebalanceFrequency: "monthly",
+    });
+    expect(detail.constituents).toHaveLength(4);
+    expect(detail.constituents.every((row) => row.targetWeight === 0.25)).toBe(true);
+    // …and it has no drifted weights yet.
+    expect(detail.constituents.every((row) => row.currentWeight === null)).toBe(true);
+
+    // The version in force is the one every figure was calculated with.
+    expect(detail.inForce).toMatchObject({
+      weightingMethod: "custom",
+      rebalanceFrequency: "none",
+      constituentCount: 3,
+      effectiveFrom: "2024-01-02",
+    });
+    expect(detail.inForce?.methodology.summary).toBe(before.methodology.summary);
+    expect(detail.inForce?.methodology.summary).not.toBe(detail.methodology.summary);
+    expect(detail.inForce?.constituents.map((row) => row.targetWeight)).toEqual(
+      before.constituents.map((row) => row.targetWeight),
+    );
+    expect(detail.inForce?.constituents[0].targetWeight).toBeCloseTo(0.6, 12);
+    expect(detail.inForce?.constituents.map((row) => row.currentWeight)).toEqual(
+      before.constituents.map((row) => row.currentWeight),
+    );
+    expect(detail.performance).toEqual(before.performance);
+    // Exposures are the in-force version's drifted weights: three companies, not four at 25%.
+    expect(detail.exposures).toEqual(before.exposures);
+    expect(detail.exposures.company).toHaveLength(3);
+  });
+});
+
+describe("getIndexCsv on awkward indices", () => {
+  it("keeps a hostile index name inside one cell that no spreadsheet reads as a formula", async () => {
+    const hostile = 'Tech,=HYPERLINK("http://evil.example/"),';
+    const index = await createPublished(f, f.alice, {
+      name: hostile,
+      constituents: members(f, ["AAPL.XNAS", "MSFT.XNAS"]),
+    });
+    for (const kind of ["constituents", "values"] as const) {
+      const csv = await getIndexCsv(index.slug, null, kind);
+      if (!csv) throw new Error("expected a file");
+      const cells = csvCells(csv.content);
+      // The first line is a single cell holding the whole title.
+      expect(cells[0], kind).toHaveLength(1);
+      expect(cells[0][0], kind).toMatch(/^# Tech,=HYPERLINK\("http:\/\/evil\.example\/"\),: /);
+      for (const cell of cells.flat()) {
+        if (cell !== "" && Number.isFinite(Number(cell))) continue;
+        expect(cell, kind).not.toMatch(/^[=+\-@\t\r]/);
+      }
+      expect(csv.filename).not.toMatch(/[=",]/);
+    }
+  });
+
+  it("while an edit is pending, lists the version in force and names the date of the new one", async () => {
+    const index = await createPublished(f, f.alice, {
+      name: "Pending Export",
+      weightingMethod: "custom",
+      constituents: members(f, ["AAPL.XNAS", "MSFT.XNAS", "JPM.XNYS"], [0.6, 0.3, 0.1]),
+    });
+    await ensureIndexFresh(index.id);
+    unwrap(
+      await updatePublishedIndex(f.alice, {
+        ...draftInput(f, { name: "Pending Export" }),
+        category: "technology",
+        id: index.id,
+        weightingMethod: "equal",
+        rebalanceFrequency: "quarterly",
+        constituents: members(f, ["AAPL.XNAS", "MSFT.XNAS", "JPM.XNYS"]),
+      }),
+    );
+    const csv = await getIndexCsv(index.slug, null, "constituents");
+    if (!csv) throw new Error("expected a file");
+    const { notes, lines } = csvParts(csv.content);
+    expect(notes.join("\n")).toMatch(
+      /calculated with today \(in force since 2024-01-02\)\. A new composition of 3 companies takes effect on 2026-11-20/,
+    );
+    // Targets are the in-force (custom) ones, next to that same version's drifted weights.
+    const targets = lines.slice(1).map((line) => Number(line.split(",")[7]));
+    expect(targets).toEqual([60, 30, 10]);
+    const current = lines.slice(1).map((line) => Number(line.split(",")[8]));
+    expect(current.reduce((sum, weight) => sum + weight, 0)).toBeCloseTo(100, 2);
+    expect(current.every((weight) => weight > 0 && weight !== 100 / 3)).toBe(true);
   });
 });

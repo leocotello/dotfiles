@@ -4,7 +4,7 @@ import { connection } from "next/server";
 import { Plus, Shapes } from "lucide-react";
 import { Suspense } from "react";
 
-import { createWithCompanyHref, IndexCard, IndexCardSkeleton } from "@/components/index";
+import { authHref, createWithCompanyHref, IndexCard, IndexCardSkeleton } from "@/components/index";
 import { PageSection } from "@/components/layout";
 import {
   Badge,
@@ -120,7 +120,7 @@ function CompanyHeader({ security }: { security: SecurityListItem }) {
             </Badge>
           )}
         </p>
-        <h1 className="display-lg text-balance text-ink lg:display-xl">{company.name}</h1>
+        <h1 className="display-md text-balance text-ink lg:display-lg">{company.name}</h1>
         <ul
           aria-label="Classification"
           className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-secondary"
@@ -343,7 +343,15 @@ async function MembershipsRegion({ security }: { security: SecurityListItem }) {
         action={
           isSelectableForIndex(security) ? (
             <Button asChild variant="outline" leadingIcon={<Plus />}>
-              <Link href={createWithCompanyHref(security.symbol)}>Start an index</Link>
+              <Link
+                href={
+                  viewer
+                    ? createWithCompanyHref(security.symbol)
+                    : authHref("/sign-up", createWithCompanyHref(security.symbol))
+                }
+              >
+                Start an index
+              </Link>
             </Button>
           ) : (
             <Button asChild variant="outline">
@@ -376,6 +384,16 @@ async function MembershipsRegion({ security }: { security: SecurityListItem }) {
                   ? "target weight"
                   : `weight now · target ${formatWeight(targetWeight)}`}
               </span>
+              {index.stats ? (
+                <span className="flex items-center gap-1.5 text-xs text-ink-tertiary sm:mt-1">
+                  <DataBadge kind="total-return" short size="sm" />
+                  {index.currency !== security.currency ? (
+                    <span title={`Index figures in ${index.currency}`}>
+                      Index in {index.currency}
+                    </span>
+                  ) : null}
+                </span>
+              ) : null}
             </p>
           </li>
         ))}

@@ -124,7 +124,10 @@ export {
   deleteIndex,
   /** `duplicateIndex(sourceSlug, userId)` → a new draft attributed to the source. */
   duplicateIndex,
-  /** `checkSlugAvailability({ slug, indexId? })` → whether `/i/<slug>` can be claimed. */
+  /**
+   * `checkSlugAvailability({ slug, indexId? }, userId?)` → whether `/i/<slug>` can be claimed.
+   * `indexId` only counts for an index `userId` owns.
+   */
   checkSlugAvailability,
   /** A free, valid address suggested from an index name. */
   suggestIndexSlug,

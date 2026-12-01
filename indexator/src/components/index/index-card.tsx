@@ -6,9 +6,9 @@ import { CreatorChip } from "@/components/social/people";
 import { SaveButton } from "@/components/social/save-button";
 import { Button, Card, CardLink, Delta, Skeleton } from "@/components/ui";
 import { categoryName } from "@/lib/domain/categories";
-import type { IndexCardData } from "@/lib/indices/types";
+import type { IndexCardData, IndexCardStats } from "@/lib/indices/types";
 import { cn } from "@/lib/utils/cn";
-import { formatCompactCount, formatIndexLevel, pluralize } from "@/lib/utils/format";
+import { formatCompactCount, formatDate, formatIndexLevel, pluralize } from "@/lib/utils/format";
 
 import { IndexCover } from "./index-cover";
 import { IndexDataBadges, IndexStatusBadges } from "./index-badges";
@@ -62,6 +62,59 @@ function NoTrackRecord({ className }: { className?: string }) {
 
 function canAct(index: IndexCardData, actions: boolean | undefined): boolean {
   return actions !== false && index.status !== "draft";
+}
+
+/** "As of Nov 27, 2026": the date the card's figures refer to. */
+export function asOfLabel(stats: IndexCardStats): string {
+  return `As of ${formatDate(stats.asOf, "medium")}`;
+}
+
+/** The index level with its currency, so indices in different currencies can sit side by side. */
+function Level({
+  index,
+  stats,
+  className,
+}: {
+  index: IndexCardData;
+  stats: IndexCardStats;
+  className?: string;
+}) {
+  return (
+    <p className={cn("leading-tight font-medium text-ink tabular-nums", className)}>
+      {formatIndexLevel(stats.value)}{" "}
+      <span className="text-xs font-normal text-ink-tertiary">{index.currency}</span>
+    </p>
+  );
+}
+
+/**
+ * The period return and the 1-day change, both total return (one figure when the period is the
+ * day itself). The as-of date is in the accessible text and the hover title.
+ */
+export function CardReturns({
+  stats,
+  pill = false,
+  className,
+}: {
+  stats: IndexCardStats;
+  pill?: boolean;
+  className?: string;
+}) {
+  const asOf = asOfLabel(stats);
+  return (
+    <span title={asOf} className={cn("flex flex-wrap items-center gap-x-2.5 gap-y-0.5", className)}>
+      <Delta
+        value={stats.periodReturn}
+        suffix={stats.period}
+        size="sm"
+        variant={pill ? "pill" : "text"}
+      />
+      {stats.period === "1D" ? null : (
+        <Delta value={stats.change1d} suffix="1D" size="sm" variant={pill ? "pill" : "text"} />
+      )}
+      <span className="sr-only">{asOf}</span>
+    </span>
+  );
 }
 
 function MetaLine({ index, className }: { index: IndexCardData; className?: string }) {
@@ -122,10 +175,8 @@ function DefaultCard({ index, signedIn, actions, headingLevel = "h3", className 
         {stats ? (
           <div className="flex items-end justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-lg leading-tight font-medium text-ink tabular-nums">
-                {formatIndexLevel(stats.value)}
-              </p>
-              <Delta value={stats.periodReturn} suffix={stats.period} size="sm" />
+              <Level index={index} stats={stats} className="text-lg" />
+              <CardReturns stats={stats} />
             </div>
             <Sparkline
               values={index.sparkline}
@@ -177,8 +228,11 @@ function CompactCard({ index, headingLevel = "h3", className }: IndexCardProps) 
       <div className="flex shrink-0 flex-col items-end gap-1">
         {stats ? (
           <>
-            <Delta value={stats.periodReturn} suffix={stats.period} size="sm" />
-            <IndexDataBadges index={index} withReturnType={false} className={above} />
+            <CardReturns stats={stats} className="flex-col items-end gap-y-0" />
+            <span className="flex items-center gap-1.5">
+              <span className="text-xs text-ink-tertiary">{index.currency}</span>
+              <IndexDataBadges index={index} withReturnType={false} className={above} />
+            </span>
           </>
         ) : (
           <span className="text-xs text-ink-tertiary">No track record yet</span>
@@ -235,10 +289,8 @@ function FeatureCard({
           {stats ? (
             <>
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                <p className="text-2xl leading-tight font-medium text-ink tabular-nums">
-                  {formatIndexLevel(stats.value)}
-                </p>
-                <Delta value={stats.periodReturn} suffix={stats.period} variant="pill" size="sm" />
+                <Level index={index} stats={stats} className="text-2xl" />
+                <CardReturns stats={stats} pill />
               </div>
               <Sparkline
                 values={index.sparkline}

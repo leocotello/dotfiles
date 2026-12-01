@@ -57,7 +57,6 @@ export const requestPasswordResetSchema = z.object({
 
 export const resetPasswordSchema = z
   .object({
-    token: z.string().min(1, "This reset link is invalid or has expired."),
     password: passwordSchema,
     confirmPassword: z.string(),
   })

@@ -9,7 +9,7 @@ export function indexActions(page: Page): Locator {
 
 export function followIndexButton(page: Page): Locator {
   return indexActions(page)
-    .getByRole("button", { name: /^Follow(ing)?( \d+)?$/ })
+    .getByRole("button", { name: /^Follow(ing)? index( \d+)?$/ })
     .first();
 }
 

@@ -43,7 +43,6 @@ import {
   normalizeWeights,
   slicePeriod,
   type CompositionSegment,
-  type IndexPoint,
   type IndexSeriesResult,
   type IndexSpec,
   type ISODate,
@@ -79,8 +78,6 @@ const CALCULATION_VERSION = 2;
 const SPARKLINE_POINTS = 40;
 /** Rows per INSERT; five bound values each, well below SQLite's variable limit. */
 const VALUE_ROWS_PER_INSERT = 500;
-/** Daily points returned by a preview before thinning kicks in. */
-const PREVIEW_MAX_POINTS = 520;
 /** Calendar days of prices fetched to read the latest market capitalisations. */
 const MARKET_CAP_LOOKBACK_DAYS = 14;
 /**
@@ -300,14 +297,15 @@ function toEventRecords(result: IndexSeriesResult): IndexEventRecord[] {
 }
 
 /**
- * Market-cap weights (summing to 1) as of the latest prices, with every capitalisation converted
- * into `currency`. A security without a share count or a price gets an equal-weight share.
+ * The latest market capitalisation of each security in `currency`: shares outstanding x the last
+ * close, converted with the latest FX rate on or before that close. `null` where the shares, the
+ * price or the rate is unknown.
  */
-export async function marketCapTargets(
+export async function marketCapsIn(
   items: readonly SecurityListItem[],
   currency: string,
   market: MarketDataService = getMarketData(),
-): Promise<WeightMap> {
+): Promise<Record<string, number | null>> {
   if (items.length === 0) return {};
   const latest = await market.latestTradingDate();
   const series = await market.getConstituentSeries(
@@ -330,7 +328,19 @@ export async function marketCapTargets(
         ? entry.sharesOutstanding * last.close * rate
         : null;
   }
-  return marketCapWeights(caps);
+  return caps;
+}
+
+/**
+ * Market-cap weights (summing to 1) as of the latest prices, with every capitalisation converted
+ * into `currency`. A security without a share count or a price gets an equal-weight share.
+ */
+export async function marketCapTargets(
+  items: readonly SecurityListItem[],
+  currency: string,
+  market: MarketDataService = getMarketData(),
+): Promise<WeightMap> {
+  return marketCapWeights(await marketCapsIn(items, currency, market));
 }
 
 /* ------------------------------------ writing ---------------------------------- */
@@ -692,15 +702,6 @@ export async function ensureListedIndicesFresh(): Promise<void> {
 
 /* ------------------------------------ preview ---------------------------------- */
 
-/** Keeps the first and last point and an even selection in between. */
-function thin(points: readonly IndexPoint[], max: number): IndexPoint[] {
-  if (points.length <= max) return [...points];
-  const step = (points.length - 1) / (max - 1);
-  const picked: IndexPoint[] = [];
-  for (let i = 0; i < max; i += 1) picked.push(points[Math.round(i * step)]);
-  return picked;
-}
-
 /** The latest calendar date a user anywhere may call "today" (UTC+14 is a day ahead of UTC). */
 export function latestAllowedStartDate(now: Date): ISODate {
   return addDays(toISODate(now), 1);
@@ -819,7 +820,7 @@ export async function previewIndex(
   const preview: IndexPreview = {
     hasTrackRecord,
     trackRecordReason,
-    points: hasTrackRecord ? thin(points, PREVIEW_MAX_POINTS) : [],
+    points: hasTrackRecord ? [...points] : [],
     effectiveStart: result.effectiveStart,
     asOf,
     stats: hasTrackRecord

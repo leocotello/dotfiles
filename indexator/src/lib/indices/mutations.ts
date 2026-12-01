@@ -23,6 +23,7 @@ import {
   type NewIndexConstituent,
   type Transaction,
 } from "@/lib/db";
+import { DEFAULT_CATEGORY_SLUG } from "@/lib/domain/categories";
 import { BASE_INDEX_VALUE } from "@/lib/domain/methodology";
 import { LIMITS } from "@/lib/domain/validators";
 import { equalWeights, normalizeWeights, type ISODate, type WeightMap } from "@/lib/engine";
@@ -196,16 +197,24 @@ async function availableSlug(name: string): Promise<string> {
 
 /**
  * Whether `/i/<slug>` can be claimed: valid format, not reserved, not used by another index.
- * Pass `indexId` when checking for an existing index, so its own address counts as available.
+ * Pass `indexId` when checking for an existing index, so its own address counts as available;
+ * it only counts for an index `userId` owns (anyone else would learn which id has which address).
  */
-export async function checkSlugAvailability(input: unknown): Promise<SlugAvailability> {
+export async function checkSlugAvailability(
+  input: unknown,
+  userId: string | null = null,
+): Promise<SlugAvailability> {
   const parsed = slugAvailabilitySchema.safeParse(input);
   if (!parsed.success) return { slug: "", available: false, reason: "Enter an address." };
-  const { slug, indexId } = parsed.data;
+  const { slug } = parsed.data;
   const check = checkSlug(slug);
   if (!check.ok) return { slug, available: false, reason: check.error };
   await requestTime();
-  if (await isSlugTaken(slug, indexId)) {
+  const ownIndexId =
+    parsed.data.indexId && userId && (await findOwnedIndex(parsed.data.indexId, userId))
+      ? parsed.data.indexId
+      : undefined;
+  if (await isSlugTaken(slug, ownIndexId)) {
     return { slug, available: false, reason: "This address is already taken." };
   }
   return { slug, available: true };
@@ -224,7 +233,9 @@ function metadataOf(draft: IndexDraft | IndexUpdate) {
     name: draft.name,
     tagline: draft.tagline,
     thesis: draft.thesis,
-    category: draft.category,
+    // The column cannot be empty; `categoryChosen` says whether the value is the creator's.
+    category: draft.category ?? DEFAULT_CATEGORY_SLUG,
+    categoryChosen: draft.category !== null,
     tags: draft.tags,
     icon: draft.icon,
     color: draft.color,
@@ -408,6 +419,9 @@ export async function publishIndex(
 
   if (existing.name.trim().length < LIMITS.indexNameMin) {
     return invalidField("name", "Give your index a name before publishing.");
+  }
+  if (!existing.categoryChosen) {
+    return invalidField("category", "Choose a category before publishing.");
   }
   const now = new Date();
   const dateFailure = startDateProblem(existing.startDate, now);
@@ -739,6 +753,7 @@ export async function duplicateIndex(
         tagline: source.tagline,
         thesis: source.thesis,
         category: source.category,
+        categoryChosen: source.categoryChosen,
         tags: source.tags,
         icon: source.icon,
         color: source.color,

@@ -38,9 +38,9 @@ export function AccountMenu({ user, signOutAction, variant }: AccountMenuProps) 
         <DropdownMenuTrigger
           aria-label={variant === "compact" ? `Account menu for ${user.displayName}` : undefined}
           className={cn(
-            "focus-ring duration-fast transition-colors",
+            "focus-ring transition-colors duration-fast",
             variant === "sidebar"
-              ? "hover:bg-fill data-[state=open]:bg-fill flex w-full items-center gap-3 rounded-lg p-2 text-left"
+              ? "group flex w-full items-center gap-3 rounded-lg p-2 text-left hover:bg-fill data-[state=open]:bg-fill"
               : "hit-area grid size-10 place-items-center rounded-full",
           )}
         >
@@ -54,10 +54,12 @@ export function AccountMenu({ user, signOutAction, variant }: AccountMenuProps) 
           {variant === "sidebar" ? (
             <>
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className="text-ink truncate text-sm font-medium">{user.displayName}</span>
-                <span className="text-ink-tertiary truncate text-xs">@{user.username}</span>
+                <span className="truncate text-sm font-medium text-ink">{user.displayName}</span>
+                <span className="truncate text-xs text-ink-tertiary group-hover:text-ink-secondary group-data-[state=open]:text-ink-secondary">
+                  @{user.username}
+                </span>
               </span>
-              <ChevronsUpDown aria-hidden className="text-ink-tertiary size-4 shrink-0" />
+              <ChevronsUpDown aria-hidden className="size-4 shrink-0 text-ink-tertiary" />
             </>
           ) : null}
         </DropdownMenuTrigger>
@@ -69,8 +71,8 @@ export function AccountMenu({ user, signOutAction, variant }: AccountMenuProps) 
           {variant === "compact" ? (
             <>
               <div className="flex flex-col px-2.5 py-2">
-                <span className="text-ink truncate text-sm font-medium">{user.displayName}</span>
-                <span className="text-ink-tertiary truncate text-xs">@{user.username}</span>
+                <span className="truncate text-sm font-medium text-ink">{user.displayName}</span>
+                <span className="truncate text-xs text-ink-tertiary">@{user.username}</span>
               </div>
               <DropdownMenuSeparator />
             </>

@@ -4,7 +4,7 @@ import { Skeleton } from "@/components/ui";
 
 /**
  * What `/` shows while the session is read. Most first visits are guests, so it has the guest
- * hero's footprint: headline, sentence, two actions and the live example card.
+ * hero's footprint: headline, sentence, two actions and the example index card.
  */
 export function HomeSkeleton() {
   return (

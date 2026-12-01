@@ -3,6 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { CalendarDays, Flame, Star } from "lucide-react";
 
+import { AsOfNote } from "@/components/explore/as-of-note";
 import {
   IndexCarousel,
   IndexCarouselSkeleton,
@@ -140,22 +141,25 @@ async function TrendingContent({ viewerId }: { viewerId: string | null }) {
   await connection();
   const items = await loadTrending(viewerId);
   return (
-    <IndexCarousel
-      items={items}
-      aria-label="Trending indices"
-      signedIn={viewerId !== null}
-      bleed
-      empty={
-        <EmptyState
-          framed
-          size="sm"
-          icon={<Flame aria-hidden />}
-          title="Nothing is trending yet"
-          body="Indices that people follow, save and discuss this week will show up here."
-          action={exploreAction}
-        />
-      }
-    />
+    <>
+      <IndexCarousel
+        items={items}
+        aria-label="Trending indices"
+        signedIn={viewerId !== null}
+        bleed
+        empty={
+          <EmptyState
+            framed
+            size="sm"
+            icon={<Flame aria-hidden />}
+            title="Nothing is trending yet"
+            body="Indices that people follow, save and discuss this week will show up here."
+            action={exploreAction}
+          />
+        }
+      />
+      <AsOfNote items={items} className="mt-2" />
+    </>
   );
 }
 
@@ -201,20 +205,23 @@ async function EditorPicksContent({
     .filter((index) => index.id !== hero?.id && index.id !== featured?.index.id)
     .slice(0, 3);
   return (
-    <IndexGrid
-      items={shown}
-      signedIn={viewerId !== null}
-      empty={
-        <EmptyState
-          framed
-          size="sm"
-          icon={<Star aria-hidden />}
-          title="No editor's picks right now"
-          body="Our editors highlight indices with a clear idea and a careful build. Explore everything in the meantime."
-          action={exploreAction}
-        />
-      }
-    />
+    <>
+      <IndexGrid
+        items={shown}
+        signedIn={viewerId !== null}
+        empty={
+          <EmptyState
+            framed
+            size="sm"
+            icon={<Star aria-hidden />}
+            title="No editor's picks right now"
+            body="Our editors highlight indices with a clear idea and a careful build. Explore everything in the meantime."
+            action={exploreAction}
+          />
+        }
+      />
+      <AsOfNote items={shown} className="mt-2" />
+    </>
   );
 }
 
@@ -253,19 +260,19 @@ async function CategoryTiles() {
           <li key={category.slug} className="min-w-0">
             <Link
               href={`/explore/${category.slug}`}
-              className={`${TILE} focus-ring group duration-fast hover:border-line-strong hover:bg-raised transition-colors`}
+              className={`${TILE} group focus-ring transition-colors duration-fast hover:border-line-strong hover:bg-raised`}
             >
               <span
                 aria-hidden
-                className="bg-fill text-ink-secondary group-hover:text-accent-ink grid size-10 shrink-0 place-items-center rounded-lg [&_svg]:size-5"
+                className="grid size-10 shrink-0 place-items-center rounded-lg bg-fill text-ink-secondary group-hover:text-accent-ink [&_svg]:size-5"
               >
                 {createElement(getIndexIcon(category.icon))}
               </span>
               <span className="flex min-w-0 flex-col">
-                <span className="text-ink line-clamp-2 text-sm leading-tight font-medium">
+                <span className="line-clamp-2 text-sm leading-tight font-medium text-ink">
                   {category.name}
                 </span>
-                <span className="text-ink-tertiary text-xs">
+                <span className="text-xs text-ink-tertiary">
                   {count === 0 ? "No public indices yet" : pluralize(count, "index", "indices")}
                 </span>
               </span>

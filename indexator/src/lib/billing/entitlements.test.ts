@@ -62,7 +62,7 @@ describe("plans", () => {
       "Portfolio comparisons",
       "Advanced analytics",
       "Export",
-      "Advanced alerts",
+      "Alert preferences",
     ]);
     expect(labels("creator")).toEqual([
       "Enhanced creator profile",
@@ -70,6 +70,16 @@ describe("plans", () => {
       "Advanced audience analytics",
     ]);
     expect(FEATURE_KEYS).toHaveLength(16);
+  });
+
+  it("describes only what the app does today (the page labels all of it as available)", () => {
+    const copy = FEATURE_KEYS.map(
+      (key) => `${FEATURES[key].label} ${FEATURES[key].description}`,
+    ).join("\n");
+    for (const claim of [/best and worst days/i, /additional weighting/i, /finer-grained/i]) {
+      expect(copy).not.toMatch(claim);
+    }
+    expect(FEATURES.export.description).toMatch(/indices you own/);
   });
 
   it("stacks plans: pro contains free, creator contains both", () => {
@@ -118,7 +128,10 @@ describe("can — today there are no paywalls", () => {
 });
 
 describe("isAllowed — gating is one flag away", () => {
-  const gated = (feature: FeatureKey): FeatureDefinition => ({ ...FEATURES[feature], enforced: true });
+  const gated = (feature: FeatureKey): FeatureDefinition => ({
+    ...FEATURES[feature],
+    enforced: true,
+  });
 
   it("keeps an unenforced feature open to everyone", () => {
     for (const plan of PLAN_IDS) expect(isAllowed(FEATURES.export, plan)).toBe(true);

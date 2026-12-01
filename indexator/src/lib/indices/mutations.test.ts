@@ -316,6 +316,62 @@ describe("saveDraft", () => {
   });
 });
 
+describe("a draft without a category", () => {
+  it("is saved and read back as not chosen, and cannot be published until one is picked", async () => {
+    const draft = unwrap(
+      await saveDraft(f.alice, draftInput(f, { name: "No Category Yet", category: null })),
+    );
+    expect(await indexRow(draft.id)).toMatchObject({ categoryChosen: false, status: "draft" });
+    // The builder gets "not chosen", never a default it would show as the creator's pick.
+    expect((await getIndexForEdit(draft.slug, f.alice))?.category).toBeNull();
+
+    const refused = await publishIndex(f.alice, { id: draft.id, visibility: "public" });
+    expect(refused).toMatchObject({
+      ok: false,
+      code: "invalid",
+      fieldErrors: { category: ["Choose a category before publishing."] },
+    });
+    expect((await indexRow(draft.id)).status).toBe("draft");
+
+    // A duplicate of it has not chosen either.
+    const copy = unwrap(await duplicateIndex(draft.slug, f.alice));
+    expect((await indexRow(copy.id)).categoryChosen).toBe(false);
+
+    unwrap(
+      await saveDraft(f.alice, {
+        ...draftInput(f, { name: "No Category Yet", category: "energy" }),
+        id: draft.id,
+      }),
+    );
+    expect(await indexRow(draft.id)).toMatchObject({ category: "energy", categoryChosen: true });
+    expect((await getIndexForEdit(draft.slug, f.alice))?.category).toBe("energy");
+    unwrap(await publishIndex(f.alice, { id: draft.id, visibility: "private" }));
+    expect((await indexRow(draft.id)).status).toBe("published");
+
+    // Choosing and then clearing again is "not chosen" again.
+    const second = unwrap(await saveDraft(f.alice, draftInput(f, { name: "Chosen Then Not" })));
+    expect((await indexRow(second.id)).categoryChosen).toBe(true);
+    unwrap(
+      await saveDraft(f.alice, {
+        ...draftInput(f, { name: "Chosen Then Not", category: null }),
+        id: second.id,
+      }),
+    );
+    expect((await getIndexForEdit(second.slug, f.alice))?.category).toBeNull();
+  });
+
+  it("a published index always needs one", async () => {
+    const index = await createPublished(f, f.alice, { name: "Category Required" });
+    const result = await updatePublishedIndex(f.alice, {
+      ...draftInput(f, { name: "Category Required" }),
+      id: index.id,
+      category: null,
+    });
+    expect(result).toMatchObject({ ok: false, code: "invalid" });
+    if (!result.ok) expect(Object.keys(result.fieldErrors ?? {})).toEqual(["category"]);
+  });
+});
+
 describe("publishIndex", () => {
   it("publishes a valid draft, sets the live inception and computes its values", async () => {
     const draft = await createDraft(f, f.alice, { name: "Ready To Go" });
@@ -446,11 +502,17 @@ describe("publishIndex", () => {
       available: false,
     });
     expect(
-      await checkSlugAvailability({ slug: " Shared-Address ", indexId: first.id }),
+      await checkSlugAvailability({ slug: " Shared-Address ", indexId: first.id }, f.alice),
     ).toMatchObject({
       available: true,
       slug: "shared-address",
     });
+    // Somebody else's index id changes nothing: it would confirm which id owns the address.
+    for (const stranger of [f.bob, null]) {
+      expect(
+        await checkSlugAvailability({ slug: "shared-address", indexId: first.id }, stranger),
+      ).toMatchObject({ available: false });
+    }
     expect(await checkSlugAvailability({ slug: "library" })).toMatchObject({ available: false });
     expect(await checkSlugAvailability({ slug: "x" })).toMatchObject({ available: false });
     expect(await checkSlugAvailability({ slug: "free-address" })).toEqual({

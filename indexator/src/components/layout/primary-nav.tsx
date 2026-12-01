@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, use } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -13,16 +13,31 @@ import { isCurrentDestination, NAV_DESTINATIONS } from "./nav";
  * Both navigations read the pathname, which is not known while a dynamic route is prerendered.
  * Each one therefore brings its own Suspense boundary whose fallback is the same markup with no
  * active item — the static shell is complete and nothing shifts when the active state arrives.
+ * The viewer's username (a promise the shell starts, read inside the same boundary) lets Profile
+ * light up on the viewer's own /u/<username>.
  */
 
-function SidebarNavList({ pathname }: { pathname: string | null }) {
+/** Resolves to the signed-in viewer's username, or `null` for a guest. */
+export type ViewerUsername = Promise<string | null>;
+
+function useViewerUsername(viewer: ViewerUsername | undefined): string | null {
+  return viewer ? use(viewer) : null;
+}
+
+function SidebarNavList({
+  pathname,
+  username = null,
+}: {
+  pathname: string | null;
+  username?: string | null;
+}) {
   const create = NAV_DESTINATIONS.find((destination) => destination.primary);
   return (
     <div className="flex flex-col gap-6">
       {create ? (
         <Link
           href={create.href}
-          aria-current={isCurrentDestination(create, pathname) ? "page" : undefined}
+          aria-current={isCurrentDestination(create, pathname, username) ? "page" : undefined}
           className={cn(
             buttonVariants({ variant: "primary", size: "md", fullWidth: true }),
             "justify-start gap-2.5 px-3",
@@ -34,14 +49,14 @@ function SidebarNavList({ pathname }: { pathname: string | null }) {
       ) : null}
       <ul className="flex flex-col gap-0.5">
         {NAV_DESTINATIONS.filter((destination) => !destination.primary).map((destination) => {
-          const current = isCurrentDestination(destination, pathname);
+          const current = isCurrentDestination(destination, pathname, username);
           return (
             <li key={destination.href}>
               <Link
                 href={destination.href}
                 aria-current={current ? "page" : undefined}
                 className={cn(
-                  "focus-ring duration-fast flex h-10 items-center gap-3 rounded-lg px-3 text-base font-medium transition-colors pointer-coarse:h-11",
+                  "flex h-10 items-center gap-3 rounded-lg px-3 text-base font-medium focus-ring transition-colors duration-fast pointer-coarse:h-11",
                   current ? "bg-fill text-ink" : "text-ink-secondary hover:bg-fill hover:text-ink",
                 )}
               >
@@ -63,36 +78,43 @@ function SidebarNavList({ pathname }: { pathname: string | null }) {
   );
 }
 
-function CurrentSidebarNav() {
-  return <SidebarNavList pathname={usePathname()} />;
+function CurrentSidebarNav({ viewer }: { viewer?: ViewerUsername }) {
+  const pathname = usePathname();
+  return <SidebarNavList pathname={pathname} username={useViewerUsername(viewer)} />;
 }
 
 /** Desktop sidebar: the Create button, then the other four destinations. */
-export function SidebarNav() {
+export function SidebarNav({ viewer }: { viewer?: ViewerUsername }) {
   return (
     <Suspense fallback={<SidebarNavList pathname={null} />}>
-      <CurrentSidebarNav />
+      <CurrentSidebarNav viewer={viewer} />
     </Suspense>
   );
 }
 
-function BottomNavList({ pathname }: { pathname: string | null }) {
+function BottomNavList({
+  pathname,
+  username = null,
+}: {
+  pathname: string | null;
+  username?: string | null;
+}) {
   return (
     <ul className="mx-auto grid h-(--bottomnav-h) max-w-lg grid-cols-5">
       {NAV_DESTINATIONS.map((destination) => {
-        const current = isCurrentDestination(destination, pathname);
+        const current = isCurrentDestination(destination, pathname, username);
         return (
           <li key={destination.href} className="min-w-0">
             <Link
               href={destination.href}
               aria-current={current ? "page" : undefined}
               className={cn(
-                "group focus-ring duration-fast relative flex h-full flex-col items-center justify-center gap-1 rounded-lg -outline-offset-4 transition-colors",
+                "group relative flex h-full flex-col items-center justify-center gap-1 rounded-lg focus-ring -outline-offset-4 transition-colors duration-fast",
                 current ? "text-ink" : "text-ink-tertiary",
               )}
             >
               {destination.primary ? (
-                <span className="bg-accent text-on-accent duration-fast group-active:bg-accent-pressed grid h-7 w-12 place-items-center rounded-full shadow-xs transition-colors">
+                <span className="grid h-7 w-12 place-items-center rounded-full bg-accent text-on-accent shadow-xs transition-colors duration-fast group-active:bg-accent-pressed">
                   <destination.icon aria-hidden className="size-5" strokeWidth={2.5} />
                 </span>
               ) : (
@@ -106,14 +128,14 @@ function BottomNavList({ pathname }: { pathname: string | null }) {
               )}
               <span
                 className={cn(
-                  "text-2xs max-w-full truncate px-1 leading-none font-medium",
+                  "max-w-full truncate px-1 text-2xs leading-none font-medium",
                   destination.primary && !current && "text-ink-secondary",
                 )}
               >
                 {destination.label}
               </span>
               {current && !destination.primary ? (
-                <span aria-hidden className="bg-ink absolute top-0 h-0.5 w-8 rounded-full" />
+                <span aria-hidden className="absolute top-0 h-0.5 w-8 rounded-full bg-ink" />
               ) : null}
             </Link>
           </li>
@@ -123,20 +145,22 @@ function BottomNavList({ pathname }: { pathname: string | null }) {
   );
 }
 
-function CurrentBottomNav() {
-  return <BottomNavList pathname={usePathname()} />;
+function CurrentBottomNav({ viewer }: { viewer?: ViewerUsername }) {
+  const pathname = usePathname();
+  return <BottomNavList pathname={pathname} username={useViewerUsername(viewer)} />;
 }
 
 /** Mobile tab bar: five destinations, Create emphasised in the middle. Fixed above the home indicator. */
-export function BottomNav() {
+export function BottomNav({ viewer }: { viewer?: ViewerUsername }) {
   return (
     <nav
       aria-label="Primary"
       data-bottom-nav
-      className="z-nav border-line bg-paper px-safe pb-safe fixed inset-x-0 bottom-0 border-t lg:hidden"
+      data-keyboard-hide
+      className="fixed inset-x-0 bottom-0 z-nav border-t border-line bg-paper px-safe pb-safe lg:hidden"
     >
       <Suspense fallback={<BottomNavList pathname={null} />}>
-        <CurrentBottomNav />
+        <CurrentBottomNav viewer={viewer} />
       </Suspense>
     </nav>
   );

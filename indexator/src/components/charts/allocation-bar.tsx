@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils/cn";
 import { formatPercent } from "@/lib/utils/format";
 
 import { chartColorVar, chartOnColorVar, foldShares, type ShareDatum } from "./colors";
-import { estimateTextWidth, formatShare } from "./format";
+import { estimateTextWidth, formatShare, roundSharesToTotal } from "./format";
 import { useElementSize } from "./use-element-size";
 
 export interface AllocationBarProps extends Omit<React.ComponentProps<"div">, "children"> {
@@ -47,7 +47,7 @@ export function AllocationBar({
   keepOrder = false,
   size = "tall",
   showLegend = true,
-  formatValue = (value) => formatShare(value, 1),
+  formatValue: customFormat,
   className,
   ...props
 }: AllocationBarProps) {
@@ -55,6 +55,9 @@ export function AllocationBar({
   const [barRef, { width }] = useElementSize<HTMLDivElement>();
   const segments = foldShares(data, { max: maxSegments, keepOrder });
   const total = segments.reduce((sum, segment) => sum + segment.value, 0);
+  const formatValue = customFormat ?? ((value: number) => formatShare(value, 1));
+  // With the default one-decimal format, the printed shares add up to the printed total.
+  const shown = customFormat ? null : roundSharesToTotal(segments.map((segment) => segment.value));
   const remainder = editing && total < 1 - COMPLETE_TOLERANCE ? 1 - total : 0;
   const overflow = editing && total > 1 + COMPLETE_TOLERANCE ? total - 1 : 0;
   const denominator = Math.max(1, total + remainder);
@@ -65,7 +68,7 @@ export function AllocationBar({
   const placed = segments.map((segment, index) => {
     const start = segments.slice(0, index).reduce((sum, previous) => sum + previous.value, 0);
     const px = (segment.value / denominator) * usable;
-    const text = formatValue(segment.value);
+    const text = formatValue(shown?.[index] ?? segment.value);
     return {
       ...segment,
       start,
@@ -96,7 +99,7 @@ export function AllocationBar({
           className={cn("relative flex w-full gap-[2px]", tall ? "h-7" : "h-2")}
         >
           {placed.length === 0 && remainder === 0 ? (
-            <div className={cn("bg-sunken w-full", tall ? "rounded-xs" : "rounded-full")} />
+            <div className={cn("w-full bg-sunken", tall ? "rounded-xs" : "rounded-full")} />
           ) : null}
           {placed.map((segment, index) => {
             const isActive = segment.key === activeKey;
@@ -108,7 +111,7 @@ export function AllocationBar({
                 onPointerEnter={() => setActiveKey(segment.key)}
                 onPointerLeave={() => setActiveKey(null)}
                 className={cn(
-                  "duration-base ease-standard flex min-w-0 items-center overflow-hidden transition-[flex-grow,opacity]",
+                  "flex min-w-0 items-center overflow-hidden transition-[flex-grow,opacity] duration-base ease-standard",
                   tall ? "rounded-xs" : "rounded-[2px]",
                   !tall && isFirst && "rounded-l-full",
                   !tall && isLast && "rounded-r-full",
@@ -132,7 +135,7 @@ export function AllocationBar({
           {remainder > 0 ? (
             <div
               className={cn(
-                "border-warning bg-warning-subtle duration-base ease-standard flex min-w-1 items-center justify-end overflow-hidden border border-dashed transition-[flex-grow]",
+                "flex min-w-1 items-center justify-end overflow-hidden border border-dashed border-warning bg-warning-subtle transition-[flex-grow] duration-base ease-standard",
                 tall ? "rounded-xs" : "rounded-r-full",
               )}
               style={{ flexGrow: remainder, flexBasis: 0 }}
@@ -140,7 +143,7 @@ export function AllocationBar({
               {tall &&
               (remainder / denominator) * usable >=
                 estimateTextWidth(formatValue(remainder)) + 14 ? (
-                <span className="text-warning px-2 text-xs font-semibold whitespace-nowrap tabular-nums">
+                <span className="px-2 text-xs font-semibold whitespace-nowrap text-warning tabular-nums">
                   {formatValue(remainder)}
                 </span>
               ) : null}
@@ -149,7 +152,7 @@ export function AllocationBar({
           {overflow > 0 ? (
             <div
               aria-hidden
-              className="border-warning pointer-events-none absolute inset-y-[-3px] right-0 rounded-xs border-2"
+              className="pointer-events-none absolute inset-y-[-3px] right-0 rounded-xs border-2 border-warning"
               style={{
                 left: `${(1 / denominator) * 100}%`,
                 background:
@@ -161,7 +164,7 @@ export function AllocationBar({
         {active && width > 0 ? (
           <div
             aria-hidden
-            className="bg-ink text-ink-inverse pointer-events-none absolute bottom-full z-10 mb-2 -translate-x-1/2 rounded-md px-2 py-1 text-xs font-medium whitespace-nowrap shadow-md"
+            className="pointer-events-none absolute bottom-full z-10 mb-2 -translate-x-1/2 rounded-md bg-ink px-2 py-1 text-xs font-medium whitespace-nowrap text-ink-inverse shadow-md"
             style={{
               left: `clamp(4rem, ${((active.start + active.value / 2) / denominator) * 100}%, calc(100% - 4rem))`,
             }}
@@ -201,7 +204,7 @@ export function AllocationBar({
               onFocus={() => setActiveKey(segment.key)}
               onBlur={() => setActiveKey(null)}
               className={cn(
-                "focus-ring duration-fast inline-flex h-7 max-w-full items-center gap-1.5 rounded-md px-1.5 text-xs transition-[background-color,opacity]",
+                "inline-flex h-7 max-w-full items-center gap-1.5 rounded-md px-1.5 text-xs focus-ring transition-[background-color,opacity] duration-fast",
                 segment.key === activeKey && "bg-fill",
                 activeKey && segment.key !== activeKey && "opacity-60",
               )}
@@ -211,7 +214,7 @@ export function AllocationBar({
                 className="size-2 shrink-0 rounded-[2px]"
                 style={{ background: chartColorVar(segment.color) }}
               />
-              <span className="text-ink truncate">{segment.label}</span>
+              <span className="truncate text-ink">{segment.label}</span>
               <span className="text-ink-tertiary tabular-nums">{segment.text}</span>
             </li>
           ))}

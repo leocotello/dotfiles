@@ -75,6 +75,11 @@ export const indices = sqliteTable(
     /** The creator's long-form thesis. */
     thesis: text("thesis").notNull().default(""),
     category: text("category").$type<CategorySlug>().notNull(),
+    /**
+     * `false` while a draft's creator has not picked a category: `category` then only holds a
+     * placeholder that must never be shown as their choice, and the draft cannot be published.
+     */
+    categoryChosen: boolean("category_chosen").notNull().default(true),
     tags: json("tags").$type<string[]>().notNull().default(jsonDefault([])),
     icon: text("icon").$type<IndexIconName>().notNull().default(DEFAULT_INDEX_ICON),
     color: text("color").$type<IndexColor>().notNull().default(DEFAULT_INDEX_COLOR),

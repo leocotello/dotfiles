@@ -5,7 +5,7 @@ import { CardLink, Delta, EmptyState, HorizontalScroller, Skeleton } from "@/com
 import type { IndexCardData } from "@/lib/indices/types";
 import { cn } from "@/lib/utils/cn";
 
-import { IndexCard, IndexCardSkeleton } from "./index-card";
+import { asOfLabel, IndexCard, IndexCardSkeleton } from "./index-card";
 import { IndexCover } from "./index-cover";
 import { IndexDataBadges } from "./index-badges";
 import { indexHref } from "./links";
@@ -145,7 +145,9 @@ export function IndexRankList({
                   {index.name}
                 </CardLink>
               </Heading>
-              <p className="truncate text-xs text-ink-tertiary">{index.creator.displayName}</p>
+              <p className="truncate text-xs text-ink-tertiary">
+                {index.creator.displayName} · {index.currency}
+              </p>
             </div>
             {index.stats ? (
               <>
@@ -156,11 +158,14 @@ export function IndexRankList({
                   decorative
                   className="hidden w-18 shrink-0 sm:block"
                 />
-                <Delta
-                  value={index.stats.periodReturn}
-                  size="sm"
-                  className="w-20 shrink-0 justify-end"
-                />
+                <span
+                  title={asOfLabel(index.stats)}
+                  className="flex min-w-20 shrink-0 flex-col items-end"
+                >
+                  <Delta value={index.stats.periodReturn} suffix={index.stats.period} size="sm" />
+                  <Delta value={index.stats.change1d} suffix="1D" size="xs" />
+                  <span className="sr-only">{asOfLabel(index.stats)}</span>
+                </span>
               </>
             ) : (
               <span className="shrink-0 text-xs text-ink-tertiary">No track record yet</span>

@@ -7,8 +7,10 @@ import "server-only";
 
 import { cookies, headers } from "next/headers";
 
-import { isProduction } from "@/lib/config/env";
+import { env, isProduction } from "@/lib/config/env";
 import { resolvePreferences, THEME_COOKIE, THEME_COOKIE_MAX_AGE } from "@/lib/domain/preferences";
+
+import { clientIpFromForwardedFor } from "./client-ip";
 
 /** `__Host-` pins the cookie to this exact origin over HTTPS; it needs `Secure`, so production only. */
 export const SESSION_COOKIE = isProduction ? "__Host-indexator_session" : "indexator_session";
@@ -71,15 +73,39 @@ export async function tryCookieWrite(write: () => Promise<void>): Promise<void> 
   }
 }
 
-/** The client IP as reported by the platform proxy (first `x-forwarded-for` hop). */
+/**
+ * The client address for per-address limits: the `X-Forwarded-For` entry written by the outermost
+ * of the `TRUSTED_PROXY_HOPS` proxies in front of the app, or `UNKNOWN_CLIENT_IP` when no proxy is
+ * trusted. Anything a client can put in the header itself is never used.
+ */
 export async function getClientIp(): Promise<string> {
-  const list = await headers();
-  const forwarded = list.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return forwarded || list.get("x-real-ip")?.trim() || "unknown";
+  return clientIpFromForwardedFor((await headers()).get("x-forwarded-for"), env.TRUSTED_PROXY_HOPS);
 }
 
 export async function getUserAgent(): Promise<string | null> {
   return (await headers()).get("user-agent");
+}
+
+/**
+ * Carries a password-reset token from the mailed link to the form, so the secret never sits in
+ * the address of a rendered page (history, referrers, shared route caches). Scoped to the reset
+ * pages and far shorter-lived than the token.
+ */
+export const PASSWORD_RESET_COOKIE = "indexator_password_reset";
+
+export const PASSWORD_RESET_COOKIE_OPTIONS = {
+  ...baseCookie,
+  path: "/reset-password",
+  maxAge: 30 * 60,
+} as const;
+
+/** The reset token handed over by the mailed link, or `null`. */
+export async function readPasswordResetToken(): Promise<string | null> {
+  return (await cookies()).get(PASSWORD_RESET_COOKIE)?.value ?? null;
+}
+
+export async function deletePasswordResetCookie(): Promise<void> {
+  (await cookies()).set(PASSWORD_RESET_COOKIE, "", { ...PASSWORD_RESET_COOKIE_OPTIONS, maxAge: 0 });
 }
 
 /** Short-lived cookies for the OAuth round trip (state, PKCE verifier, return path). */

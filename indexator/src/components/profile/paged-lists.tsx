@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 
+import { AsOfNote } from "@/components/explore/as-of-note";
 import { IndexGrid } from "@/components/index";
 import { UserListItem } from "@/components/social";
 import { LoadMore, toast } from "@/components/ui";
@@ -94,7 +95,10 @@ export function PagedIndices({
   const list = usePaged(first, (cursor) => loadProfileIndicesAction({ username, kind, cursor }));
   return (
     <div className="flex flex-col gap-6" aria-busy={list.pending}>
-      <IndexGrid items={list.items} signedIn={signedIn} />
+      <div className="flex flex-col gap-3">
+        <AsOfNote items={list.items} />
+        <IndexGrid items={list.items} signedIn={signedIn} />
+      </div>
       {list.hasMore ? <LoadMore loading={list.pending} onClick={list.loadMore} /> : null}
     </div>
   );

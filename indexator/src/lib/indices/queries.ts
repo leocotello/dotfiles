@@ -53,6 +53,7 @@ import {
   exposuresOf,
   liveFromOf,
   loadIndexVersions,
+  marketCapsIn,
   type VersionWithConstituents,
 } from "./compute";
 import { requestTime } from "./request-time";
@@ -325,44 +326,72 @@ export async function getIndexDetail(slug: string, viewer: Viewer): Promise<Inde
   ]);
   const securities = new Map(items.map((item) => [item.id, item]));
   const memberItems = members.flatMap((member) => securities.get(member.securityId) ?? []);
-  const quotes = await market.getQuotes(memberItems.map(toSecurityRef));
 
-  const { weights, inForce } = compositionWeights(members, cache?.currentWeights ?? {});
-  const constituents: IndexConstituentRow[] = members.flatMap((member) => {
-    const item = securities.get(member.securityId);
-    if (!item) return [];
-    const quote = quotes.get(item.id);
-    return [
-      {
-        securityId: item.id,
-        symbol: item.symbol,
-        ticker: item.ticker,
-        position: member.position,
-        company: {
-          id: item.company.id,
-          slug: item.company.slug,
-          name: item.company.name,
-          description: item.company.description,
-          logoUrl: item.company.logoUrl,
+  // An edited version waits for its effective date; until then every figure (level, returns,
+  // drifted weights) still belongs to the version before it.
+  const compositionPending = current !== undefined && current.effectiveFrom > latest;
+  const inForceVersion = compositionPending
+    ? versions.findLast((version) => version.id !== current?.id && version.effectiveFrom <= latest)
+    : undefined;
+  const inForceMembers = inForceVersion?.constituents ?? [];
+  const inForceItems = inForceMembers.flatMap((member) => securities.get(member.securityId) ?? []);
+  const shownItems = [...new Map([...memberItems, ...inForceItems].map((i) => [i.id, i])).values()];
+  const [quotes, marketCaps] = await Promise.all([
+    market.getQuotes(shownItems.map(toSecurityRef)),
+    marketCapsIn(shownItems, index.currency, market),
+  ]);
+
+  const engineWeights = cache?.currentWeights ?? {};
+  const rowsOf = (
+    versionMembers: VersionWithConstituents["constituents"],
+    pending: boolean,
+  ): { rows: IndexConstituentRow[]; weights: Record<string, number> } => {
+    // A pending composition has no drifted weights, even when it has the same members as the
+    // one in force (whose weights the engine reports).
+    const { weights, inForce } = pending
+      ? compositionWeights(versionMembers, {})
+      : compositionWeights(versionMembers, engineWeights);
+    const rows = versionMembers.flatMap((member) => {
+      const item = securities.get(member.securityId);
+      if (!item) return [];
+      const quote = quotes.get(item.id);
+      return [
+        {
+          securityId: item.id,
+          symbol: item.symbol,
+          ticker: item.ticker,
+          position: member.position,
+          company: {
+            id: item.company.id,
+            slug: item.company.slug,
+            name: item.company.name,
+            description: item.company.description,
+            logoUrl: item.company.logoUrl,
+          },
+          exchange: { mic: item.exchange.mic, code: item.exchange.code, name: item.exchange.name },
+          sector: item.company.sector,
+          industry: item.company.industry,
+          country: item.company.country,
+          countryName: countryName(item.company.country),
+          currency: item.currency,
+          isActive: item.isActive,
+          targetWeight: member.targetWeight,
+          currentWeight: inForce && cache ? (weights[item.id] ?? 0) : null,
+          price: quote?.price ?? null,
+          change1d: quote?.changePct ?? null,
+          marketCap: quote?.marketCap ?? null,
+          marketCapInIndexCurrency: marketCaps[item.id] ?? null,
+          priceAsOf: quote?.asOf ?? null,
+          rationale: member.rationale,
+          evidence: member.evidence,
         },
-        exchange: { mic: item.exchange.mic, code: item.exchange.code, name: item.exchange.name },
-        sector: item.company.sector,
-        industry: item.company.industry,
-        country: item.company.country,
-        countryName: countryName(item.company.country),
-        currency: item.currency,
-        isActive: item.isActive,
-        targetWeight: member.targetWeight,
-        currentWeight: inForce && cache ? (weights[item.id] ?? 0) : null,
-        price: quote?.price ?? null,
-        change1d: quote?.changePct ?? null,
-        marketCap: quote?.marketCap ?? null,
-        priceAsOf: quote?.asOf ?? null,
-        rationale: member.rationale,
-        evidence: member.evidence,
-      },
-    ];
-  });
+      ];
+    });
+    return { rows, weights };
+  };
+  const shown = rowsOf(members, compositionPending);
+  const constituents = shown.rows;
+  const inForceShown = inForceVersion ? rowsOf(inForceMembers, false) : null;
 
   const liveFrom = liveFromOf(index);
   let performance: IndexPerformance | null = null;
@@ -380,6 +409,33 @@ export async function getIndexDetail(slug: string, viewer: Viewer): Promise<Inde
   const hasTrackRecord = points.length >= 2;
   const provenance = provenanceOf(head.cache, market, quotes.size > 0);
   const warnings = head.cache?.warnings ?? [];
+
+  const methodologyOf = (
+    version: VersionWithConstituents | undefined,
+    versionItems: readonly SecurityListItem[],
+  ) =>
+    describeMethodology({
+      name: index.name,
+      baseValue: index.baseValue,
+      currency: index.currency,
+      startDate: index.startDate,
+      effectiveStart: cache?.effectiveStart ?? null,
+      method: version?.weightingMethod ?? "equal",
+      rebalance: version?.rebalanceFrequency ?? "quarterly",
+      constituentCount: version?.constituents.length ?? 0,
+      constituentCurrencies: versionItems.map((item) => item.currency),
+      liveFrom,
+      // A pending version is not part of the calculation yet.
+      versionCount: Math.max(
+        versions.filter((v) => v.version <= (version?.version ?? 1)).length,
+        1,
+      ),
+      defaultReturnType: index.defaultReturnType,
+      adjustedPrices: market.info.capabilities.adjustedPrices,
+      isDemoData: provenance.isDemo,
+      dataSource: provenance.source,
+      warnings,
+    });
 
   const badges: IndexBadge[] = [];
   if (index.status === "draft") badges.push("draft");
@@ -425,27 +481,21 @@ export async function getIndexDetail(slug: string, viewer: Viewer): Promise<Inde
     weightingMethod: current?.weightingMethod ?? "equal",
     rebalanceFrequency: current?.rebalanceFrequency ?? "quarterly",
     constituents,
-    compositionPending: current !== undefined && current.effectiveFrom > latest,
+    compositionPending,
     compositionEffectiveFrom: current?.effectiveFrom ?? null,
-    exposures: exposuresOf(weights, securities),
-    methodology: describeMethodology({
-      name: index.name,
-      baseValue: index.baseValue,
-      currency: index.currency,
-      startDate: index.startDate,
-      effectiveStart: cache?.effectiveStart ?? null,
-      method: current?.weightingMethod ?? "equal",
-      rebalance: current?.rebalanceFrequency ?? "quarterly",
-      constituentCount: members.length,
-      constituentCurrencies: memberItems.map((item) => item.currency),
-      liveFrom,
-      versionCount: Math.max(versions.length, 1),
-      defaultReturnType: index.defaultReturnType,
-      adjustedPrices: market.info.capabilities.adjustedPrices,
-      isDemoData: provenance.isDemo,
-      dataSource: provenance.source,
-      warnings,
-    }),
+    inForce:
+      inForceVersion && inForceShown
+        ? {
+            weightingMethod: inForceVersion.weightingMethod,
+            rebalanceFrequency: inForceVersion.rebalanceFrequency,
+            methodology: methodologyOf(inForceVersion, inForceItems),
+            constituentCount: inForceMembers.length,
+            effectiveFrom: inForceVersion.effectiveFrom,
+            constituents: inForceShown.rows,
+          }
+        : null,
+    exposures: exposuresOf((inForceShown ?? shown).weights, securities),
+    methodology: methodologyOf(current, memberItems),
     warnings,
     versions: summarizeVersions(versions, current?.id, securities, latest),
     events: [...(head.cache?.events ?? [])].reverse(),
@@ -836,18 +886,45 @@ function csvCell(value: string | number | null | undefined): string {
   return /[",\r\n]/.test(guarded) ? `"${guarded.replace(/"/g, '""')}"` : guarded;
 }
 
-function toCsv(header: string[], rows: (string | number | null | undefined)[][]): string {
-  return [header, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n") + "\r\n";
+/**
+ * `# ` note lines above the header row, which most spreadsheet tools skip or show as notes. Each
+ * line goes through `csvCell` like any other value: it stays one cell whatever a user-supplied
+ * name contains (quoted when it holds a comma or a quote), and a cell starting with `# ` can
+ * never be read as a formula. The fixed wording avoids commas so ordinary files stay unquoted.
+ */
+function csvNotes(lines: readonly string[]): string {
+  return lines.map((line) => `${csvCell(`# ${line.replace(/[\r\n]+/g, " ")}`)}\r\n`).join("");
+}
+
+function toCsv(
+  notes: readonly string[],
+  header: string[],
+  rows: (string | number | null | undefined)[][],
+): string {
+  const table = [header, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n");
+  return `${csvNotes(notes)}${table}\r\n`;
 }
 
 function percent(fraction: number | null): number | null {
   return fraction === null ? null : Math.round(fraction * 1e6) / 1e4;
 }
 
+const CSV_DISCLAIMER =
+  "A user-created thematic basket for tracking ideas: not a fund or an investable product and not investment advice.";
+
+function csvSourceNote(provenance: { source: string; isDemo: boolean }): string {
+  return `Data source: ${provenance.source}${provenance.isDemo ? " (DEMO DATA: simulated prices for illustration - not real market data)" : ""}`;
+}
+
 /**
  * A CSV export of an index: its `constituents` table or its daily `values`. Every row names the
  * data source and says whether it is demo data, and each value is marked backtest or live, so an
  * exported file cannot be mistaken for something it is not. `null` when the viewer may not see it.
+ *
+ * While an edited version waits for its effective date, the constituents file lists the version
+ * in force (the one the index is calculated with: its targets next to its drifted weights) and a
+ * note names the date the new composition applies from. Targets and current weights in one row
+ * therefore always belong to the same version.
  */
 export async function getIndexCsv(
   slug: string,
@@ -859,10 +936,30 @@ export async function getIndexCsv(
     const detail = await getIndexDetail(slug, viewer);
     if (!detail) return null;
     const { source, isDemo } = detail.provenance;
-    const stamp = detail.performance?.asOf ?? toISODate(new Date());
+    const asOf = detail.performance?.asOf ?? null;
+    const stamp = asOf ?? toISODate(new Date());
+    const rows = detail.inForce?.constituents ?? detail.constituents;
+    const drifted = rows.some((row) => row.currentWeight !== null);
+    const notes = [
+      `${detail.name}: companies and weights${asOf ? ` (as of ${asOf})` : ""}`,
+      csvSourceNote(detail.provenance),
+      "change_1d_pct is the latest one-day price change; price and market_cap are in each company's trading currency (price_currency).",
+      drifted
+        ? `target_weight_pct is the weight the method assigns at each rebalance; current_weight_pct is where prices have moved it since${asOf ? ` (as of ${asOf})` : ""}.`
+        : "target_weight_pct is the weight the method assigns at each rebalance; current_weight_pct is empty until the composition has been calculated.",
+      ...(detail.inForce
+        ? [
+            `These are the companies and weights the index is calculated with today (in force since ${detail.inForce.effectiveFrom}). A new composition of ${detail.constituents.length} companies takes effect on ${detail.compositionEffectiveFrom}.`,
+          ]
+        : detail.compositionPending
+          ? [`This composition takes effect on ${detail.compositionEffectiveFrom}.`]
+          : []),
+      CSV_DISCLAIMER,
+    ];
     return {
       filename: `${detail.slug}-constituents-${stamp}.csv`,
       content: toCsv(
+        notes,
         [
           "company",
           "ticker",
@@ -882,7 +979,7 @@ export async function getIndexCsv(
           "data_source",
           "demo_data",
         ],
-        detail.constituents.map((row) => [
+        rows.map((row) => [
           row.company.name,
           row.ticker,
           row.exchange.code,
@@ -892,10 +989,12 @@ export async function getIndexCsv(
           row.countryName,
           percent(row.targetWeight),
           percent(row.currentWeight),
-          row.price,
+          // Finer than any quoted tick; drops the float noise of the adjustment arithmetic.
+          row.price === null ? null : Math.round(row.price * 1e4) / 1e4,
           row.currency,
           percent(row.change1d),
-          row.marketCap,
+          // Shares x price carries floating-point noise far below one currency unit.
+          row.marketCap === null ? null : Math.round(row.marketCap),
           row.priceAsOf,
           row.rationale,
           source,
@@ -924,6 +1023,13 @@ export async function getIndexCsv(
   return {
     filename: `${index.slug}-values-${stamp}.csv`,
     content: toCsv(
+      [
+        `${index.name}: daily index values${points.length > 0 ? ` (as of ${stamp})` : ""}`,
+        csvSourceNote(provenance),
+        `price_return_level = price return (price changes only); total_return_level = total return (dividends reinvested). Base value ${index.baseValue} on the start date.`,
+        "Rows marked track_record=backtest are a hypothetical backtest from before the index was published.",
+        CSV_DISCLAIMER,
+      ],
       [
         "date",
         "price_return_level",
@@ -972,7 +1078,7 @@ export async function getIndexForEdit(slug: string, userId: string): Promise<Ind
     name: index.name,
     tagline: index.tagline,
     thesis: index.thesis,
-    category: index.category,
+    category: index.categoryChosen ? index.category : null,
     tags: index.tags,
     icon: index.icon,
     color: index.color,

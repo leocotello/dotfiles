@@ -73,7 +73,7 @@ export function PreferencesForm({ user }: { user: SessionUser }) {
         </Field>
         <Field
           label="Default return type"
-          hint="Which series index charts and figures show first. You can always switch on the page."
+          hint="Preselected when you create a new index. An index page opens on the series its creator chose; you can always switch there."
         >
           <SegmentedControl
             aria-label="Default return type"

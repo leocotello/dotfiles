@@ -35,7 +35,7 @@ const envSchema = z
 
     /** Id of the market-data provider. `demo` = deterministic synthetic prices, labelled as such everywhere. */
     MARKET_DATA_PROVIDER: z.string().trim().toLowerCase().min(1).default("demo"),
-    /** API keys of the real providers; only the one selected by `MARKET_DATA_PROVIDER` is needed. */
+    /** API keys reserved for real provider adapters. None is registered yet, so they are unused. */
     TWELVE_DATA_API_KEY: optionalString,
     EODHD_API_KEY: optionalString,
 
@@ -60,6 +60,12 @@ const envSchema = z
 
     /** Per-IP limits on sign-in, sign-up, demo sign-in and password reset. Only the e2e server turns them off. */
     AUTH_IP_RATE_LIMITS: z.stringbool().default(true),
+
+    /**
+     * How many reverse proxies in front of the app append to `X-Forwarded-For`. 0 = none: the
+     * header is whatever the client sent and is ignored.
+     */
+    TRUSTED_PROXY_HOPS: z.coerce.number().int().min(0).max(10).default(0),
   })
   .superRefine((value, ctx) => {
     const pairs = [

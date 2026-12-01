@@ -27,6 +27,7 @@ import { cn } from "@/lib/utils/cn";
 import { pluralize } from "@/lib/utils/format";
 
 import { AuthPrompt } from "./auth-prompt";
+import { reachServer } from "./reach-server";
 import { useReaction } from "./use-reaction";
 
 export interface SaveButtonProps {
@@ -70,7 +71,7 @@ export function SaveButton({
 
   async function load() {
     setMenu({ status: "loading" });
-    const result = await getCollectionsForIndexAction({ indexId });
+    const result = await reachServer(() => getCollectionsForIndexAction({ indexId }));
     if (result.ok) setMenu({ status: "ready", collections: result.collections });
     else if (result.code === "unauthenticated") {
       setOpen(false);
@@ -155,9 +156,9 @@ function SaveMenu({ indexId, saved, onSavedChange, menu, setMenu, onRetry }: Sav
   async function toggle(item: CollectionMembership, contains: boolean) {
     replace(item.id, { containsIndex: contains });
     const input = { collectionId: item.id, indexId };
-    const result = contains
-      ? await addToCollectionAction(input)
-      : await removeFromCollectionAction(input);
+    const result = await reachServer(() =>
+      contains ? addToCollectionAction(input) : removeFromCollectionAction(input),
+    );
     if (result.ok) {
       replace(item.id, { containsIndex: contains, itemCount: result.itemCount });
       toast.success(contains ? `Added to ${item.name}` : `Removed from ${item.name}`);
@@ -175,9 +176,11 @@ function SaveMenu({ indexId, saved, onSavedChange, menu, setMenu, onRetry }: Sav
       return;
     }
     startCreating(async () => {
-      const result = await createCollectionAction({ name: trimmed, indexId });
+      const result = await reachServer(() => createCollectionAction({ name: trimmed, indexId }));
       if (!result.ok) {
-        setError(result.fieldErrors?.name?.[0] ?? result.error);
+        setError(
+          ("fieldErrors" in result ? result.fieldErrors?.name?.[0] : undefined) ?? result.error,
+        );
         return;
       }
       setError(null);

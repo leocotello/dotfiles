@@ -114,7 +114,12 @@ function EventList({ events }: { events: IndexDetail["events"] }) {
  * calculation's event log, with links to the general methodology and data pages.
  */
 export function AboutSection({ detail }: { detail: IndexDetail }) {
-  const { methodology } = detail;
+  // While an edited version waits for its effective date, the figures on the page still come from
+  // the version in force, so the methodology described is that one's.
+  const { inForce } = detail;
+  const methodology = inForce?.methodology ?? detail.methodology;
+  const weightingMethod = inForce?.weightingMethod ?? detail.weightingMethod;
+  const rebalanceFrequency = inForce?.rebalanceFrequency ?? detail.rebalanceFrequency;
   const sections = methodology.sections.filter((section) => section.id !== "overview");
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-8">
@@ -137,11 +142,17 @@ export function AboutSection({ detail }: { detail: IndexDetail }) {
         <div className="flex flex-col gap-3">
           <h3 className="heading-md text-ink">How it is calculated</h3>
           <p className="max-w-prose text-base text-pretty text-ink">{methodology.summary}</p>
+          {inForce ? (
+            <p
+              role="note"
+              className="max-w-prose rounded-lg bg-warning-subtle px-3 py-2 text-sm text-pretty text-ink"
+            >
+              {`A new version (${detail.constituents.length} companies, ${WEIGHTING_METHODS[detail.weightingMethod].label.toLowerCase()}, ${REBALANCE_FREQUENCIES[detail.rebalanceFrequency].label.toLowerCase()}) takes effect on ${formatDate(detail.compositionEffectiveFrom)}. Until then the index is calculated as described here.`}
+            </p>
+          ) : null}
           <dl className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
-            <Fact label="Weighting">{WEIGHTING_METHODS[detail.weightingMethod].label}</Fact>
-            <Fact label="Rebalancing">
-              {REBALANCE_FREQUENCIES[detail.rebalanceFrequency].label}
-            </Fact>
+            <Fact label="Weighting">{WEIGHTING_METHODS[weightingMethod].label}</Fact>
+            <Fact label="Rebalancing">{REBALANCE_FREQUENCIES[rebalanceFrequency].label}</Fact>
             <Fact label="Start">
               {`${formatIndexLevel(detail.baseValue, 0)} on ${formatDate(detail.performance?.effectiveStart ?? detail.startDate)}`}
             </Fact>

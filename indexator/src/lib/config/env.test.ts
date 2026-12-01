@@ -21,6 +21,7 @@ describe("parseEnv", () => {
       ENABLE_DEMO_LOGIN: true,
       ENABLE_DEV_TOOLS: false,
       AUTH_IP_RATE_LIMITS: true,
+      TRUSTED_PROXY_HOPS: 0,
     });
   });
 

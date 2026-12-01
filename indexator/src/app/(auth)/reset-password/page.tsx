@@ -9,18 +9,25 @@ import { AuthHeading } from "@/components/auth/auth-heading";
 import { ResetPasswordForm } from "@/components/auth/reset-password-form";
 import { Button } from "@/components/ui/button";
 import { isPasswordResetTokenValid } from "@/lib/auth";
+import { readPasswordResetToken } from "@/lib/auth/cookies";
 
 export const metadata: Metadata = {
   title: "Choose a new password",
   robots: { index: false, follow: false },
-  // The token is in the URL: never send it to another site.
   referrer: "no-referrer",
 };
 
-async function ResetPasswordContent({ params }: { params: Promise<{ token: string }> }) {
-  const { token } = await params;
+/**
+ * The form behind a mailed reset link. The link itself (`/reset-password/<token>`) is a route
+ * handler that stores the token in an httpOnly cookie and redirects here, so this address never
+ * contains the secret.
+ */
+async function ResetPasswordContent() {
+  // The cookie alone does not mark the render as request-time for the router's runtime prefetch,
+  // and the validity check reads the clock.
   await connection();
-  const valid = await isPasswordResetTokenValid(token);
+  const token = await readPasswordResetToken();
+  const valid = token !== null && (await isPasswordResetTokenValid(token));
 
   if (!valid) {
     return (
@@ -48,15 +55,15 @@ async function ResetPasswordContent({ params }: { params: Promise<{ token: strin
         title="Choose a new password"
         description="After saving, you will be signed in and other devices will be signed out."
       />
-      <ResetPasswordForm token={token} />
+      <ResetPasswordForm />
     </div>
   );
 }
 
-export default function ResetPasswordPage({ params }: { params: Promise<{ token: string }> }) {
+export default function ResetPasswordPage() {
   return (
     <Suspense fallback={<AuthFormSkeleton fields={2} heading />}>
-      <ResetPasswordContent params={params} />
+      <ResetPasswordContent />
     </Suspense>
   );
 }

@@ -13,6 +13,7 @@ import {
   DEMO_USERNAME,
   EDITORIAL_USERNAME,
   EXCHANGES,
+  exchangesMatchingQuery,
   INDEX_COLORS,
   INDEX_COLOR_LABELS,
   INDEX_CURRENCIES,
@@ -196,7 +197,13 @@ describe("methodology", () => {
   });
 
   it("offers the five rebalance frequencies", () => {
-    expect(REBALANCE_FREQUENCY_IDS).toEqual(["none", "monthly", "quarterly", "semiannual", "annual"]);
+    expect(REBALANCE_FREQUENCY_IDS).toEqual([
+      "none",
+      "monthly",
+      "quarterly",
+      "semiannual",
+      "annual",
+    ]);
     expect(REBALANCE_FREQUENCY_OPTIONS).toHaveLength(5);
   });
 
@@ -285,6 +292,26 @@ describe("countries", () => {
 });
 
 describe("exchanges", () => {
+  it("recognises an exchange named in a search text", () => {
+    const euronext = ["XPAR", "XAMS", "XBRU", "XLIS", "XMIL", "XDUB", "XOSL"];
+    expect(exchangesMatchingQuery("Euronext")).toEqual(euronext);
+    expect(exchangesMatchingQuery("euronext paris")).toEqual(["XPAR"]);
+    expect(exchangesMatchingQuery("Paris")).toEqual(["XPAR"]);
+    expect(exchangesMatchingQuery("Tokyo Stock Exchange")).toEqual(["XTKS"]);
+    expect(exchangesMatchingQuery("london stock exchange")).toEqual(["XLON"]);
+    expect(exchangesMatchingQuery("São Paulo")).toEqual(["BVMF"]);
+    expect(exchangesMatchingQuery("frankfurt")).toEqual(["XETR"]);
+    // Codes and MICs, in any case.
+    expect(exchangesMatchingQuery("lse")).toEqual(["XLON"]);
+    expect(exchangesMatchingQuery("B3")).toEqual(["BVMF"]);
+    expect(exchangesMatchingQuery("xnas")).toEqual(["XNAS"]);
+    expect(exchangesMatchingQuery("nasdaq")).toEqual(["XNAS", "XSTO", "XCSE", "XHEL"]);
+    // Generic words, partial words and unrelated text name nothing.
+    for (const text of ["stock exchange", "exchange", "new", "euro", "par is", "apple", "", "  "]) {
+      expect(exchangesMatchingQuery(text), text).toEqual([]);
+    }
+  });
+
   it("lists the 29 supported venues with the agreed MICs", () => {
     expect(MICS).toEqual([
       "XNYS",
@@ -408,9 +435,7 @@ describe("exchanges", () => {
 
 describe("benchmarks", () => {
   it("lists the 11 benchmarks with their ETF proxies", () => {
-    expect(
-      BENCHMARKS.map((b) => `${b.id} → ${b.name} (${b.proxyTicker}, ${b.proxyMic})`),
-    ).toEqual([
+    expect(BENCHMARKS.map((b) => `${b.id} → ${b.name} (${b.proxyTicker}, ${b.proxyMic})`)).toEqual([
       "sp500 → S&P 500 (SPY, ARCX)",
       "nasdaq100 → Nasdaq-100 (QQQ, XNAS)",
       "dow30 → Dow Jones Industrial Average (DIA, ARCX)",
@@ -461,9 +486,9 @@ describe("sample accounts", () => {
   });
 
   it("has exactly one editorial account and valid usernames", () => {
-    expect(SAMPLE_ACCOUNTS.filter((account) => account.isEditorial).map((a) => a.username)).toEqual([
-      EDITORIAL_USERNAME,
-    ]);
+    expect(SAMPLE_ACCOUNTS.filter((account) => account.isEditorial).map((a) => a.username)).toEqual(
+      [EDITORIAL_USERNAME],
+    );
     for (const username of SAMPLE_USERNAMES) expect(username).toMatch(USERNAME_PATTERN);
     expect(isSampleUsername(DEMO_USERNAME)).toBe(true);
     expect(isSampleUsername("somebody_else")).toBe(false);

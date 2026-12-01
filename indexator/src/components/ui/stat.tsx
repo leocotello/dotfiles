@@ -46,18 +46,18 @@ export function Stat({
   return (
     <div
       data-slot="stat"
-      className={cn(
-        "flex min-w-0 flex-col gap-1",
-        align === "end" && "items-end text-right",
-        className,
-      )}
+      className={cn("flex flex-col gap-1", align === "end" && "items-end text-right", className)}
       {...props}
     >
-      <Term className="flex h-5 max-w-full items-center gap-1.5">
-        <span className="truncate eyebrow text-ink-tertiary">{label}</span>
+      {/* A figure is never clipped: it keeps its full width and the grid around it makes room.
+          A long label wraps instead. */}
+      <Term className="flex min-h-5 max-w-full items-center gap-1.5">
+        <span className="eyebrow text-ink-tertiary">{label}</span>
         {badge}
       </Term>
-      <Value className={cn("truncate text-ink tabular-nums", VALUE_SIZES[size])}>{value}</Value>
+      <Value className={cn("whitespace-nowrap text-ink tabular-nums", VALUE_SIZES[size])}>
+        {value}
+      </Value>
       {sub ? <Sub className="text-sm text-ink-secondary">{sub}</Sub> : null}
     </div>
   );

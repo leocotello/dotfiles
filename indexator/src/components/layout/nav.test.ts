@@ -40,8 +40,21 @@ describe("isCurrentDestination", () => {
   });
 
   it("counts the extra prefixes of a destination", () => {
-    expect(isCurrentDestination(byHref("/library"), "/collections/abc123")).toBe(true);
     expect(isCurrentDestination(byHref("/profile"), "/settings/privacy")).toBe(true);
+  });
+
+  it("does not claim a collection page, which may be someone else's", () => {
+    for (const destination of NAV_DESTINATIONS) {
+      expect(isCurrentDestination(destination, "/collections/abc123", "demo")).toBe(false);
+    }
+  });
+
+  it("counts the viewer's own profile as Profile, and nobody else's", () => {
+    expect(isCurrentDestination(byHref("/profile"), "/u/demo", "demo")).toBe(true);
+    expect(isCurrentDestination(byHref("/profile"), "/u/demo/followers", "demo")).toBe(true);
+    expect(isCurrentDestination(byHref("/profile"), "/u/ada_quant", "demo")).toBe(false);
+    expect(isCurrentDestination(byHref("/profile"), "/u/demo", null)).toBe(false);
+    expect(isCurrentDestination(byHref("/profile"), "/u/demonstrator", "demo")).toBe(false);
   });
 
   it("has no current destination while the pathname is unknown", () => {

@@ -85,18 +85,12 @@ test("register, onboard, build a custom-weighted index, publish it and open the 
   const href = await publish(page, "public", slug);
   expect(href).toBe(`/i/${slug}`);
 
-  // The share dialog exposes the full link. Right after publishing, the success screen is
-  // remounted once by the server refresh, which can swallow a dialog opened in that instant (an
-  // app bug, pinned by the fixme test below), so the click is retried until the dialog stays open.
+  // The share dialog exposes the full link.
   const dialog = page.getByRole("dialog", { name: "Share this index" });
-  await expect(async () => {
-    if (!(await dialog.isVisible())) {
-      await visible(page.getByRole("button", { name: "Share", exact: true }))
-        .first()
-        .click();
-    }
-    await expect(dialog).toBeVisible({ timeout: 2_000 });
-  }).toPass({ timeout: 20_000 });
+  await visible(page.getByRole("button", { name: "Share", exact: true }))
+    .first()
+    .click();
+  await expect(dialog).toBeVisible();
   const link = dialog.getByLabel(/link/i).first();
   await expect(link).toHaveValue(new RegExp(`^https?://[^/]+/i/${slug}$`));
   const sharedUrl = await link.inputValue();
@@ -140,11 +134,29 @@ test("onboarding can be skipped and is not shown again", async ({ page }) => {
   await expect(visible(page.getByRole("heading", { level: 1 }))).toBeVisible();
 });
 
-test.fixme("the publish success screen keeps a Share dialog opened right after publishing", async () => {
-  // App bug: publishIndexAction revalidates /create?draft=<id>, and the loader in
-  // src/components/builder/loaders.tsx then renders <PublishSuccess> directly instead of the
-  // client <BuilderHost> → <Builder> → <PublishSuccess> tree. React remounts the success screen
-  // about 0.2–0.6 s after it first appears, closing a Share dialog (or dropping focus) that the
-  // user opened in that window. Reproduced in about 1 of 6 runs of the journey test. Fix: keep
-  // the published case inside BuilderHost (e.g. an `initialPublished` prop) so the tree is stable.
+test("the publish success screen takes focus and keeps a Share dialog opened right after publishing", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await signUp(page, newAccount("share"), { onboarding: "skip" });
+  await page.goto("/create");
+  await fillNameStep(page, `Share ${uniqueToken("")}`);
+  await continueTo(page, "Add companies");
+  for (const ticker of ["NVDA", "AAPL"]) await addCompany(page, ticker);
+  await continueTo(page, "Set the weights");
+  await continueTo(page, "Choose the rules");
+  await continueTo(page, "Preview and publish");
+  await publish(page, "public");
+
+  // Like every step, the success screen moves focus to its heading.
+  await expect(visible(page.getByRole("heading", { level: 1 }))).toBeFocused();
+
+  // The server refresh that follows publishing must not remount the screen and close the dialog.
+  const dialog = page.getByRole("dialog", { name: "Share this index" });
+  await visible(page.getByRole("button", { name: "Share", exact: true }))
+    .first()
+    .click();
+  await expect(dialog).toBeVisible();
+  await page.waitForTimeout(2_000);
+  await expect(dialog).toBeVisible();
 });

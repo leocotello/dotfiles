@@ -6,6 +6,7 @@ import {
   WeightBars,
 } from "@/components/charts";
 import { DataBadge, Delta, EmptyState, Stat } from "@/components/ui";
+import { roundWeightsForDisplay } from "@/lib/engine";
 import type { IndexDetail } from "@/lib/indices/types";
 import { formatDate, formatPercent } from "@/lib/utils/format";
 
@@ -14,11 +15,19 @@ import { dailyContributions, topMovers } from "./contributions";
 const TOP_CONCENTRATION = 5;
 const MOVERS_PER_SIDE = 5;
 
-/** Weights are the drifted ones when the composition is in force, else the targets. */
+/**
+ * The members the exposures belong to: those of the version in force, which is an earlier one
+ * while an edited version waits for its effective date.
+ */
+function membersInForce(detail: IndexDetail) {
+  return detail.inForce?.constituents ?? detail.constituents;
+}
+
+/** The exposures are the drifted weights once the version in force has been computed, else the targets. */
 function weightBasis(detail: IndexDetail): string {
-  return detail.compositionPending || detail.constituents.every((row) => row.currentWeight === null)
-    ? "Target weights"
-    : `Weights at the close of ${formatDate(detail.performance?.asOf ?? null)}`;
+  return membersInForce(detail).some((row) => row.currentWeight !== null)
+    ? `Current weights · as of ${formatDate(detail.performance?.asOf ?? null)}`
+    : "Target weights";
 }
 
 /**
@@ -37,11 +46,15 @@ export function AllocationSection({ detail }: { detail: IndexDetail }) {
       />
     );
   }
-  const symbols = new Map(detail.constituents.map((row) => [row.securityId, row]));
+  const symbols = new Map(membersInForce(detail).map((row) => [row.securityId, row]));
   const topShare = company
     .slice(0, TOP_CONCENTRATION)
     .reduce((sum, slice) => sum + slice.weight, 0);
   const basis = weightBasis(detail);
+  // The same largest-remainder rounding as the composition table, so a weight reads the same in both.
+  const shown = roundWeightsForDisplay(
+    Object.fromEntries(company.map((slice) => [slice.key, slice.weight])),
+  );
   const toShares = (slices: typeof sector) =>
     slices.map((slice) => ({ key: slice.key, label: slice.label, value: slice.weight }));
 
@@ -93,7 +106,7 @@ export function AllocationSection({ detail }: { detail: IndexDetail }) {
                 key: slice.key,
                 label: slice.label,
                 sub: row?.ticker,
-                value: slice.weight,
+                value: (shown[slice.key] ?? 0) / 100,
                 href: row ? `/stocks/${row.symbol}` : undefined,
                 secondary: row ? <Delta value={row.change1d} size="xs" /> : undefined,
               };

@@ -16,8 +16,11 @@ import { PasswordChecklist } from "./password-checklist";
 import { PasswordInput } from "./password-input";
 import { useAuthForm } from "./use-auth-form";
 
-/** Choose a new password from a reset link. The action signs in and continues on success. */
-export function ResetPasswordForm({ token }: { token: string }) {
+/**
+ * Choose a new password after opening a reset link. The link's token travels in an httpOnly
+ * cookie, so the form carries no secret. The action signs in and continues on success.
+ */
+export function ResetPasswordForm() {
   const [state, dispatch, pending] = useActionState<ActionResult | null, FormData>(
     resetPasswordAction,
     null,
@@ -34,12 +37,11 @@ export function ResetPasswordForm({ token }: { token: string }) {
 
   return (
     <form action={dispatch} onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
-      <input type="hidden" name="token" value={token} />
       {formError ? (
         <FormAlert key={attempt}>
           {formError}
           {linkFailed ? (
-            <Link href="/forgot-password" className="link focus-ring mt-1 block w-fit rounded-sm">
+            <Link href="/forgot-password" className="mt-1 block w-fit link rounded-sm focus-ring">
               Get a new reset link
             </Link>
           ) : null}
@@ -65,7 +67,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
         hint={
           <span aria-live="polite">
             {matches ? (
-              <span className="text-gain inline-flex items-center gap-1.5 font-medium">
+              <span className="inline-flex items-center gap-1.5 font-medium text-gain">
                 <Check aria-hidden className="size-4" strokeWidth={2.5} />
                 Passwords match
               </span>

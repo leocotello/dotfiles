@@ -4,6 +4,7 @@ import { Bell, Search } from "lucide-react";
 
 import { Logo } from "@/components/brand/logo";
 import { buttonVariants } from "@/components/ui/button";
+import { getCurrentUser } from "@/lib/auth";
 import { cn } from "@/lib/utils/cn";
 
 import { AccountArea, AccountAreaSkeleton } from "./account-area";
@@ -22,7 +23,7 @@ function SkipLink() {
   return (
     <a
       href="#main"
-      className="bg-ink text-ink-inverse focus:z-tooltip sr-only rounded-lg px-4 py-2.5 text-sm font-medium focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      className="sr-only rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-ink-inverse focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-tooltip"
     >
       Skip to content
     </a>
@@ -34,7 +35,7 @@ function HomeLink({ height }: { height: number }) {
     <Link
       href="/"
       aria-label="Indexator home"
-      className="focus-ring hit-area text-ink -mx-1 inline-flex rounded-md px-1 py-1"
+      className="hit-area -mx-1 inline-flex rounded-md px-1 py-1 text-ink focus-ring"
     >
       <Logo height={height} title={null} />
     </Link>
@@ -78,16 +79,18 @@ export interface AppShellProps {
  * - The demo-data notice sits above the top bar in both, and the footer closes every page.
  */
 export function AppShell({ children, search, notificationsBadge }: AppShellProps) {
+  // Not awaited: the navigations read it inside their own Suspense boundaries.
+  const viewer = getCurrentUser().then((user) => user?.username ?? null);
   return (
-    <div data-slot="app-shell" className="pb-chrome flex min-h-dvh flex-col lg:pl-(--sidebar-w)">
+    <div data-slot="app-shell" className="flex min-h-dvh flex-col pb-chrome lg:pl-(--sidebar-w)">
       <SkipLink />
 
-      <aside className="z-nav border-line bg-paper pl-safe fixed inset-y-0 left-0 hidden w-(--sidebar-w) flex-col border-r lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-nav hidden w-(--sidebar-w) flex-col border-r border-line bg-paper pl-safe lg:flex">
         <div className="flex h-(--topbar-h) shrink-0 items-center px-6">
           <HomeLink height={22} />
         </div>
         <nav aria-label="Primary" className="min-h-0 flex-1 overflow-y-auto px-3 pt-3 pb-4">
-          <SidebarNav />
+          <SidebarNav viewer={viewer} />
         </nav>
         {/* Bottom-anchored: the account area grows upwards into free space, so nothing moves when the session resolves. */}
         <div className="shrink-0 p-3">
@@ -95,16 +98,16 @@ export function AppShell({ children, search, notificationsBadge }: AppShellProps
             <AccountArea placement="sidebar" />
           </Suspense>
         </div>
-        <div className="border-line flex h-14 shrink-0 items-center justify-between gap-3 border-t px-5">
-          <span className="text-ink-secondary text-sm">Theme</span>
+        <div className="flex h-14 shrink-0 items-center justify-between gap-3 border-t border-line px-5">
+          <span className="text-sm text-ink-secondary">Theme</span>
           <ThemeToggle />
         </div>
       </aside>
 
-      <div className="z-sticky bg-paper pt-safe sticky top-0">
+      <div className="sticky top-0 z-sticky bg-paper pt-safe">
         <DemoDataBanner />
-        <header className="border-line border-b">
-          <div className="px-gutter mx-auto flex h-(--topbar-h) max-w-(--content-max) items-center gap-2">
+        <header className="border-b border-line">
+          <div className="mx-auto flex h-(--topbar-h) max-w-(--content-max) items-center gap-2 px-gutter">
             <div className="flex flex-1 items-center lg:hidden">
               <HomeLink height={18} />
             </div>
@@ -130,7 +133,7 @@ export function AppShell({ children, search, notificationsBadge }: AppShellProps
       </main>
 
       <SiteFooter />
-      <BottomNav />
+      <BottomNav viewer={viewer} />
     </div>
   );
 }

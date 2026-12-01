@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function SettingsPage() {
   return (
-    <PageContainer width="medium" className="gap-8 lg:gap-10">
+    <PageContainer className="gap-8 *:max-w-5xl lg:gap-10">
       <PageHeader
         title="Settings"
         description="Your profile, preferences, notifications and account."

@@ -42,7 +42,7 @@ export function Chip({ icon, onRemove, removeLabel, className, children, ...prop
           type="button"
           aria-label={label}
           onClick={onRemove}
-          className="focus-ring hit-area text-ink-tertiary duration-fast hover:bg-fill hover:text-ink grid size-6 place-items-center rounded-full transition-colors"
+          className="hit-area grid size-6 place-items-center rounded-full text-ink-tertiary focus-ring transition-colors duration-fast hover:bg-fill hover:text-ink"
         >
           <X aria-hidden />
         </button>
@@ -97,10 +97,10 @@ export function FilterChip({
       }}
       className={cn(
         chipBase,
-        "focus-ring hit-area duration-fast px-3.5 transition-[background-color,border-color,color]",
+        "hit-area px-3.5 focus-ring transition-[background-color,border-color,color] duration-fast pointer-coarse:h-11",
         "border-line bg-surface text-ink-secondary hover:border-line-strong hover:text-ink",
         "data-[pressed]:border-ink data-[pressed]:bg-ink data-[pressed]:text-ink-inverse",
-        "disabled:text-ink-disabled disabled:pointer-events-none",
+        "disabled:pointer-events-none disabled:text-ink-disabled",
         className,
       )}
       {...props}

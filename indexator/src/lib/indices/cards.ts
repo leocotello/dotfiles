@@ -14,6 +14,7 @@ import {
   desc,
   eq,
   inArray,
+  isNotNull,
   notInArray,
   sql,
   type AnyColumn,
@@ -380,6 +381,11 @@ function listFilters(query: IndexListQuery, viewer: Viewer, now: Date): SQL[] {
   if (query.isEditorPick !== undefined) filters.push(eq(indices.isEditorPick, query.isEditorPick));
   if (query.isExample !== undefined) filters.push(eq(indices.isExample, query.isExample));
   filters.push(...matchesSearch(searchTerms(query.q)));
+  // A performance ranking only compares like with like: an index whose history does not reach
+  // back over the whole period has no figure for it (never a shorter-window one) and is left out.
+  if (query.sort === "performance") {
+    filters.push(isNotNull(PERIOD_COLUMNS[query.period ?? DEFAULT_CARD_PERIOD]));
+  }
   return filters;
 }
 
@@ -395,11 +401,9 @@ function listOrder(
       return [desc(listedAt), asc(indices.id)];
     case "mostFollowed":
       return popularity;
-    case "performance": {
-      const column = PERIOD_COLUMNS[period];
-      // Indices without a figure for the period (history too short) go last.
-      return [sql`${column} is null`, desc(column), asc(indices.id)];
-    }
+    case "performance":
+      // `listFilters` has already left out indices without a figure for the period.
+      return [desc(PERIOD_COLUMNS[period]), asc(indices.id)];
     case "relevance":
       return [...(query.q?.trim() ? [asc(relevanceRank(query.q))] : []), ...popularity];
     case "trending":
@@ -413,8 +417,10 @@ function listOrder(
  * Filters: category, country / market / sector / industry of a constituent (one constituent has
  * to satisfy all of them), constituent-count range, created within N days, owner, ids, free text,
  * editor's picks, examples. Sorts: `trending` (views, likes, comments, saves and follows of the
- * last 7 days), `mostFollowed`, `recent`, `performance` over `period` (best first; indices whose
- * history is shorter than the period last), `relevance` (with `q`).
+ * last 7 days), `mostFollowed`, `recent`, `performance` over `period` (best first; an index whose
+ * history is shorter than the period has no figure for it and is not ranked: it is left out of
+ * the list and of `countIndexCards`; for `ALL` every index with a track record qualifies),
+ * `relevance` (with `q`).
  *
  * By default only public, published indices are listed; `scope: "visible"` adds the viewer's own
  * private indices and drafts. Nothing else of anyone's is ever returned.
@@ -439,8 +445,9 @@ export async function listIndexCards(
 
 /**
  * How many indices `listIndexCards(query, viewer)` would list across all its pages (the same
- * filters and visibility rule; `sort`, `period`, `limit` and `cursor` do not matter). For result
- * counts next to a filtered list.
+ * filters and visibility rule; `limit` and `cursor` do not matter, and `sort` / `period` only for
+ * the `performance` ranking, which leaves out indices without a figure for the period). For
+ * result counts next to a filtered list.
  */
 export async function countIndexCards(query: IndexListQuery, viewer: Viewer): Promise<number> {
   await requestTime();
@@ -448,6 +455,7 @@ export async function countIndexCards(query: IndexListQuery, viewer: Viewer): Pr
     .select({ value: sql<number>`count(*)`.mapWith(Number) })
     .from(indices)
     .innerJoin(users, eq(users.id, indices.ownerId))
+    .leftJoin(indexStats, eq(indexStats.indexId, indices.id))
     .where(and(...listFilters(query, viewer, new Date())));
   return row?.value ?? 0;
 }

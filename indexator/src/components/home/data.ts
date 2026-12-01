@@ -19,9 +19,8 @@ function viewerOf(viewerId: string | null): Viewer {
 }
 
 /** Today's (UTC) Index of the Day as `viewerId` may see it. Runs after a request-time read. */
-export const loadIndexOfTheDay = cache(
-  (viewerId: string | null): Promise<IndexOfTheDay | null> =>
-    getIndexOfTheDay(todayISO(new Date()), viewerOf(viewerId)),
+export const loadIndexOfTheDay = cache((viewerId: string | null): Promise<IndexOfTheDay | null> =>
+  getIndexOfTheDay(todayISO(new Date()), viewerOf(viewerId)),
 );
 
 /** Editor's picks, most engaged first. */
@@ -38,7 +37,7 @@ export const loadTrending = cache(
 );
 
 /**
- * The live example in the guest hero: the most engaged editor's pick that is not today's Index of
+ * The example index in the guest hero: the most engaged editor's pick that is not today's Index of
  * the Day (so the page does not feature the same index twice), else the top trending index.
  */
 export const loadHeroExample = cache(async (): Promise<IndexCardData | null> => {

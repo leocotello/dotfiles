@@ -1,6 +1,14 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Check, CircleAlert, CloudCheck, RotateCw } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  CircleAlert,
+  CloudCheck,
+  RotateCw,
+} from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useReducer, useRef, useState } from "react";
 
@@ -54,23 +62,51 @@ export interface BuilderProps {
   dropped: string[];
 }
 
+/** The wizard for a draft, or the success screen of a draft that is already published. */
+export type BuilderHostProps =
+  (BuilderProps & { published?: undefined }) | { published: PublishedIndex };
+
+interface HostSession {
+  key: number;
+  /** The draft this session belongs to. */
+  id: string | null;
+  props: BuilderHostProps;
+  /** Set once the wizard of this session has published. */
+  published: PublishedIndex | null;
+}
+
+function draftIdOf(props: BuilderHostProps): string | null {
+  return props.published ? props.published.id : props.initialState.id;
+}
+
 /**
  * Keeps one wizard mounted while its own first save adds `?draft=<id>` to the address, and starts a
- * fresh one when the user navigates to another draft or to a blank `/create`.
+ * fresh one when the user navigates to another draft or to a blank `/create`. The success screen
+ * stays inside the host, so the server refresh that follows publishing (it renders the published
+ * case) does not remount it.
  */
-export function BuilderHost(props: BuilderProps) {
+export function BuilderHost(props: BuilderHostProps) {
   const draft = useSearchParams().get("draft");
-  const [session, setSession] = useState({ key: 0, id: props.initialState.id, props });
+  const [session, setSession] = useState<HostSession>(() => ({
+    key: 0,
+    id: draftIdOf(props),
+    props,
+    published: null,
+  }));
   let active = session;
-  if (draft !== session.id && props.initialState.id === draft) {
-    active = { key: session.key + 1, id: draft, props };
+  if (draft !== session.id && draftIdOf(props) === draft) {
+    active = { key: session.key + 1, id: draft, props, published: null };
     setSession(active);
   }
+  const wizard = active.props;
+  if (active.published) return <PublishSuccess key={active.key} index={active.published} />;
+  if (wizard.published) return <PublishSuccess key={active.key} index={wizard.published} />;
   return (
     <Builder
       key={active.key}
-      {...active.props}
+      {...wizard}
       onAdopt={(id) => setSession((previous) => ({ ...previous, id }))}
+      onPublished={(index) => setSession((previous) => ({ ...previous, published: index }))}
     />
   );
 }
@@ -85,13 +121,18 @@ export function Builder({
   reference,
   dropped,
   onAdopt,
-}: BuilderProps & { onAdopt?: (id: string) => void }) {
+  onPublished,
+}: BuilderProps & {
+  onAdopt?: (id: string) => void;
+  /** Called with the published index; the host then shows the success screen. */
+  onPublished?: (index: PublishedIndex) => void;
+}) {
   const today = reference.today;
   const [state, dispatch] = useReducer(builderReducer, initialState);
   const [showErrors, setShowErrors] = useState(false);
-  const [published, setPublished] = useState<PublishedIndex | null>(null);
   const [baseline, setBaseline] = useState<BuilderState | null>(original);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const finishRef = useRef<HTMLDivElement>(null);
   const isEdit = state.mode === "edit";
 
   const searchParams = useSearchParams();
@@ -104,7 +145,7 @@ export function Builder({
 
   const autosave = useDraftAutosave({
     state,
-    enabled: !isEdit && published === null,
+    enabled: !isEdit,
     today,
     onCreated: (id, slug) => {
       dispatch({ type: "adopted", id, slug });
@@ -120,13 +161,13 @@ export function Builder({
   // Keep the address on a step that can be shown (a deep link to a later step lands on the first
   // incomplete one).
   useEffect(() => {
-    if (published || requested === step) return;
+    if (requested === step) return;
     window.history.replaceState(
       null,
       "",
       builderHref({ mode: state.mode, id: state.id, slug: state.slug }, step),
     );
-  }, [published, requested, step, state.mode, state.id, state.slug]);
+  }, [requested, step, state.mode, state.id, state.slug]);
 
   const changes = isEdit && baseline ? summarizeChanges(baseline, state) : null;
   useEffect(() => {
@@ -205,7 +246,8 @@ export function Builder({
       const slugError = result.fieldErrors?.slug?.[0];
       return { ok: false, error: result.error, slugError };
     }
-    setPublished({
+    window.scrollTo({ top: 0 });
+    onPublished?.({
       id: result.id,
       slug: result.slug,
       name: state.name.trim(),
@@ -214,7 +256,6 @@ export function Builder({
       icon: state.icon,
       color: state.color,
     });
-    window.scrollTo({ top: 0 });
     return { ok: true };
   }
 
@@ -228,7 +269,17 @@ export function Builder({
     return result;
   }
 
-  if (published) return <PublishSuccess index={published} />;
+  /** Step 5 on phones: brings the publish (or save) panel at the end of the long preview into view. */
+  function toFinish() {
+    const panel = finishRef.current;
+    if (!panel) return;
+    panel.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
+    panel
+      .querySelector<HTMLElement>(
+        '[role="radio"][aria-checked="true"], input, textarea, button:not([disabled])',
+      )
+      ?.focus({ preventScroll: true });
+  }
 
   const publishBlocker =
     STEP_IDS.map((id) => stepProblem(state, id, today)).find((issue) => issue !== null) ?? null;
@@ -272,7 +323,8 @@ export function Builder({
             ) : null}
           </header>
 
-          <div>
+          {/* Phones: a focused field scrolls clear of the sticky header and the step bar below. */}
+          <div className="[&_:is(input,textarea)]:scroll-mt-32 [&_:is(input,textarea)]:scroll-mb-48 lg:[&_:is(input,textarea)]:scroll-my-0">
             {step === "name" ? (
               <NameStep
                 state={state}
@@ -309,21 +361,23 @@ export function Builder({
               />
             ) : (
               <PreviewStep state={state} preview={preview}>
-                {isEdit && baseline && changes ? (
-                  <ReviewPanel
-                    slug={state.slug ?? ""}
-                    changes={changes}
-                    blocker={publishBlocker}
-                    onSave={saveEdit}
-                  />
-                ) : (
-                  <PublishPanel
-                    indexId={state.id}
-                    currentSlug={state.slug}
-                    blocker={publishBlocker}
-                    onPublish={publish}
-                  />
-                )}
+                <div ref={finishRef} className="scroll-mt-24">
+                  {isEdit && baseline && changes ? (
+                    <ReviewPanel
+                      slug={state.slug ?? ""}
+                      changes={changes}
+                      blocker={publishBlocker}
+                      onSave={saveEdit}
+                    />
+                  ) : (
+                    <PublishPanel
+                      indexId={state.id}
+                      currentSlug={state.slug}
+                      blocker={publishBlocker}
+                      onPublish={publish}
+                    />
+                  )}
+                </div>
               </PreviewStep>
             )}
           </div>
@@ -332,8 +386,11 @@ export function Builder({
             back={back}
             next={next}
             problem={problem}
+            showProblem={showErrors || step !== "name"}
+            finishLabel={isEdit ? "Review & save" : "Review & publish"}
             onBack={() => back && goTo(back)}
             onContinue={onContinue}
+            onFinish={toFinish}
           />
         </div>
 
@@ -395,7 +452,7 @@ function StepProgress({
                         : "text-ink-disabled",
                   )}
                 >
-                  {done ? <Check aria-hidden className="size-3 shrink-0" /> : null}
+                  {done ? <Check aria-hidden className="hidden size-3 shrink-0 sm:block" /> : null}
                   <span className="truncate">{meta.label}</span>
                   {done ? <span className="sr-only">, done</span> : null}
                 </span>
@@ -414,16 +471,24 @@ function StepNav({
   back,
   next,
   problem,
+  showProblem,
+  finishLabel,
   onBack,
   onContinue,
+  onFinish,
 }: {
   back: StepId | null;
   next: StepId | null;
   problem: string | null;
+  /** `false` keeps the hint back until the user has tried to continue (an untouched form). */
+  showProblem: boolean;
+  /** The last step's button on phones, where the panel that finishes is far down the page. */
+  finishLabel: string;
   onBack: () => void;
   onContinue: () => void;
+  onFinish: () => void;
 }) {
-  const message = next ? problem : null;
+  const message = next && showProblem ? problem : null;
   return (
     <div
       className={cn(
@@ -453,16 +518,28 @@ function StepNav({
           </Button>
         ) : null}
         {next ? (
+          // Not `disabled`: it stays in the tab order, and activating it shows what is missing.
           <Button
-            className="ml-auto min-h-11 flex-1 sm:flex-none"
+            className={cn(
+              "ml-auto min-h-11 flex-1 sm:flex-none",
+              "aria-disabled:pointer-events-auto aria-disabled:bg-fill aria-disabled:text-ink-disabled aria-disabled:shadow-none",
+            )}
             trailingIcon={<ArrowRight />}
-            disabled={problem !== null}
+            aria-disabled={problem !== null || undefined}
             aria-describedby={message ? "step-problem" : undefined}
             onClick={onContinue}
           >
             Continue
           </Button>
-        ) : null}
+        ) : (
+          <Button
+            className="ml-auto min-h-11 flex-1 sm:flex-none lg:hidden"
+            trailingIcon={<ArrowDown />}
+            onClick={onFinish}
+          >
+            {finishLabel}
+          </Button>
+        )}
       </div>
     </div>
   );

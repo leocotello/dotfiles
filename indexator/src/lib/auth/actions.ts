@@ -8,18 +8,22 @@
  * Failure messages never reveal whether an e-mail address is registered.
  */
 
-import { revalidatePath } from "next/cache";
+import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 
 import { env } from "@/lib/config/env";
 import type { CategorySlug } from "@/lib/domain/categories";
 import { userPreferencesPatchSchema, type UserPreferences } from "@/lib/domain/preferences";
+import { INDICES_CACHE_TAG, userIndicesCacheTag } from "@/lib/indices/cache-tags";
 
+import { UNKNOWN_CLIENT_IP } from "./client-ip";
 import {
+  deletePasswordResetCookie,
   deleteSessionCookie,
   getClientIp,
   getUserAgent,
+  readPasswordResetToken,
   readSessionToken,
   setSessionCookie,
   setThemeCookie,
@@ -61,6 +65,7 @@ const MINUTE = 60;
 const HOUR = 60 * MINUTE;
 
 const SIGN_IN_FAILED = "Incorrect email or password.";
+const RESET_LINK_INVALID = "This reset link is invalid or has expired. Request a new one.";
 const RESET_REQUESTED =
   "If an account exists for that address, we have sent a link to reset its password. It is valid for one hour.";
 
@@ -92,6 +97,9 @@ async function limitByIp(action: string, limit: number, windowSeconds: number) {
   return rateLimit(`${action}:ip:${await getClientIp()}`, { limit, windowSeconds });
 }
 
+const SIGN_IN_ATTEMPTS_PER_NETWORK = 8;
+const SIGN_IN_ATTEMPTS_PER_ACCOUNT = 100;
+
 const NOT_SIGNED_IN: ActionResult<never> = { ok: false, error: "Please sign in to continue." };
 
 /* ----------------------------------- sign in ----------------------------------- */
@@ -104,14 +112,34 @@ export async function signInAction(_previous: unknown, formData: FormData): Prom
 
   const ipLimit = await limitByIp("sign-in", 30, 15 * MINUTE);
   if (!ipLimit.ok) return { ok: false, error: rateLimitMessage(ipLimit) };
+
+  // Guessing is throttled per address *and* network, so a stranger's wrong passwords do not lock
+  // the owner out from their own connection. Without a known network address that pair would be
+  // the account alone again, so only the ceiling below applies then.
+  const ip = await getClientIp();
+  const pairKey = ip === UNKNOWN_CLIENT_IP ? null : hashedKey("sign-in:email-ip", `${email}|${ip}`);
+  if (pairKey) {
+    const pairLimit = await rateLimit(pairKey, {
+      limit: SIGN_IN_ATTEMPTS_PER_NETWORK,
+      windowSeconds: 15 * MINUTE,
+    });
+    if (!pairLimit.ok) return { ok: false, error: rateLimitMessage(pairLimit) };
+  }
+  // The ceiling per account across all networks: high enough that a handful of wrong passwords
+  // from elsewhere changes nothing, low enough to keep distributed guessing slow.
   const emailKey = hashedKey("sign-in:email", email);
-  const emailLimit = await rateLimit(emailKey, { limit: 8, windowSeconds: 15 * MINUTE });
+  const emailLimit = await rateLimit(emailKey, {
+    limit: SIGN_IN_ATTEMPTS_PER_ACCOUNT,
+    windowSeconds: 15 * MINUTE,
+  });
   if (!emailLimit.ok) return { ok: false, error: rateLimitMessage(emailLimit) };
 
   const user = await authenticateWithPassword(email, password);
   if (!user) return { ok: false, error: SIGN_IN_FAILED };
 
-  await resetRateLimit(emailKey);
+  // Only this network's counter is cleared. The account-wide ceiling keeps counting, so the
+  // owner signing in does not hand a distributed guesser a fresh allowance.
+  if (pairKey) await resetRateLimit(pairKey);
   await startSession(user.id);
   redirect(safeRedirectPath(next, "/"));
 }
@@ -195,25 +223,32 @@ export async function requestPasswordResetAction(
   return { ok: true, message: RESET_REQUESTED };
 }
 
-/** Fields: `token`, `password`, `confirmPassword`. Signs in and redirects home on success. */
+/**
+ * Fields: `password`, `confirmPassword`. The token comes from the cookie the mailed link set
+ * (`/reset-password/<token>`), never from the form or the address. Signs in and redirects home on
+ * success.
+ */
 export async function resetPasswordAction(
   _previous: unknown,
   formData: FormData,
 ): Promise<ActionResult> {
   const parsed = resetPasswordSchema.safeParse(
-    formObject(formData, ["token", "password", "confirmPassword"]),
+    formObject(formData, ["password", "confirmPassword"]),
   );
   if (!parsed.success) return invalid(fieldErrorsFrom(parsed.error));
 
   const limit = await limitByIp("password-reset-submit", 20, HOUR);
   if (!limit.ok) return { ok: false, error: rateLimitMessage(limit) };
 
-  const result = await resetPassword(parsed.data.token, parsed.data.password);
+  const token = await readPasswordResetToken();
+  if (!token) return { ok: false, error: RESET_LINK_INVALID };
+  const result = await resetPassword(token, parsed.data.password);
   if (!result.ok) {
-    return result.reason === "weak_password"
-      ? invalid({ password: [result.error] })
-      : { ok: false, error: result.error };
+    if (result.reason === "weak_password") return invalid({ password: [result.error] });
+    await deletePasswordResetCookie();
+    return { ok: false, error: result.error };
   }
+  await deletePasswordResetCookie();
   await startSession(result.userId);
   redirect("/");
 }
@@ -274,8 +309,9 @@ export async function updateProfileAction(
   if (!result.ok) {
     return result.field ? invalid({ [result.field]: [result.error] }) : result;
   }
-  revalidatePath(`/u/${current.user.username}`);
-  if (result.user.username !== current.user.username) revalidatePath(`/u/${result.user.username}`);
+  // Names and avatars appear on cached index cards; the profile itself is read per request.
+  updateTag(INDICES_CACHE_TAG);
+  updateTag(userIndicesCacheTag(current.user.id));
   return { ok: true, user: toSessionUser(result.user) };
 }
 
@@ -347,7 +383,11 @@ export async function deleteAccountAction(
     return result.field ? invalid({ [result.field]: [result.error] }) : result;
   }
   await deleteSessionCookie();
-  revalidatePath("/", "layout");
+  // Their public indices and profile are gone for everyone. Everything is read at request time,
+  // so only cached reads (by tag) need expiring; a path-wide revalidation would also throw away
+  // every prerendered route shell.
+  updateTag(INDICES_CACHE_TAG);
+  updateTag(userIndicesCacheTag(current.user.id));
   redirect("/");
 }
 

@@ -9,7 +9,7 @@
  * `{ ok: true, … }` or `{ ok: false, code, error, fieldErrors? }`.
  */
 
-import { revalidatePath, updateTag } from "next/cache";
+import { updateTag } from "next/cache";
 
 import { getViewer, rateLimit, rateLimitMessage } from "@/lib/auth";
 import { getClientIp } from "@/lib/auth/cookies";
@@ -63,10 +63,16 @@ async function actor(
   return { userId: viewer.id };
 }
 
+/*
+ * Expiry is by tag only, never `revalidatePath`. Every page reads its data at request time, so no
+ * path holds stale data; and a path revalidation throws away prerendered route shells, which the
+ * framework then rebuilds from whichever visitor's request comes next (see `src/proxy.ts`).
+ * `updateTag` also tells the caller's browser to drop its cached pages.
+ */
+
 /** A change only its owner can see: their library and their own shelves. */
 function expireOwnerViews(userId: string): void {
   updateTag(userIndicesCacheTag(userId));
-  revalidatePath("/library");
 }
 
 /** A change that can alter what anyone sees: lists, rankings, the index page, profiles. */
@@ -74,7 +80,6 @@ function expirePublicViews(userId: string, indexId: string): void {
   updateTag(INDICES_CACHE_TAG);
   updateTag(indexCacheTag(indexId));
   updateTag(userIndicesCacheTag(userId));
-  revalidatePath("/", "layout");
 }
 
 /** Creates a draft (no `id`) or updates one of the caller's drafts. */
@@ -173,5 +178,5 @@ export async function checkSlugAvailabilityAction(input: {
 }): Promise<MutationResult<SlugAvailability>> {
   const who = await actor("slug", 240, 10 * MINUTE);
   if ("ok" in who) return who;
-  return { ok: true, ...(await checkSlugAvailability(input)) };
+  return { ok: true, ...(await checkSlugAvailability(input, who.userId)) };
 }

@@ -62,7 +62,7 @@ export interface PerformancePanelProps {
 }
 
 function ReturnFigure({ value }: { value: number | null }) {
-  if (value !== null) return <Delta value={value} size="lg" />;
+  if (value !== null) return <Delta value={value} size="md" className="xl:text-lg" />;
   return (
     <Tooltip content="Not enough history">
       <span tabIndex={0} className="cursor-help rounded-sm text-ink-tertiary focus-ring">
@@ -163,7 +163,9 @@ export function PerformancePanel({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+      {/* The level sits above the period returns: beside it (and the app sidebar) six columns
+          are too narrow for figures such as "+126.59%". */}
+      <div className="flex flex-col gap-5">
         <div className="flex min-w-0 flex-col gap-1.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="eyebrow text-ink-tertiary">Index level</span>
@@ -188,7 +190,7 @@ export function PerformancePanel({
           </p>
         </div>
 
-        <dl className="grid grid-cols-3 gap-x-5 gap-y-4 sm:grid-cols-6 lg:gap-x-7">
+        <dl className="grid grid-cols-[repeat(3,minmax(min-content,1fr))] gap-x-5 gap-y-4 xl:grid-cols-[repeat(6,minmax(min-content,1fr))] xl:gap-x-7">
           {RETURN_STATS.map((item) => (
             <Stat
               key={item.period}

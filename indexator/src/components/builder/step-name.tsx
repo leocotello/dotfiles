@@ -1,6 +1,7 @@
 "use client";
 
 import { Check } from "lucide-react";
+import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
 import { useState } from "react";
 
 import { IndexCover } from "@/components/index";
@@ -8,7 +9,7 @@ import { Field, Input, Select, Textarea } from "@/components/ui";
 import { CATEGORIES, isCategorySlug } from "@/lib/domain/categories";
 import { INDEX_COLOR_LABELS, INDEX_COLORS } from "@/lib/domain/colors";
 import { INDEX_ICON_COMPONENTS } from "@/lib/domain/icon-registry";
-import { INDEX_ICONS } from "@/lib/domain/icons";
+import { INDEX_ICONS, isIndexIcon, type IndexIconName } from "@/lib/domain/icons";
 import { LIMITS } from "@/lib/domain/validators";
 import { cn } from "@/lib/utils/cn";
 
@@ -17,9 +18,57 @@ import type { StepProps } from "./step-props";
 
 type Touched = Partial<Record<"name" | "tagline" | "thesis" | "category", boolean>>;
 
-function iconLabel(name: string): string {
-  return name.replace(/-/g, " ");
-}
+/** What each cover icon shows, for its accessible name and tooltip. */
+const ICON_LABELS: Record<IndexIconName, string> = {
+  sparkles: "Sparkles",
+  cpu: "Chip",
+  bot: "Robot",
+  rocket: "Rocket",
+  satellite: "Satellite",
+  shield: "Shield",
+  zap: "Lightning",
+  sun: "Sun",
+  wind: "Wind",
+  leaf: "Leaf",
+  flame: "Flame",
+  fuel: "Fuel pump",
+  factory: "Factory",
+  hammer: "Hammer",
+  "heart-pulse": "Heart",
+  dna: "DNA",
+  pill: "Pill",
+  microscope: "Microscope",
+  landmark: "Landmark",
+  banknote: "Banknote",
+  "shopping-bag": "Shopping bag",
+  gem: "Gem",
+  globe: "Globe",
+  map: "Map",
+  crown: "Crown",
+  users: "People",
+  "graduation-cap": "Graduation cap",
+  lightbulb: "Light bulb",
+  "trending-up": "Rising chart",
+  "building-2": "Building",
+  plane: "Plane",
+  ship: "Ship",
+  "train-front": "Train",
+  wheat: "Wheat",
+  droplets: "Water drops",
+  lock: "Lock",
+  "gamepad-2": "Game controller",
+  music: "Music",
+  film: "Film",
+  coffee: "Coffee",
+  car: "Car",
+  "battery-charging": "Battery",
+  atom: "Atom",
+  brain: "Brain",
+  anchor: "Anchor",
+  mountain: "Mountain",
+  trophy: "Trophy",
+  star: "Star",
+};
 
 /** Step 1: name, one-line description, thesis, category and cover. */
 export function NameStep({ state, dispatch, showErrors }: StepProps) {
@@ -37,7 +86,7 @@ export function NameStep({ state, dispatch, showErrors }: StepProps) {
             value={state.name}
             maxLength={NAME_MAX}
             autoComplete="off"
-            placeholder="The Next Generation Index"
+            placeholder="e.g. Grid Builders"
             onChange={(event) => dispatch({ type: "patch", patch: { name: event.target.value } })}
             onBlur={leave("name")}
           />
@@ -53,7 +102,7 @@ export function NameStep({ state, dispatch, showErrors }: StepProps) {
             rows={2}
             maxLength={TAGLINE_MAX}
             showCount
-            placeholder="Publicly traded companies founded by entrepreneurs under 25."
+            placeholder="e.g. Companies building the power grid for renewable energy."
             onChange={(event) =>
               dispatch({ type: "patch", patch: { tagline: event.target.value } })
             }
@@ -100,7 +149,7 @@ export function NameStep({ state, dispatch, showErrors }: StepProps) {
             icon={state.icon}
             color={state.color}
             size="xl"
-            label={`Cover: ${iconLabel(state.icon)} on ${INDEX_COLOR_LABELS[state.color]}`}
+            label={`Cover: ${ICON_LABELS[state.icon]} on ${INDEX_COLOR_LABELS[state.color]}`}
           />
           <div className="flex min-w-0 flex-col gap-1">
             <h2 id="builder-cover-title" className="heading-sm text-ink">
@@ -114,34 +163,44 @@ export function NameStep({ state, dispatch, showErrors }: StepProps) {
 
         <fieldset className="flex flex-col gap-2">
           <legend className="mb-2 text-sm font-medium text-ink">Colour</legend>
-          <div role="group" aria-label="Cover colour" className="flex flex-wrap gap-2">
+          {/* One tab stop: arrow keys move between the options (roving tabindex). */}
+          <RadioGroupPrimitive.Root
+            aria-label="Cover colour"
+            value={state.color}
+            onValueChange={(value) => {
+              const color = INDEX_COLORS.find((item) => item === value);
+              if (color) dispatch({ type: "patch", patch: { color } });
+            }}
+            className="flex flex-wrap gap-2"
+          >
             {INDEX_COLORS.map((color) => {
               const selected = state.color === color;
               return (
-                <button
+                <RadioGroupPrimitive.Item
                   key={color}
-                  type="button"
-                  aria-pressed={selected}
+                  value={color}
                   aria-label={INDEX_COLOR_LABELS[color]}
                   data-index-color={color}
-                  onClick={() => dispatch({ type: "patch", patch: { color } })}
                   className={cn(
                     "grid size-11 place-items-center rounded-full border-2 bg-ix text-ix-on focus-ring transition-transform duration-fast",
                     selected ? "scale-105 border-ink" : "border-transparent",
                   )}
                 >
                   {selected ? <Check className="size-5" aria-hidden /> : null}
-                </button>
+                </RadioGroupPrimitive.Item>
               );
             })}
-          </div>
+          </RadioGroupPrimitive.Root>
         </fieldset>
 
         <fieldset className="flex flex-col gap-2">
           <legend className="mb-2 text-sm font-medium text-ink">Icon</legend>
-          <div
-            role="group"
+          <RadioGroupPrimitive.Root
             aria-label="Cover icon"
+            value={state.icon}
+            onValueChange={(value) => {
+              if (isIndexIcon(value)) dispatch({ type: "setIcon", icon: value });
+            }}
             data-index-color={state.color}
             className="grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-1.5"
           >
@@ -149,13 +208,11 @@ export function NameStep({ state, dispatch, showErrors }: StepProps) {
               const Icon = INDEX_ICON_COMPONENTS[name];
               const selected = state.icon === name;
               return (
-                <button
+                <RadioGroupPrimitive.Item
                   key={name}
-                  type="button"
-                  aria-pressed={selected}
-                  aria-label={iconLabel(name)}
-                  title={iconLabel(name)}
-                  onClick={() => dispatch({ type: "setIcon", icon: name })}
+                  value={name}
+                  aria-label={ICON_LABELS[name]}
+                  title={ICON_LABELS[name]}
                   className={cn(
                     "grid size-11 place-items-center rounded-lg border focus-ring transition-colors duration-fast",
                     selected
@@ -164,10 +221,10 @@ export function NameStep({ state, dispatch, showErrors }: StepProps) {
                   )}
                 >
                   <Icon className="size-5" aria-hidden />
-                </button>
+                </RadioGroupPrimitive.Item>
               );
             })}
-          </div>
+          </RadioGroupPrimitive.Root>
         </fieldset>
       </section>
     </div>

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { dateTicks } from "./axis";
 import { assignChartColors, foldShares } from "./colors";
-import { estimateTextWidth, percentTickFormatter } from "./format";
+import { estimateTextWidth, formatShare, percentTickFormatter, roundSharesToTotal } from "./format";
 import {
   buildWindow,
   nearestIndex,
@@ -85,5 +85,28 @@ describe("axes", () => {
   it("formats percent ticks with a sign and a clean zero", () => {
     const format = percentTickFormatter([-0.1, 0, 0.1]);
     expect([format(-0.1), format(0), format(0.1)]).toEqual(["−10%", "0%", "+10%"]);
+  });
+});
+
+describe("roundSharesToTotal", () => {
+  const sum = (values: number[]) => Math.round(values.reduce((a, b) => a + b, 0) * 1000);
+
+  it("makes three equal thirds add up to 100.0%", () => {
+    const rounded = roundSharesToTotal([1 / 3, 1 / 3, 1 / 3]);
+    expect(rounded.map((value) => formatShare(value, 1))).toEqual(["33.4%", "33.3%", "33.3%"]);
+    expect(sum(rounded)).toBe(1000);
+  });
+
+  it("gives the missing tenth to the largest remainder", () => {
+    // 81.04 / 10.53 / 8.43 rounds to 81.0 + 10.5 + 8.4 = 99.9 on its own.
+    const rounded = roundSharesToTotal([0.8104, 0.1053, 0.0843]);
+    expect(rounded.map((value) => formatShare(value, 1))).toEqual(["81.1%", "10.5%", "8.4%"]);
+    expect(sum(rounded)).toBe(1000);
+  });
+
+  it("keeps shares that are already exact and follows a total below 100%", () => {
+    expect(roundSharesToTotal([0.25, 0.25, 0.5])).toEqual([0.25, 0.25, 0.5]);
+    expect(sum(roundSharesToTotal([0.3333, 0.3333]))).toBe(667);
+    expect(roundSharesToTotal([])).toEqual([]);
   });
 });

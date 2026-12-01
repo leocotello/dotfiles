@@ -313,6 +313,7 @@ export function PerformanceChart({
             timeZone={timeZone}
             period={period}
             showStatus={showRegion}
+            seriesKey={view.series.length >= 2 ? primaryWindow : undefined}
           />
         ) : (
           <div />
@@ -335,7 +336,7 @@ export function PerformanceChart({
               {`Unavailable: ${unavailable.map((option) => option.period).join(", ")}. ${unavailable[unavailable.length - 1].reason ?? ""}`}
             </p>
           ) : null}
-          <p aria-live="polite" className={cn("text-ink-secondary text-xs", !notice && "sr-only")}>
+          <p aria-live="polite" className={cn("text-xs text-ink-secondary", !notice && "sr-only")}>
             {notice ?? ""}
           </p>
         </div>
@@ -362,7 +363,7 @@ export function PerformanceChart({
             onPointerCancel={endScrub}
             onPointerLeave={endScrub}
             className={cn(
-              "focus-ring relative w-full touch-pan-y rounded-md select-none",
+              "relative w-full touch-pan-y rounded-md focus-ring select-none",
               plotClassName,
               loading && "opacity-55 transition-opacity",
             )}
@@ -730,9 +731,9 @@ function StatusTag({ backtest }: { backtest: boolean }) {
   return (
     <span
       className={cn(
-        "text-2xs inline-flex h-5 items-center rounded-sm px-1.5 font-medium",
+        "inline-flex h-5 items-center rounded-sm px-1.5 text-2xs font-medium",
         backtest
-          ? "border-line-strong text-ink-secondary border border-dashed"
+          ? "border border-dashed border-line-strong text-ink-secondary"
           : "bg-gain-subtle text-gain",
       )}
     >
@@ -750,6 +751,7 @@ function Readout({
   timeZone,
   period,
   showStatus,
+  seriesKey,
 }: {
   point: WindowPoint | null;
   mode: PerformanceMode;
@@ -759,6 +761,11 @@ function Readout({
   timeZone: string;
   period: PeriodKey;
   showStatus: boolean;
+  /**
+   * The series the headline describes, when the chart draws several: the figure follows only the
+   * first line, so it must say which one.
+   */
+  seriesKey?: WindowSeries;
 }) {
   const when = point
     ? scrubbing
@@ -770,7 +777,7 @@ function Readout({
   return (
     <div className="flex min-w-0 flex-col gap-1" data-slot="chart-readout">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="text-ink text-2xl font-semibold tracking-tight tabular-nums">
+        <span className="text-2xl font-semibold tracking-tight text-ink tabular-nums">
           {point
             ? mode === "percent"
               ? formatSignedPercent(point.change)
@@ -778,13 +785,14 @@ function Readout({
             : "—"}
         </span>
         {point && mode === "level" ? <Delta value={point.change} size="md" /> : null}
-        {point && mode === "percent" ? (
-          <span className="text-ink-secondary text-sm tabular-nums">
-            {formatValue(point.value)}
+        {seriesKey ? (
+          <span className="flex min-w-0 items-center gap-1.5 text-sm text-ink-secondary">
+            <LineKey item={seriesKey} />
+            <span className="min-w-0 break-words">{seriesKey.label}</span>
           </span>
         ) : null}
       </div>
-      <div className="text-ink-tertiary flex min-h-5 flex-wrap items-center gap-2 text-xs tabular-nums">
+      <div className="flex min-h-5 flex-wrap items-center gap-2 text-xs text-ink-tertiary tabular-nums">
         <span>{when}</span>
         {scrubbing && point && showStatus ? <StatusTag backtest={point.backtest} /> : null}
       </div>
@@ -845,14 +853,14 @@ function ChartTooltip({
   return (
     <div
       aria-hidden
-      className="border-line bg-raised text-ink pointer-events-none absolute top-1 z-10 flex flex-col gap-1.5 rounded-lg border px-3 py-2 text-xs shadow-md"
+      className="pointer-events-none absolute top-1 z-10 flex flex-col gap-1.5 rounded-lg border border-line bg-raised px-3 py-2 text-xs text-ink shadow-md"
       style={{
         maxWidth,
         ...(placeRight ? { left: x + 12 } : { right: geometry.width - x + 12 }),
       }}
     >
       <div className="flex items-center justify-between gap-3">
-        <span className="text-ink-secondary font-medium whitespace-nowrap tabular-nums">
+        <span className="font-medium whitespace-nowrap text-ink-secondary tabular-nums">
           {stamp}
         </span>
         {showStatus && primary ? <StatusTag backtest={primary.backtest} /> : null}
@@ -871,9 +879,9 @@ function ChartTooltip({
               )}
             >
               <LineKey item={item} />
-              <span className="text-ink-secondary min-w-0 truncate">{item.label}</span>
+              <span className="min-w-0 truncate text-ink-secondary">{item.label}</span>
               <span className={cn("flex items-center gap-2", compact ? "col-start-2" : "contents")}>
-                <span className="text-ink font-semibold whitespace-nowrap tabular-nums">
+                <span className="font-semibold whitespace-nowrap text-ink tabular-nums">
                   {point ? formatValue(point.value) : "—"}
                 </span>
                 {point ? <Delta value={point.change} size="xs" hideArrow /> : null}
@@ -913,7 +921,7 @@ function Legend({
                 if (!locked) onToggle(item.id);
               }}
               className={cn(
-                "focus-ring hit-area hover:bg-fill duration-fast inline-flex h-8 max-w-full items-center gap-2 rounded-md px-2 text-sm transition-colors",
+                "hit-area inline-flex h-8 max-w-full items-center gap-2 rounded-md px-2 text-sm focus-ring transition-colors duration-fast hover:bg-fill",
                 !shown && "text-ink-tertiary",
                 locked && "cursor-default hover:bg-transparent",
               )}
@@ -925,7 +933,7 @@ function Legend({
               {last ? (
                 <Delta value={last.change} size="xs" className={cn(!shown && "opacity-50")} />
               ) : (
-                <span className="text-ink-tertiary text-xs">No data</span>
+                <span className="text-xs text-ink-tertiary">No data</span>
               )}
             </button>
           </li>
@@ -937,7 +945,7 @@ function Legend({
 
 function ChartCaption({ children }: { children: React.ReactNode }) {
   return (
-    <div className="text-ink-tertiary flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs">
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-ink-tertiary">
       {children}
     </div>
   );

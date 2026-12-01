@@ -593,6 +593,25 @@
   --bottom-chrome: calc(var(--bottomnav-h) + var(--safe-bottom));
 }
 
+/*
+ * While a text field has focus on a touch device the on-screen keyboard is up and the viewport is
+ * short: fixed bottom chrome (the tab bar, sticky action bars) marked `data-keyboard-hide` steps
+ * aside, and whatever sits on `bottom-chrome` drops to the bottom edge.
+ *
+ * The two selectors must each stay on one line: when a `:has()` selector is spread over several
+ * lines, the Turbopack CSS pipeline silently drops the whole stylesheet update.
+ */
+@media (pointer: coarse) {
+  /* prettier-ignore */
+  :root:has(:is(textarea, [contenteditable="true"], input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="reset"], [type="file"], [type="color"])):focus) {
+    --bottom-chrome: 0px;
+  }
+  /* prettier-ignore */
+  :root:has(:is(textarea, [contenteditable="true"], input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="reset"], [type="file"], [type="color"])):focus) [data-keyboard-hide] {
+    display: none;
+  }
+}
+
 @media (width >= 40rem) {
   :root {
     --gutter: 1.5rem;
@@ -630,6 +649,8 @@
     text-rendering: optimizeLegibility;
     scrollbar-color: var(--line-strong) transparent;
     scroll-padding-top: calc(var(--topbar-h) + 3rem);
+    /* A focused field scrolls clear of the fixed bottom chrome, not underneath it. */
+    scroll-padding-bottom: calc(var(--bottom-chrome) + 1rem);
   }
 
   body {

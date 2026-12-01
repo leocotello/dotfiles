@@ -253,7 +253,7 @@ e.g. €40.00 × 1.08 USD per EUR = $43.20`}
           The calculation uses unrounded numbers throughout. Only the display is rounded: levels and
           returns to two decimals, and weights to two decimals with the largest-remainder method, so
           that the weights on screen always add up to exactly 100.00%. Three equal weights, for
-          example, are shown as 33.33%, 33.33% and 33.34%.
+          example, are shown as 33.34%, 33.33% and 33.33%.
         </p>
       </LongformSection>
 

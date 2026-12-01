@@ -1,0 +1,1 @@
+ALTER TABLE `indices` ADD `category_chosen` integer DEFAULT true NOT NULL;

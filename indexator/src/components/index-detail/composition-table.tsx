@@ -34,6 +34,8 @@ export interface CompositionRow {
   price: number | null;
   change1d: number | null;
   marketCap: number | null;
+  /** `marketCap` converted to the index currency, for sorting across currencies. */
+  marketCapInIndexCurrency: number | null;
   rationale: string | null;
   evidence: ConstituentEvidence | null;
 }
@@ -51,7 +53,9 @@ const SORTS: readonly { key: SortKey; label: string; first: SortDirection }[] = 
 function sortValue(row: CompositionRow, key: SortKey): number | string | null {
   if (key === "weight") return row.currentWeight ?? row.targetWeight;
   if (key === "change") return row.change1d;
-  if (key === "marketCap") return row.marketCap;
+  // Native market caps are in different currencies (₩ figures dwarf $ ones), so they sort on
+  // their value in the index currency.
+  if (key === "marketCap") return row.marketCapInIndexCurrency;
   return row.name;
 }
 
@@ -133,14 +137,22 @@ export interface CompositionTableProps {
   pending: boolean;
   /** Evidence is part of this index's rule, so a row without it says so. */
   evidenceRequired: boolean;
+  /** The index currency, which market caps are compared in when sorting. */
+  currency: string;
 }
 
 /**
  * Every constituent of an index. Sortable on the client by weight, 1D change, market cap and
  * name; each row expands to the creator's rationale, the cited evidence and — on phones, where
- * only the three priority columns fit — the price and market cap.
+ * only the name and the weight (with the 1D change under it) fit — the target weight, price and
+ * market cap.
  */
-export function CompositionTable({ rows, pending, evidenceRequired }: CompositionTableProps) {
+export function CompositionTable({
+  rows,
+  pending,
+  evidenceRequired,
+  currency,
+}: CompositionTableProps) {
   const [sort, setSort] = useState<{ key: SortKey; direction: SortDirection }>({
     key: "weight",
     direction: "desc",
@@ -209,7 +221,7 @@ export function CompositionTable({ rows, pending, evidenceRequired }: Compositio
         </HorizontalScroller>
       </div>
       <p aria-live="polite" className="sr-only">
-        {`Sorted by ${activeSort.label.toLowerCase()}, ${sort.direction === "asc" ? "ascending" : "descending"}`}
+        {`Sorted by ${activeSort.label.toLowerCase()}${sort.key === "marketCap" ? ` (value in ${currency})` : ""}, ${sort.direction === "asc" ? "ascending" : "descending"}`}
       </p>
 
       <div className="overflow-hidden rounded-xl border border-line bg-surface">
@@ -244,7 +256,7 @@ export function CompositionTable({ rows, pending, evidenceRequired }: Compositio
                 active={sort.key === "change"}
                 direction={sort.direction}
                 onSort={onSort}
-                className="w-[5.75rem] md:w-28"
+                className="hidden w-28 md:table-cell"
               />
               <SortHeader
                 sort={header("marketCap")}
@@ -284,7 +296,7 @@ export function CompositionTable({ rows, pending, evidenceRequired }: Compositio
                         <span className="flex min-w-0 flex-col">
                           <Link
                             href={`/stocks/${row.symbol}`}
-                            className="line-clamp-2 rounded-sm font-medium break-words text-ink focus-ring hover:text-accent-ink md:truncate"
+                            className="line-clamp-2 rounded-sm font-medium text-ink focus-ring hover:text-accent-ink md:truncate"
                           >
                             {row.name}
                           </Link>
@@ -305,15 +317,17 @@ export function CompositionTable({ rows, pending, evidenceRequired }: Compositio
                     <td className="px-3 py-2.5 text-right tabular-nums">
                       <span className="block font-medium text-ink">{percentLabel(shown)}</span>
                       {current !== undefined ? (
-                        <span className="block text-xs text-ink-tertiary">
+                        <span className="hidden text-xs text-ink-tertiary md:block">
                           {`target ${percentLabel(target)}`}
                         </span>
                       ) : null}
+                      {/* Phones fold the 1D change under the weight so the name keeps the width. */}
+                      <Delta value={row.change1d} size="xs" className="md:hidden" />
                     </td>
                     <td className="hidden px-3 py-2.5 text-right text-ink tabular-nums md:table-cell">
                       {formatPrice(row.price, row.currency)}
                     </td>
-                    <td className="px-3 py-2.5 text-right">
+                    <td className="hidden px-3 py-2.5 text-right md:table-cell">
                       <Delta value={row.change1d} />
                     </td>
                     <td className="hidden px-3 py-2.5 text-right text-ink tabular-nums md:table-cell">
@@ -341,10 +355,15 @@ export function CompositionTable({ rows, pending, evidenceRequired }: Compositio
                   </tr>
                   {expanded ? (
                     <tr id={detailsId} className="border-b border-line last:border-b-0">
-                      {/* A colSpan counts hidden columns too, so phones (4 columns) and wider
+                      {/* A colSpan counts hidden columns too, so phones (3 columns) and wider
                           screens (6) each get their own cell. */}
-                      <td colSpan={4} className="px-3 pt-0 pb-4 md:hidden">
-                        <RowDetails row={row} drift={drift} evidenceRequired={evidenceRequired} />
+                      <td colSpan={3} className="px-3 pt-0 pb-4 md:hidden">
+                        <RowDetails
+                          row={row}
+                          drift={drift}
+                          target={current !== undefined ? target : undefined}
+                          evidenceRequired={evidenceRequired}
+                        />
                       </td>
                       <td colSpan={6} className="hidden pt-0 pr-3 pb-4 pl-[3.375rem] md:table-cell">
                         <RowDetails row={row} drift={drift} evidenceRequired={evidenceRequired} />
@@ -381,10 +400,13 @@ function Fact({
 function RowDetails({
   row,
   drift,
+  target,
   evidenceRequired,
 }: {
   row: CompositionRow;
   drift: number | null;
+  /** The rounded target weight, on phones where the row shows only the current one. */
+  target?: number;
   evidenceRequired: boolean;
 }) {
   return (
@@ -396,6 +418,7 @@ function RowDetails({
         <Fact label="Market cap" className="md:hidden">
           {formatMarketCap(row.marketCap, row.currency)}
         </Fact>
+        {target !== undefined ? <Fact label="Target weight">{percentLabel(target)}</Fact> : null}
         <Fact label="Drift from target">
           {drift === null ? EMPTY_VALUE : `${formatSignedNumber(drift, 2)} pts`}
         </Fact>

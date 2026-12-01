@@ -5,6 +5,8 @@ import { startTransition, useOptimistic, useState, useTransition } from "react";
 import { toast } from "@/components/ui";
 import type { MutationResult } from "@/lib/social/types";
 
+import { reachServer } from "./reach-server";
+
 export interface ReactionValue {
   active: boolean;
   count: number;
@@ -24,7 +26,8 @@ export interface UseReactionOptions {
 
 /**
  * Optimistic on/off state with a count, shared by the follow, like, save and follow-user
- * controls. A failure rolls back and shows a toast; `unauthenticated` opens the auth prompt.
+ * controls. A failure (including a request that never reached the server) rolls back and shows a
+ * toast; `unauthenticated` opens the auth prompt.
  */
 export function useReaction({ value, signedIn, send }: UseReactionOptions) {
   const [base, setBase] = useState(value);
@@ -50,7 +53,7 @@ export function useReaction({ value, signedIn, send }: UseReactionOptions) {
           count: Math.max(0, from.count + (active === from.active ? 0 : active ? 1 : -1)),
         });
       }
-      const result = await send(active);
+      const result = await reachServer(() => send(active));
       if (result.ok) {
         startTransition(() => setBase({ active: result.active, count: result.count }));
       } else if (result.code === "unauthenticated") {

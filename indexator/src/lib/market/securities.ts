@@ -17,7 +17,7 @@ import {
   type ExchangeRow,
   type Security,
 } from "@/lib/db";
-import { EXCHANGES } from "@/lib/domain/exchanges";
+import { EXCHANGES, exchangesMatchingQuery } from "@/lib/domain/exchanges";
 import { SECTORS } from "@/lib/domain/sectors";
 
 import type { SecurityRef, SecurityType, SizeTier } from "./types";
@@ -193,11 +193,17 @@ function escapeLike(value: string): string {
   return value.replace(/[\\%_]/g, (char) => `\\${char}`);
 }
 
-/** Search rank: 0 exact ticker/symbol, 1 ticker prefix, 2 name prefix, 3 alias, 4 substring, 5 none. */
+const NO_MATCH_RANK = 6;
+
+/**
+ * Search rank: 0 exact ticker/symbol, 1 ticker prefix, 2 name prefix, 3 alias, 4 substring,
+ * 5 listed on an exchange the text names ("Euronext", "Tokyo Stock Exchange"), 6 none.
+ */
 function rankExpression(q: string): SQL<number> {
   const exact = q.toLowerCase();
   const prefix = `${escapeLike(exact)}%`;
   const substring = `%${escapeLike(exact)}%`;
+  const exchangeMics = exchangesMatchingQuery(q);
   const aliasLike = (pattern: string) =>
     sql`exists (select 1 from json_each(${companies.aliases}) where lower(json_each.value) like ${pattern} escape '\\')`;
   return sql<number>`case
@@ -208,7 +214,8 @@ function rankExpression(q: string): SQL<number> {
     when lower(${companies.name}) like ${substring} escape '\\'
       or lower(${securities.symbol}) like ${substring} escape '\\'
       or ${aliasLike(substring)} then 4
-    else 5 end`;
+    when ${exchangeMics.length > 0 ? inArray(securities.mic, exchangeMics) : sql`0`} then 5
+    else ${NO_MATCH_RANK} end`;
 }
 
 const tierOrder = sql<number>`case ${securities.sizeTier}
@@ -232,8 +239,8 @@ function filterConditions(filter: SecurityFilter): SQL[] {
 
 /**
  * Browse / search securities. With `q`, results are ranked exact ticker > ticker prefix > name
- * prefix > alias > substring, then by size tier (largest first) and name; without `q`, by size
- * tier and name.
+ * prefix > alias > substring > listed on an exchange the text names, then by size tier (largest
+ * first) and name; without `q`, by size tier and name.
  */
 export async function listSecurities(
   filter: SecurityFilter = {},
@@ -244,7 +251,7 @@ export async function listSecurities(
   const conditions = filterConditions(filter);
   const q = filter.q?.trim() ?? "";
   const rank = q ? rankExpression(q) : null;
-  if (rank) conditions.push(sql`${rank} < 5`);
+  if (rank) conditions.push(sql`${rank} < ${NO_MATCH_RANK}`);
   const where = conditions.length ? and(...conditions) : undefined;
 
   const order = [

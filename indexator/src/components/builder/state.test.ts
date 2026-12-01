@@ -168,7 +168,19 @@ describe("drafts", () => {
     expect(draftBlocker(blankState(TODAY), TODAY)).toMatch(/Add a name/);
     const unnamedCategory = run(blankState(TODAY), { type: "patch", patch: { name: "Space" } });
     expect(draftBlocker(unnamedCategory, TODAY)).toBeNull();
-    expect(draftPayload(unnamedCategory).input.category).toBe("alternative-themes");
+    // No silent default: the category stays unchosen until the user picks one.
+    expect(draftPayload(unnamedCategory).input.category).toBeNull();
+    expect(stepProblem(unnamedCategory, "name", TODAY)).toBe("Choose a category.");
+  });
+
+  it("reloads a draft saved without a category as still needing one", () => {
+    const { state } = stateFromEditData(editData({ status: "draft", category: null }), [
+      company("a"),
+      company("b"),
+    ]);
+    expect(state.category).toBeNull();
+    expect(stepProblem(state, "name", TODAY)).toBe("Choose a category.");
+    expect(canOpenStep(state, "preview", TODAY)).toBe(false);
   });
 
   it("scales an incomplete custom set to 100% when saving", () => {

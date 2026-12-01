@@ -35,6 +35,7 @@ import { IndexActions } from "./index-actions";
 import { actionPropsOf, IndexHeader } from "./index-header";
 import { OwnerPanel, OwnerPanelSkeleton } from "./owner-panel";
 import { PerformancePanel } from "./performance-panel";
+import { dominantTimeZone } from "./session-zone";
 import { ViewRecorder } from "./view-recorder";
 
 type SearchParams = Record<string, string | string[] | undefined>;
@@ -70,11 +71,19 @@ function Section({
   );
 }
 
-/** The exchange time zone of the largest holding, for the intraday axis. */
+/** The intraday axis's zone: the exchange time zone carrying the most weight. */
 function sessionTimeZone(detail: IndexDetail): string {
-  const largest = detail.exposures.company[0]?.key;
-  const row = detail.constituents.find((item) => item.securityId === largest);
-  return (row && getExchange(row.exchange.mic)?.timezone) ?? "UTC";
+  return dominantTimeZone(
+    detail.exposures.company.map((slice) => ({
+      weight: slice.weight,
+      timeZone:
+        getExchange(
+          (detail.inForce?.constituents ?? detail.constituents).find(
+            (row) => row.securityId === slice.key,
+          )?.exchange.mic ?? "",
+        )?.timezone ?? null,
+    })),
+  );
 }
 
 function compositionRows(detail: IndexDetail): CompositionRow[] {
@@ -95,6 +104,7 @@ function compositionRows(detail: IndexDetail): CompositionRow[] {
     price: row.price,
     change1d: row.change1d,
     marketCap: row.marketCap,
+    marketCapInIndexCurrency: row.marketCapInIndexCurrency,
     rationale: row.rationale,
     evidence: row.evidence,
   }));
@@ -296,6 +306,7 @@ export async function IndexPage({ params, searchParams }: IndexPageProps) {
             rows={compositionRows(detail)}
             pending={detail.compositionPending}
             evidenceRequired={detail.eligibility?.evidenceRequired ?? false}
+            currency={detail.currency}
           />
         ) : (
           <EmptyState
@@ -313,7 +324,7 @@ export async function IndexPage({ params, searchParams }: IndexPageProps) {
         )}
         <p className="text-xs text-pretty text-ink-tertiary">
           Prices are in each company&rsquo;s trading currency; market capitalisation is in the same
-          currency. Price, change and market cap are{" "}
+          currency and sorts by its value in {detail.currency}. Price, change and market cap are{" "}
           {detail.provenance.isDemo ? "simulated demo data" : `from ${detail.provenance.source}`}.
         </p>
       </Section>
@@ -386,7 +397,12 @@ export async function IndexPage({ params, searchParams }: IndexPageProps) {
 
       <Disclaimer preset="standing" withLink />
 
-      <div className="sticky bottom-chrome z-sticky bleed-gutter border-t border-line bg-paper px-gutter py-2.5 lg:hidden">
+      {/* Hidden while the on-screen keyboard is up (a text field has focus), so it never covers
+          the comment being typed. */}
+      <div
+        data-keyboard-hide
+        className="sticky bottom-chrome z-sticky bleed-gutter border-t border-line bg-paper px-gutter py-2.5 lg:hidden"
+      >
         <IndexActions {...actionPropsOf(detail)} layout="bar" />
       </div>
     </div>
@@ -403,7 +419,7 @@ function PerformanceSkeleton() {
         <Skeleton className="h-9 w-48" />
         <Skeleton className="h-3 w-64" />
       </div>
-      <div className="grid grid-cols-3 gap-4 sm:grid-cols-6">
+      <div className="grid grid-cols-3 gap-4 xl:grid-cols-6">
         {Array.from({ length: 6 }, (_, i) => (
           <Skeleton key={i} className="h-10" />
         ))}

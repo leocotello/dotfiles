@@ -168,16 +168,20 @@ test("follow the creator: the follower count changes and persists", async () => 
   await open(page, `/u/${creator.username}`);
   const followers = visible(page.getByRole("link", { name: /\bfollowers?$/ })).first();
   const before = parseFormatted(await followers.innerText());
-  const follow = visible(page.getByRole("button", { name: `Follow ${creator.displayName}` }));
+  // The accessible name is "Follow <name>" and becomes "Following <name>" once pressed.
+  const followCreator = () =>
+    visible(
+      page.getByRole("button", { name: new RegExp(`^Follow(ing)? ${creator.displayName}$`) }),
+    );
+  const follow = followCreator();
   await expect(follow).toHaveAttribute("aria-pressed", "false");
   await withServerAction(page, () => follow.click());
   await expect(follow).toHaveAttribute("aria-pressed", "true");
   await expect.poll(async () => parseFormatted(await followers.innerText())).toBe(before + 1);
   await page.reload();
   await page.waitForLoadState("networkidle");
-  await expect(
-    visible(page.getByRole("button", { name: `Follow ${creator.displayName}` })),
-  ).toHaveAttribute("aria-pressed", "true");
+  await expect(followCreator()).toHaveAttribute("aria-pressed", "true");
+  await expect(followCreator()).toHaveAccessibleName(`Following ${creator.displayName}`);
   await page.goto(`/u/${creator.username}?tab=followers`);
   await expect(visible(main(page).locator(`a[href="/u/${fan.username}"]`)).first()).toBeVisible();
 });
